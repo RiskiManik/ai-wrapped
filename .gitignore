@@ -1,0 +1,27 @@
+# Private: real chat exports & design references (never commit)
+referensi/
+work/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Playwright (dev.sh)
+node_modules/
+playwright-report/
+test-results/
+
+# Secrets & local agent settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
