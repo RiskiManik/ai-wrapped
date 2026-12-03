@@ -13,16 +13,61 @@
 
 **Demo:** open [`examples/ai-wrapped.html`](examples/ai-wrapped.html) (Indonesian, with AI narrative) or [`examples/ai-wrapped.en.html`](examples/ai-wrapped.en.html) (English, anonymous, no AI). Download the file and open it in a browser. Both are built from a made-up export.
 
+## Quick start: copy this prompt
+
+Have a coding agent (Claude Code, Codex, Gemini CLI, Cursor, ...)? Paste this into it. It installs the tool, walks you through the export, and builds your recap:
+
+```text
+Help me make my yearly AI recap with ai-wrapped (https://github.com/RiskiManik/ai-wrapped).
+
+1. Set it up. If you support Agent Skills, run `npx skills add RiskiManik/ai-wrapped`.
+   Otherwise clone the repo and read `skills/ai-wrapped/SKILL.md`.
+   Check that Python 3.8+ is installed (`python3 --version`, or `py -3 --version` on Windows);
+   if it isn't, tell me how to install it.
+2. Ask me which AI I used (Claude, ChatGPT, Gemini) and guide me step by step through
+   exporting my chat history, following the "Get your export" section of the repo's README.md.
+3. When I give you the path to my export, follow SKILL.md exactly to build the recap.
+   Never open my export directly: only read the titles.json and stats.json files the script writes.
+```
+
+No agent? Follow steps 1, 2b and 3 below.
+
 ## 1. Get your export
 
-| Source | How |
-|---|---|
-| **Claude** | claude.ai → Settings → Privacy → **Export data** (web or desktop app). The email link expires after 24 hours. Large accounts get several zip files; use all of them. |
-| **ChatGPT** | Settings → Data controls → **Export data**. It can take up to 7 days. Use the whole zip. |
-| **Gemini in Google Workspace** | [Google Takeout](https://takeout.google.com) → select **Gemini in Workspace**. Your admin may need to allow it. |
-| **Gemini (personal)** | [Google Takeout](https://takeout.google.com) → select **My Activity** → **Gemini Apps**, JSON format. It has no chat grouping, so prompts less than 30 minutes apart are grouped into one estimated "chat". |
+You don't need to unzip anything. A zip, a folder or a single `.json` file all work, and you can pass several exports at once.
 
-You don't need to unzip anything. A zip, a folder or a single `.json` file all work. Claude's memory export isn't supported yet.
+### Claude
+
+Only on the web or the desktop app, not the iOS or Android app.
+
+1. Open [claude.ai](https://claude.ai) or Claude Desktop and log in.
+2. Go to **Settings → Privacy** ([claude.ai/settings/data-privacy-controls](https://claude.ai/settings/data-privacy-controls)) and click **Export data**.
+3. Wait for the email, then download the file right away while logged in. The link expires after 24 hours and may work only once.
+
+Check: you have a `.zip` file. Large accounts get several zips; use all of them. On a Team or Enterprise plan, an Owner must first turn on "Allow members to export their own data". Claude's memory export isn't supported yet.
+
+### ChatGPT
+
+1. Open [chatgpt.com](https://chatgpt.com) and log in.
+2. Click your profile picture → **Settings → Data controls → Export data**, then **Confirm export**.
+3. Wait for the email "Your data export is ready" (minutes, sometimes up to 7 days) and download the zip. The link expires after 24 hours.
+
+Check: the zip contains `conversations.json`. Use the whole zip.
+
+### Gemini (personal Google account)
+
+1. Open [takeout.google.com](https://takeout.google.com), logged in with the Google account you use for Gemini.
+2. Click **Deselect all** so you don't also download Drive, Photos and the rest.
+3. Scroll to **My Activity** and tick it. Click **All activity data included**, click **Deselect all**, tick only **Gemini Apps**, then **OK**.
+4. **Required:** click **Multiple formats** next to it and change My Activity from **HTML** to **JSON**, then **OK**. The HTML version can't be read.
+5. Scroll down, click **Next step**, keep "Send download link via email" and `.zip`, then **Create export**.
+6. Wait for the Google Takeout email (minutes to hours) and download the zip.
+
+Check: the zip has `Takeout/My Activity/Gemini Apps/MyActivity.json` (the names may be in your account's language). Gemini has no chat grouping, so prompts less than 30 minutes apart count as one estimated "chat".
+
+### Gemini in Google Workspace (work or school account)
+
+In [Google Takeout](https://takeout.google.com), deselect all, tick **Gemini in Workspace**, and create the export. Your admin may need to allow it.
 
 ## 2a. With an AI agent (recommended)
 
@@ -54,9 +99,7 @@ The agent runs the script, groups your chats into topics, writes the captions, c
 
 The captions are warm by default. Ask for a roast if you want them sarcastic: the agent then teases your habits harder (the same follow-up typed forty times, a chapter revised for months) but still leaves sensitive topics alone.
 
-**Agent without skill support?** Paste this:
-
-> Download https://github.com/RiskiManik/ai-wrapped, read `skills/ai-wrapped/SKILL.md` and follow it exactly to build my yearly AI recap from `<path to my export>`. Never open my export directly: only read the `titles.json` and `stats.json` files the script writes.
+**Agent without skill support?** Use the [quick-start prompt](#quick-start-copy-this-prompt); it falls back to reading `SKILL.md` directly.
 
 ## 2b. Without AI
 

@@ -13,16 +13,61 @@
 
 **Demo:** buka [`examples/ai-wrapped.html`](examples/ai-wrapped.html) (bahasa Indonesia, dengan narasi AI) atau [`examples/ai-wrapped.en.html`](examples/ai-wrapped.en.html) (bahasa Inggris, anonim, tanpa AI). Unduh filenya lalu buka di browser. Keduanya dibuat dari export karangan.
 
+## Mulai cepat: salin prompt ini
+
+Punya coding agent (Claude Code, Codex, Gemini CLI, Cursor, dll.)? Tempel ini ke agent-mu. Agent akan memasang tool-nya, memandumu mengambil export, lalu membuat rekapnya:
+
+```text
+Bantu aku membuat rekap AI tahunan dengan ai-wrapped (https://github.com/RiskiManik/ai-wrapped).
+
+1. Siapkan dulu. Kalau kamu mendukung Agent Skills, jalankan `npx skills add RiskiManik/ai-wrapped`.
+   Kalau tidak, clone repo-nya dan baca `skills/ai-wrapped/SKILL.md`.
+   Cek apakah Python 3.8+ sudah terpasang (`python3 --version`, atau `py -3 --version` di Windows);
+   kalau belum, beri tahu aku cara memasangnya.
+2. Tanyakan AI apa yang aku pakai (Claude, ChatGPT, Gemini), lalu pandu aku langkah demi langkah
+   mengekspor riwayat chat, mengikuti bagian "Ambil export-mu" di README.id.md repo itu.
+3. Setelah aku memberi path export-ku, ikuti SKILL.md persis untuk membuat rekapnya.
+   Jangan pernah membuka export-ku langsung: baca hanya file titles.json dan stats.json yang ditulis skripnya.
+```
+
+Tidak punya agent? Ikuti langkah 1, 2b, dan 3 di bawah.
+
 ## 1. Ambil export-mu
 
-| Sumber | Caranya |
-|---|---|
-| **Claude** | claude.ai → Settings → Privacy → **Export data** (web atau aplikasi desktop). Link di email kedaluwarsa setelah 24 jam. Akun besar dapat beberapa file zip; pakai semuanya. |
-| **ChatGPT** | Settings → Data controls → **Export data**. Bisa makan waktu sampai 7 hari. Pakai zip-nya utuh. |
-| **Gemini di Google Workspace** | [Google Takeout](https://takeout.google.com) → pilih **Gemini in Workspace**. Mungkin perlu diizinkan admin. |
-| **Gemini pribadi** | [Google Takeout](https://takeout.google.com) → pilih **My Activity** → **Gemini Apps**, format JSON. Tidak ada pengelompokan chat, jadi prompt dengan jeda kurang dari 30 menit digabung jadi satu "chat" perkiraan. |
+Tidak perlu di-unzip. Zip, folder, atau satu file `.json` semuanya bisa, dan kamu boleh memasukkan beberapa export sekaligus.
 
-Tidak perlu di-unzip. Zip, folder, atau satu file `.json` semuanya bisa. Export memori Claude belum didukung.
+### Claude
+
+Hanya lewat web atau aplikasi desktop, tidak bisa dari aplikasi iOS atau Android.
+
+1. Buka [claude.ai](https://claude.ai) atau Claude Desktop, lalu login.
+2. Masuk ke **Settings → Privacy** ([claude.ai/settings/data-privacy-controls](https://claude.ai/settings/data-privacy-controls)) dan klik **Export data**.
+3. Tunggu email-nya, lalu segera unduh filenya dalam keadaan login. Link kedaluwarsa dalam 24 jam dan mungkin hanya bisa dipakai sekali.
+
+Cek: kamu punya file `.zip`. Akun besar dapat beberapa zip; pakai semuanya. Di akun Team atau Enterprise, Owner harus mengaktifkan "Allow members to export their own data" dulu. Export memori Claude belum didukung.
+
+### ChatGPT
+
+1. Buka [chatgpt.com](https://chatgpt.com) dan login.
+2. Klik foto profil → **Settings → Data controls → Export data**, lalu **Confirm export**.
+3. Tunggu email "Your data export is ready" (beberapa menit, kadang sampai 7 hari) dan unduh zip-nya. Link kedaluwarsa setelah 24 jam.
+
+Cek: di dalam zip ada `conversations.json`. Pakai zip-nya utuh.
+
+### Gemini (akun Google pribadi)
+
+1. Buka [takeout.google.com](https://takeout.google.com) dengan akun Google yang kamu pakai untuk Gemini.
+2. Klik **Batalkan pilihan semua** (Deselect all) supaya Drive, Foto, dan lainnya tidak ikut terunduh.
+3. Gulir ke **Aktivitas Saya** (My Activity) dan centang. Klik **Semua data aktivitas disertakan**, klik **Batalkan pilihan semua**, centang hanya **Aplikasi Gemini** (Gemini Apps), lalu **OK**.
+4. **Wajib:** klik **Beberapa format** (Multiple formats) di sebelahnya dan ubah format Aktivitas Saya dari **HTML** ke **JSON**, lalu **OK**. Versi HTML tidak bisa dibaca.
+5. Gulir ke bawah, klik **Langkah berikutnya** (Next step), biarkan "Kirim link download melalui email" dan `.zip`, lalu **Buat ekspor** (Create export).
+6. Tunggu email dari Google Takeout (beberapa menit sampai beberapa jam) dan unduh zip-nya.
+
+Cek: di dalam zip ada `Takeout/Aktivitas Saya/Aplikasi Gemini/AktivitasSaya.json` (atau `My Activity/Gemini Apps/MyActivity.json`). Gemini tidak mengelompokkan chat, jadi prompt dengan jeda kurang dari 30 menit dihitung satu "chat" perkiraan.
+
+### Gemini di Google Workspace (akun kantor atau sekolah)
+
+Di [Google Takeout](https://takeout.google.com), batalkan pilihan semua, centang **Gemini in Workspace**, lalu buat ekspor. Mungkin perlu diizinkan admin.
 
 ## 2a. Dengan AI agent (disarankan)
 
@@ -54,9 +99,7 @@ Agent akan menjalankan skrip, mengelompokkan chat jadi topik, menulis kalimat ti
 
 Kalimatnya hangat secara default. Minta versi roast kalau mau lebih sarkas: agent akan menyindir kebiasaanmu lebih keras (ngetik "lanjut" empat puluh kali, satu bab direvisi berbulan-bulan), tapi tetap tidak menyentuh topik sensitif.
 
-**Agent-mu belum mendukung skill?** Tempel ini:
-
-> Unduh https://github.com/RiskiManik/ai-wrapped, baca `skills/ai-wrapped/SKILL.md` dan ikuti persis untuk membuat rekap AI tahunanku dari `<path export-ku>`. Jangan pernah membuka export-ku langsung: baca hanya file `titles.json` dan `stats.json` yang ditulis skripnya.
+**Agent-mu belum mendukung skill?** Pakai [prompt mulai cepat](#mulai-cepat-salin-prompt-ini); prompt itu otomatis beralih ke membaca `SKILL.md` langsung.
 
 ## 2b. Tanpa AI
 
