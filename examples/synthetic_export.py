@@ -1,7 +1,8 @@
 """Write a synthetic Claude-style export for demos and screenshots. Every name, title and
 message here is invented.
 
-usage: py -3 examples/synthetic_export.py OUT.json [--sparse]
+usage: py -3 examples/synthetic_export.py OUT.json [--sparse] [--long]
+--long stretches titles and project names to test text fitting.
 """
 import json
 import os
@@ -32,12 +33,15 @@ MONTH_WEIGHT = [6, 3, 5, 6, 7, 8, 7, 8, 9, 12, 10, 4]
 HOUR_WEIGHT = [5, 3, 1, 0, 0, 0, 0, 1, 2, 3, 4, 4, 3, 4, 5, 5, 4, 4, 5, 7, 9, 12, 14, 10]
 
 
-def build(sparse=False):
+def build(sparse=False, long=False):
     rnd = random.Random(2026)
     n = 14 if sparse else 430
     convs = []
     for i in range(n):
         title, project, vocab = rnd.choice(CHATS)
+        if long:
+            title += " untuk dikumpulkan besok pagi sebelum jam delapan"
+            project = project and project + " dan Usaha Sampingan Keluarga"
         month = 9 if sparse else rnd.choices(range(12), MONTH_WEIGHT)[0]
         day = rnd.randint(1, 28)
         hour = rnd.choice([10, 13, 15]) if sparse else rnd.choices(range(24), HOUR_WEIGHT)[0]
@@ -70,4 +74,4 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     with open(sys.argv[1], "w", encoding="utf-8") as f:
-        json.dump(build("--sparse" in sys.argv), f)
+        json.dump(build("--sparse" in sys.argv, "--long" in sys.argv), f)

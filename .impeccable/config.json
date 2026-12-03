@@ -29,6 +29,51 @@
         ],
         "createdAt": "2026-12-03T10:54:46.358Z",
         "reason": "owner asked to rebuild on the Rekap design system (claude.ai artifact SJMPTfcdKLfGee5HWJUzgf); its .rk-aura blurred radial light is a core component of that system"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/real/real.html"
+        ],
+        "createdAt": "2026-12-03T11:52:14.479Z",
+        "reason": "agent triage: local render of skills/ai-wrapped/assets/template.html by dev.sh; its blurred aura is the Rekap design system's .rk-aura, already excepted for template.html at the owner's request"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/demo/long-en.html"
+        ],
+        "createdAt": "2026-12-03T11:52:14.563Z",
+        "reason": "agent triage: local render of skills/ai-wrapped/assets/template.html by dev.sh; its blurred aura is the Rekap design system's .rk-aura, already excepted for template.html at the owner's request"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/demo/long.html"
+        ],
+        "createdAt": "2026-12-03T11:52:14.677Z",
+        "reason": "agent triage: local render of skills/ai-wrapped/assets/template.html by dev.sh; its blurred aura is the Rekap design system's .rk-aura, already excepted for template.html at the owner's request"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/demo/sparse.html"
+        ],
+        "createdAt": "2026-12-03T11:52:14.792Z",
+        "reason": "agent triage: local render of skills/ai-wrapped/assets/template.html by dev.sh; its blurred aura is the Rekap design system's .rk-aura, already excepted for template.html at the owner's request"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/real/id.html"
+        ],
+        "createdAt": "2026-12-03T11:52:14.919Z",
+        "reason": "agent triage: local render of skills/ai-wrapped/assets/template.html by dev.sh; its blurred aura is the Rekap design system's .rk-aura, already excepted for template.html at the owner's request"
       }
     ]
   }

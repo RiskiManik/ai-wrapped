@@ -19,7 +19,7 @@ Kerjakan berurutan. Centang status di sini setiap fase selesai.
 - [x] **Fase 2 – Core.** Parsers, statistik, CLI, test dengan data sintetis.
 - [x] **Fase 3 – Template.** Story OBROLAN + poster Canvas, i18n.
 - [x] **Fase 4 – Distribusi.** SKILL.md (diuji dengan `skill-creator`), AGENTS.md sebagai sumber utama, README EN + ID, CONTRIBUTING, LICENSE, examples.
-- [ ] **Fase 5 – Uji.** Jalankan dengan export asli di `referensi/data` (output ke `work/`). Buat `dev.sh` yang build ulang, screenshot tiap slide dengan Playwright (viewport 390×844), dan tes PNG 1080×1920. Periksa screenshot sendiri dan perbaiki teks terpotong/tumpang tindih. Uji juga apakah SKILL.md bisa diikuti agent lain tanpa konteks percakapan ini. Tambahkan screenshot demo (data sintetis) ke README.
+- [x] **Fase 5 – Uji.** Jalankan dengan export asli di `referensi/data` (output ke `work/`). Buat `dev.sh` yang build ulang, screenshot tiap slide dengan Playwright (viewport 390×844), dan tes PNG 1080×1920. Periksa screenshot sendiri dan perbaiki teks terpotong/tumpang tindih. Uji juga apakah SKILL.md bisa diikuti agent lain tanpa konteks percakapan ini. Tambahkan screenshot demo (data sintetis) ke README.
 
 ## Kebiasaan kerja
 - Setiap perubahan template: jalankan `./dev.sh` (setelah Fase 5 ada), lihat screenshot-nya, baru lapor.

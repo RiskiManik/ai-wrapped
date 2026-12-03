@@ -22,6 +22,8 @@ tests/                        # unittest, synthetic data only (fixtures.py)
 tests/skill-evals/            # test cases for SKILL.md (skill-creator / `claude plugin eval` layout)
 examples/                     # synthetic export generator, narrative.json, rendered HTML
 docs/research.md              # phase 0 research
+docs/demo.jpg                 # README image, rebuilt by dev.sh from synthetic data
+dev.sh, dev/                  # rebuild + Playwright screenshots and checks (dev-only, Node)
 referensi/, work/             # private and local output: gitignored, never commit
 ```
 
@@ -38,7 +40,7 @@ py -3 examples/synthetic_export.py work/demo/claude-export.json   # synthetic de
 py -3 tests/skill-evals/make_inputs.py              # rebuild the skill-eval input files
 ```
 
-Rebuild the examples after changing the template, i18n or stats:
+After changing the template, i18n or stats, run `./dev.sh` (Python 3 + Node; Playwright is a dev-only dependency in `package.json`). It rebuilds the examples and `docs/demo.jpg`, screenshots every slide at 390×844 into `work/shots/`, checks the 1080×1920 PNG, and exits non-zero on clipped or overlapping text. If `referensi/data` exists it also renders the owner's real export to `work/real/` (counts only on the terminal). The examples alone:
 
 ```
 py -3 skills/ai-wrapped/scripts/wrapped.py work/demo/claude-export.json --year 2026 --tz +07:00 --name Sari --narrative examples/narrative.json --out examples/ai-wrapped.html

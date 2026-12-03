@@ -24,7 +24,7 @@ Be defensive: export formats are undocumented and change. Skip what you don't un
 
 - Every visible string lives in `skills/ai-wrapped/assets/i18n/en.json` and `id.json`, with identical keys.
 - Keep the design rules in `AGENTS.md` and the system in `DESIGN.md`: original identity, mobile-first, `prefers-reduced-motion`, "estimate" labels.
-- Rebuild `examples/` (commands in `AGENTS.md`) and check the result on a 390×844 viewport.
+- Run `./dev.sh` (needs Python 3 and Node; it installs Playwright on first run). It rebuilds `examples/` and `docs/demo.jpg`, screenshots every slide at 390×844 into `work/shots/<page>/` (with a `sheet.png` contact sheet), saves the poster and checks it is a 1080×1920 PNG, and fails on text that is clipped, off-screen or overlapping. Look at the screenshots yourself too: the checks catch collisions, not ugliness.
 
 ## Change SKILL.md
 

@@ -1,0 +1,8 @@
+{
+  "name": "ai-wrapped-dev",
+  "private": true,
+  "description": "Dev-only tooling for dev.sh (screenshots). The skill itself needs no Node.",
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
