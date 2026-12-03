@@ -159,6 +159,7 @@ Unduh `ai-wrapped.html` yang diberikan AI, lalu buka di browser untuk melihat st
 Catatan:
 - **Web Gemini belum bisa**, karena tidak bisa menjalankan skrip dari zip yang diunggah. Export Gemini tetap bisa diolah lewat claude.ai atau ChatGPT.
 - **Export terlalu besar?** Web chat membatasi ukuran unggahan (claude.ai sekitar 30 MB per file). Kalau ditolak, pakai 2a atau 2b.
+- **AI bilang export-mu tidak ada?** Kadang hanya satu lampiran yang masuk (terutama di paket gratis). Balas di chat yang sama dengan melampirkan file export-nya; tidak perlu mulai dari awal.
 - Kalau AI menjawab tidak bisa menjalankan kode, berarti fitur eksekusi kodenya belum aktif atau tidak tersedia di paketmu.
 
 ## 3. Bagikan

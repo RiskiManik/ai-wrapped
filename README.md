@@ -159,6 +159,7 @@ Download the `ai-wrapped.html` the AI gives you and open it in a browser to see 
 Notes:
 - **Gemini on the web doesn't work yet**: it can't run scripts from an uploaded zip. You can still process a Gemini export through claude.ai or ChatGPT.
 - **Export too big?** Web chats limit upload size (claude.ai is about 30 MB per file). If the upload is refused, use 2a or 2b.
+- **The AI says your export is missing?** Sometimes only one attachment gets through (especially on free plans). Reply in the same chat with your export attached; no need to start over.
 - If the AI says it can't run code, code execution isn't turned on or isn't available on your plan.
 
 ## 3. Share it
