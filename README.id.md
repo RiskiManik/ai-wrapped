@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+![Lima slide OBROLAN di layar HP: sampul, menit, topik, ritme, dan kartu ringkasan 1080×1920](docs/demo.jpg)
+
 - **Privat.** Semuanya jalan di komputermu, tanpa akun, tanpa upload, tanpa telemetry. Export-mu tidak pernah keluar dari laptopmu.
 - **Bisa tanpa AI.** Satu skrip Python kecil menghitung semuanya dan membuat halamannya.
 - **Lebih seru dengan AI.** Agent apa pun (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode, dll.) bisa menambahkan nama topik yang manusiawi, persona, dan satu kalimat per halaman. Agent hanya membaca **judul** chat dan angka, tidak pernah isi pesanmu.

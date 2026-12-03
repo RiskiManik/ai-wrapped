@@ -4,6 +4,8 @@
 
 [Bahasa Indonesia](README.id.md)
 
+![Five OBROLAN slides on a phone screen: cover, minutes, topics, rhythm, and the 1080×1920 summary card](docs/demo.jpg)
+
 - **Private.** Everything runs on your computer, with no account, upload or telemetry. Your export never leaves your machine.
 - **Works without AI.** A small Python script does all the counting and builds the page.
 - **Better with AI.** Any coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode, ...) can add human topic names, a persona and one line per page. The agent only reads your chat **titles** and numbers, never your messages.
