@@ -75,6 +75,10 @@ class GeminiActivityParser(unittest.TestCase):
         self.assertEqual(cs[0]["created_at"], utc(2026, 5, 2, 8, 0))
         self.assertEqual(cs[1]["messages"][1]["text"], "Jawab & ok")
 
+    def test_title_is_first_line_of_first_prompt(self):
+        cs = parse_document("a.json", gemini_activity([("2026-05-02T08:00:00Z", "FAQ\nQ. rahasia", "a")]))
+        self.assertEqual(cs[0]["title"], "FAQ")
+
 
 class Detection(unittest.TestCase):
     def test_unknown_document_yields_nothing(self):

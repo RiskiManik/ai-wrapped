@@ -35,7 +35,7 @@ Fully local and open source: the export never leaves the user's machine, no tele
 - Default page language: **Indonesian** (`--lang en` for English).
 - Sensitive topics (health, personal finance, relationships, …) are never shown in the narrative without the user's consent.
 - Display name on the page and share card: **OBROLAN** (decided 2026-12-03). Never "Wrapped" (too tied to an existing brand). The repo/package stays `ai-wrapped`.
-- Real chat titles may appear in the local HTML story but never on the PNG poster; `--anon` hides them.
+- Real chat titles may appear in the local HTML story but never on any PNG (poster or exported slides); `--anon` hides them.
 
 ## Brand Commitments
 

@@ -8,7 +8,7 @@
 
 - **Privat.** Semuanya jalan di komputermu, tanpa akun, tanpa upload, tanpa telemetry. Export-mu tidak pernah keluar dari laptopmu.
 - **Bisa tanpa AI.** Satu skrip Python kecil menghitung semuanya dan membuat halamannya.
-- **Lebih seru dengan AI.** Agent apa pun (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode, dll.) bisa menambahkan nama topik yang manusiawi, persona, dan satu kalimat per halaman. Agent hanya membaca **judul** chat dan angka, tidak pernah isi pesanmu.
+- **Lebih seru dengan AI.** Agent apa pun (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode, dll.) bisa menambahkan nama topik yang manusiawi, persona, dan satu kalimat per halaman. Agent hanya membaca **judul** chat dan angka, tidak pernah isi pesanmu. (Gemini My Activity tidak punya judul, jadi di sana "judul" adalah baris pertama prompt pertama tiap chat, maksimal 60 karakter.)
 - **Gabung beberapa sumber.** Masukkan export Claude dan ChatGPT bersamaan untuk satu rekap gabungan.
 
 **Demo:** buka [`examples/ai-wrapped.html`](examples/ai-wrapped.html) (bahasa Indonesia, dengan narasi AI) atau [`examples/ai-wrapped.en.html`](examples/ai-wrapped.en.html) (bahasa Inggris, anonim, tanpa AI). Unduh filenya lalu buka di browser. Keduanya dibuat dari export karangan.
@@ -52,6 +52,8 @@ Lalu minta ke agent-mu, misalnya:
 
 Agent akan menjalankan skrip, mengelompokkan chat jadi topik, menulis kalimat tiap halaman, memeriksa topik sensitif (kesehatan, keuangan, hubungan, dll.) dan bertanya dulu sebelum menampilkannya, lalu memberimu file HTML-nya.
 
+Kalimatnya hangat secara default. Minta versi roast kalau mau lebih sarkas: agent akan menyindir kebiasaanmu lebih keras (ngetik "lanjut" empat puluh kali, satu bab direvisi berbulan-bulan), tapi tetap tidak menyentuh topik sensitif.
+
 **Agent-mu belum mendukung skill?** Tempel ini:
 
 > Unduh https://github.com/RiskiManik/ai-wrapped, baca `skills/ai-wrapped/SKILL.md` dan ikuti persis untuk membuat rekap AI tahunanku dari `<path export-ku>`. Jangan pernah membuka export-ku langsung: baca hanya file `titles.json` dan `stats.json` yang ditulis skripnya.
@@ -86,8 +88,9 @@ Buka `ai-wrapped.html` di browser, lalu tap (atau pakai tombol panah) untuk memb
 
 - **Simpan PNG** mengunduh poster 1080×1920.
 - **Bagikan** membuka menu share di HP. Di laptop, tombol ini mengunduh PNG; kirim file itu ke HP lalu posting dari sana.
+- **Semua slide** menyimpan setiap slide sebagai PNG sendiri (lebar 1080), dengan judul chat disamarkan. Tombol ini memuat library kecil dari cdn.jsdelivr.net saat pertama dipakai, jadi butuh koneksi internet.
 
-**Bagikan PNG-nya, bukan HTML-nya.** File HTML menampilkan judul-judul chat-mu, poster tidak pernah.
+**Bagikan PNG-nya, bukan HTML-nya.** File HTML menampilkan judul-judul chat-mu, PNG tidak pernah.
 
 ## Cara angkanya dihitung
 

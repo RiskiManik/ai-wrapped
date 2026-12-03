@@ -1,6 +1,6 @@
 # Data schemas
 
-Three JSON files connect the CLI, an optional AI agent, and the template. They hold numbers, labels and chat titles, never message text.
+Three JSON files connect the CLI, an optional AI agent, and the template. They hold numbers, labels and chat titles, never full messages. For `gemini-activity` (Gemini My Activity has no chat titles) a title is the first line of the first prompt, cut to 60 characters.
 
 ```
 export(s) ──wrapped.py──► stats.json  ──► ai-wrapped.html
@@ -31,7 +31,7 @@ Written with `--stats-out`, and always embedded in the HTML.
 | `persona` | `{id, source, title?, blurb?}` | `source: "rules"` has `id` only, and the template takes the text from i18n. `source: "ai"` adds `title` and `blurb` from narrative.json |
 | `lines` | object | per-slide sentences from narrative.json (empty without AI) |
 
-Titles are `null` when `--anon` is used or the id is in `narrative.hide_ids`. **The template never draws titles on the PNG poster.**
+Titles are `null` when `--anon` is used or the id is in `narrative.hide_ids`. **The template never puts titles on a PNG**: not on the poster, and the "all slides" export blurs out every title card.
 
 ### `minutes_est`: method `sessions-v1`
 
@@ -48,7 +48,7 @@ The first matching rule wins:
 
 ## `titles.json` (`ai-wrapped/titles@1`)
 
-Written with `--titles-out`. This is everything an agent needs, and it contains no message text.
+Written with `--titles-out`. This is everything an agent needs, and it contains no full messages (see the `gemini-activity` note above).
 
 ```json
 { "schema": "ai-wrapped/titles@1", "year": 2026,
@@ -76,13 +76,13 @@ Written by an agent and passed with `--narrative`. Every field is optional. Inva
 | Rule | Why |
 |---|---|
 | `count`/`share` are recomputed from `ids`; unknown ids are dropped, and groups with no known ids are removed | numbers always come from the user's data |
-| labels are cut to 40 characters, `lines.*` and `persona.blurb` to 140 | text must fit a 390 px screen |
+| labels are cut to 40 characters, `lines.*` and `persona.blurb` to 140; a warning when one of the top 3 topic labels is over 20 | text must fit a 390 px screen; the poster lists the top 3 topics in a narrow column |
 | only the `lines` keys above are accepted | each key maps to one slide |
 | `hide_ids` blanks titles of those conversations | sensitive topics stay off the page |
 | `sensitive_reviewed` is informational | the agent confirms it applied the privacy rules |
 
 ## Template behaviour
 
-`assets/template.html` reads only the embedded `stats` and `i18n`. A slide is skipped when its data is missing (`first_chat`, `longest` or `late_night` is null, `topics`/`projects`/`top_words` is empty, `rhythm.fav_hour` is null, or fewer than two months have messages), and the slide count (`n/total`) renumbers so there are no gaps. `lines.<key>` replaces the slide's default sentence. Chat titles appear only on story slides, never on the PNG poster.
+`assets/template.html` reads only the embedded `stats` and `i18n`. A slide is skipped when its data is missing (`first_chat`, `longest` or `late_night` is null, `topics`/`projects`/`top_words` is empty, `rhythm.fav_hour` is null, or fewer than two months have messages), and the slide count (`n/total`) renumbers so there are no gaps. `lines.<key>` replaces the slide's default sentence. Chat titles appear only on story slides in the HTML, never on the PNG poster or the exported slide PNGs. Lines and persona should not quote titles either, because they do show on the exported slides.
 
 The URL hash `#p=N` opens page N (1-based). Adding `&still` turns off motion, which is useful for screenshots. Example: `ai-wrapped.html#p=4&still`.

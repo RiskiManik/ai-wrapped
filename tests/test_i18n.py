@@ -28,6 +28,18 @@ class I18n(unittest.TestCase):
         for key in ids:
             self.assertEqual(ids[key], ens[key], key)
 
+    def test_every_parser_source_has_a_display_name(self):
+        parsers = os.path.join(I18N, "..", "..", "scripts", "ai_wrapped", "parsers")
+        names = set()
+        for fn in os.listdir(parsers):
+            if fn.endswith(".py"):
+                with open(os.path.join(parsers, fn), encoding="utf-8") as f:
+                    names.update(re.findall(r'"source":\s*"([\w-]+)"', f.read()))
+        self.assertTrue(names)
+        for lang in ("id", "en"):
+            with open(os.path.join(I18N, lang + ".json"), encoding="utf-8") as f:
+                self.assertLessEqual(names, set(json.load(f)["sources"]), lang)
+
 
 if __name__ == "__main__":
     unittest.main()

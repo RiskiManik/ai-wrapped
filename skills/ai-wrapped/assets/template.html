@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .line{color:var(--ink);text-align:center;max-width:32ch;align-self:center;text-wrap:pretty}
 .headline-xl,.headline{text-wrap:balance}
 
-/* chat-title card (story only, never on the PNG) */
+/* chat-title card (story only; censored on every PNG) */
 .card{align-self:stretch;background:var(--ground-raised);border-radius:calc(44*var(--u));padding:max(14px,calc(32*var(--u))) max(18px,calc(40*var(--u)));
   box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left}
 .card p{margin-top:max(4px,calc(8*var(--u)));font-weight:700;overflow-wrap:anywhere}
@@ -208,6 +208,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tog input:checked::after{left:24px;background:var(--on-accent)}
 .note{text-align:center;max-width:34ch;align-self:center}
 .err{color:var(--coral)}
+/* while every slide is captured: hide the controls, and cover the flicker of each slide being shown */
+.issue.exporting .bot{visibility:hidden}
+.issue.exporting::before{content:attr(data-busy);position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:0 15%;
+  background:var(--ground);color:var(--ink-muted);font-size:15px;text-align:center}
 
 @media (prefers-reduced-motion:reduce){.nav,.swipe,.cta,.tog input,.tog input::after{transition:none}}
 </style>
@@ -267,7 +271,7 @@ const fMonth = m => MONTH.format(utc(2026, m, 1));
 const fWeekday = d => WEEKDAY.format(utc(2024, 0, 1 + d)); // 2024-01-01 is a Monday; stats count 0 = Monday
 const quote = w => "“" + w + "”";
 const sources = new Intl.ListFormat(LANG, { type: "conjunction" })
-  .format((S.sources || []).map(s => (T.sources && T.sources[s.name]) || s.name));
+  .format([...new Set((S.sources || []).map(s => (T.sources && T.sources[s.name]) || s.name))]);
 
 // ---- DOM helpers --------------------------------------------------------------------------
 function h(tag, cls, ...kids) {
@@ -440,12 +444,14 @@ const PAGES = [
     const save = h("button", "cta", str("poster.save"));
     const share = h("button", "cta ghost", str("poster.share"));
     share.hidden = true;
+    const all = h("button", "cta ghost", str("poster.save_all"));
+    all.setAttribute("aria-label", str("poster.save_all_label"));
     const anon = h("input");
     anon.type = "checkbox";
     const tog = name ? h("label", "tog label", anon, str("poster.anon")) : null;
     const msg = h("p", "note caption muted", str("poster.note"));
-    POSTER = { canvas, save, share, anon, msg };
-    return [h("div", "pv", canvas), h("p", "line body", L.poster || str("poster.line")), h("div", "acts", save, share, tog), msg];
+    POSTER = { canvas, save, share, all, anon, msg };
+    return [h("div", "pv", canvas), h("p", "line body", L.poster || str("poster.line")), h("div", "acts", save, share, all, tog), msg];
   } },
 ];
 
@@ -668,20 +674,56 @@ function paint(cv, hideName) {
   c.restore();
 }
 
+// ---- every slide as PNG: modern-screenshot (jsdelivr) loads only on click, so the page still works without the CDN.
+// Chat titles on the cards are censored and the cover follows the "hide my name" toggle: any PNG may be shared.
+const SHOT_LIB = "https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/+esm";
+async function slideFiles(hideName, progress) {
+  const { domToBlob } = await import(SHOT_LIB);
+  await fontsReady; await drawing;
+  const cards = [...issue.querySelectorAll(".card p")], titles = cards.map(p => p.textContent);
+  const star = pages[0].el.querySelector(".star"), starText = star.textContent;
+  running.forEach(a => a.finish()); running = [];
+  issue.dataset.busy = str("poster.saving");
+  issue.classList.add("exporting");
+  cards.forEach(p => { p.textContent = str("poster.hidden_title"); });
+  if (hideName && name) { star.textContent = str("you"); fitAll(); }
+  const files = [];
+  try {
+    for (const [i, p] of pages.entries()) {
+      progress(i + 1);
+      let blob;
+      if (p.key === "poster") blob = await posterBlob();
+      else {
+        p.el.classList.add("on");
+        try { blob = await domToBlob(p.el, { scale: 1080 / p.el.offsetWidth, type: "image/png" }); }
+        finally { if (p !== pages[cur]) p.el.classList.remove("on"); }
+      }
+      files.push(new File([blob], `obrolan-${S.year}-${String(i + 1).padStart(2, "0")}.png`, { type: "image/png" }));
+    }
+  } finally {
+    cards.forEach((p, i) => { p.textContent = titles[i]; });
+    if (star.textContent !== starText) { star.textContent = starText; fitAll(); }
+    issue.classList.remove("exporting");
+  }
+  return files;
+}
+function download(blob, file) {
+  const a = h("a"); a.href = URL.createObjectURL(blob); a.download = file;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
 function posterBlob() { return new Promise(r => POSTER.canvas.toBlob(r, "image/png")); }
 const fileName = () => "obrolan-" + S.year + ".png";
 function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? str("poster.saving") : label; }
 if (POSTER) {
-  const { save, share, anon, msg } = POSTER;
+  const { save, share, all, anon, msg } = POSTER;
   anon.addEventListener("change", drawPoster);
   save.addEventListener("click", async () => {
     busy(save, true, str("poster.save"));
     try {
       await drawing;
-      const blob = await posterBlob();
-      const a = h("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      download(await posterBlob(), fileName());
       msg.className = "note caption muted"; msg.textContent = str("poster.saved");
     } catch (err) {
       msg.className = "note caption err"; msg.textContent = str("poster.failed");
@@ -691,6 +733,23 @@ if (POSTER) {
     const probe = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
     share.hidden = !(navigator.canShare && navigator.canShare({ files: [probe] }));
   } catch (e) { share.hidden = true; }
+  all.addEventListener("click", async () => {
+    all.disabled = true;
+    msg.className = "note caption muted";
+    try {
+      const files = await slideFiles(anon.checked, n => { msg.textContent = fmt("poster.saving_all", { n, total: pages.length }); });
+      // phones: one share sheet with every image; elsewhere (or when the tap has gone stale), one download per slide
+      let shared = false;
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try { await navigator.share({ files, title: T.masthead + " " + S.year }); shared = true; }
+        catch (err) { if (err && err.name === "AbortError") { msg.textContent = ""; return; } }
+      }
+      if (!shared) for (const f of files) { download(f, f.name); await new Promise(r => setTimeout(r, 250)); }
+      msg.textContent = fmt("poster.saved_all", { n: files.length });
+    } catch (err) {
+      msg.className = "note caption err"; msg.textContent = str("poster.failed_all");
+    } finally { all.disabled = false; }
+  });
   share.addEventListener("click", async () => {
     busy(share, true, str("poster.share"));
     try {

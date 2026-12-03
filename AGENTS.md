@@ -40,7 +40,7 @@ py -3 examples/synthetic_export.py work/demo/claude-export.json   # synthetic de
 py -3 tests/skill-evals/make_inputs.py              # rebuild the skill-eval input files
 ```
 
-After changing the template, i18n or stats, run `./dev.sh` (Python 3 + Node; Playwright is a dev-only dependency in `package.json`). It rebuilds the examples and `docs/demo.jpg`, screenshots every slide at 390×844 into `work/shots/`, checks the 1080×1920 PNG, and exits non-zero on clipped or overlapping text. If `referensi/data` exists it also renders the owner's real export to `work/real/` (counts only on the terminal). The examples alone:
+After changing the template, i18n or stats, run `./dev.sh` (Python 3 + Node; Playwright is a dev-only dependency in `package.json`). It rebuilds the examples and `docs/demo.jpg`, screenshots every slide at 390×844 into `work/shots/`, checks the 1080×1920 PNG and the "all slides" export (one 1080-wide PNG per slide, needs the CDN), and exits non-zero on clipped or overlapping text. If `referensi/data` exists it also renders the owner's real export to `work/real/` (counts only on the terminal). The examples alone:
 
 ```
 py -3 skills/ai-wrapped/scripts/wrapped.py work/demo/claude-export.json --year 2026 --tz +07:00 --name Sari --narrative examples/narrative.json --out examples/ai-wrapped.html
@@ -60,7 +60,7 @@ py -3 skills/ai-wrapped/scripts/wrapped.py work/demo/claude-export.json --year 2
 - Never commit `referensi/` (private exports and design references) or `work/`.
 - Never print real chat content to a terminal or log; print counts or summaries only. Don't open real exports except through the CLI.
 - Every example, test, fixture and screenshot in the repo uses **synthetic** data.
-- Chat titles may appear in the local HTML story, but never on the PNG poster. `--anon` and `narrative.hide_ids` remove them.
+- Chat titles may appear in the local HTML story, but never on any PNG: the poster never draws them, and the "all slides" export blurs out every title card. `--anon` and `narrative.hide_ids` remove them. Narrative `lines` and `persona` must not quote or paraphrase titles, since they show on the exported slides.
 - The AI layer must not show sensitive topics (health, personal finance, relationships, religion, politics, legal trouble, other named people) without the user's consent. This rule lives in `SKILL.md`; keep it there.
 
 ## Design rules

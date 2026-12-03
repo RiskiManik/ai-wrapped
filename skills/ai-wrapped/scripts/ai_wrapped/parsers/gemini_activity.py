@@ -51,7 +51,8 @@ def parse(doc):
             msgs.append({"role": "user", "ts": ts, "text": prompt})
             if reply:
                 msgs.append({"role": "assistant", "ts": ts, "text": reply})
-        first = s[0][1]
+        # The "title" is the start of the user's first prompt; keep only its first line.
+        first = s[0][1].split("\n", 1)[0].strip()
         out.append({
             "id": "gemini-activity-" + s[0][0].strftime("%Y%m%dT%H%M%S"),
             "source": "gemini-activity",

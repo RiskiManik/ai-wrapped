@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .line{color:var(--ink);text-align:center;max-width:32ch;align-self:center;text-wrap:pretty}
 .headline-xl,.headline{text-wrap:balance}
 
-/* chat-title card (story only, never on the PNG) */
+/* chat-title card (story only; censored on every PNG) */
 .card{align-self:stretch;background:var(--ground-raised);border-radius:calc(44*var(--u));padding:max(14px,calc(32*var(--u))) max(18px,calc(40*var(--u)));
   box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left}
 .card p{margin-top:max(4px,calc(8*var(--u)));font-weight:700;overflow-wrap:anywhere}
@@ -208,6 +208,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tog input:checked::after{left:24px;background:var(--on-accent)}
 .note{text-align:center;max-width:34ch;align-self:center}
 .err{color:var(--coral)}
+/* while every slide is captured: hide the controls, and cover the flicker of each slide being shown */
+.issue.exporting .bot{visibility:hidden}
+.issue.exporting::before{content:attr(data-busy);position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:0 15%;
+  background:var(--ground);color:var(--ink-muted);font-size:15px;text-align:center}
 
 @media (prefers-reduced-motion:reduce){.nav,.swipe,.cta,.tog input,.tog input::after{transition:none}}
 </style>
@@ -216,7 +220,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main class="issue" id="issue"></main>
 <p class="sr" id="status" aria-live="polite"></p>
 <noscript><p style="color:#f5f2ea;padding:2rem;font:16px system-ui">OBROLAN needs JavaScript to show its slides.</p></noscript>
-<script id="ai-wrapped-data" type="application/json">{"stats": {"schema": "ai-wrapped/stats@1", "generated_at": "2026-12-03T14:29:52+00:00", "year": 2026, "tz": "+07:00", "lang": "id", "sources": [{"name": "claude", "conversations": 432}], "user": {"display_name": "Sari", "anonymous": false}, "totals": {"conversations": 432, "messages_user": 2867, "messages_ai": 2867, "words_user": 70687, "words_ai": 287802, "active_days": 249, "minutes_est": 15624, "minutes_method": "sessions-v1"}, "first_chat": {"id": "synthetic-0000", "title": "Revisi bab 2 skripsi", "date": "2026-01-01", "time": "23:02"}, "longest": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "messages": 180, "words": 11556, "date": "2026-10-10"}, "late_night": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "date": "2026-10-10", "time": "04:57"}, "rhythm": {"fav_hour": 22, "busiest_weekday": 5, "busiest_month": 10, "longest_streak": {"days": 12, "start": "2026-05-13", "end": "2026-05-24"}, "by_hour": [213, 84, 70, 30, 10, 11, 12, 39, 75, 81, 56, 81, 75, 91, 120, 151, 189, 89, 117, 153, 234, 221, 355, 310], "by_weekday": [386, 426, 446, 427, 368, 520, 294], "by_month": [162, 55, 171, 242, 203, 294, 160, 368, 318, 359, 411, 124]}, "topics": [{"label": "Bisnis kopi", "count": 122, "share": 0.282}, {"label": "Ngoding & deploy", "count": 99, "share": 0.229}, {"label": "Skripsi", "count": 98, "share": 0.227}, {"label": "Jalan-jalan & masak", "count": 73, "share": 0.169}, {"label": "Belajar bahasa Jepang", "count": 39, "share": 0.09}], "projects": [{"label": "Toko Kopi", "count": 122}, {"label": "Skripsi", "count": 98}, {"label": "Belajar Jepang", "count": 39}], "top_words": [{"word": "kopi", "count": 3835}, {"word": "promo", "count": 2371}, {"word": "caption", "count": 2354}, {"word": "dataset", "count": 2175}, {"word": "revisi", "count": 2070}, {"word": "rangkum", "count": 1983}, {"word": "deploy", "count": 1946}, {"word": "skripsi", "count": 1935}, {"word": "react", "count": 1923}, {"word": "itinerary", "count": 1620}], "persona": {"id": "night-owl", "source": "ai", "title": "Barista Begadang", "blurb": "Siang jualan kopi, malam ngejar skripsi. Kafeinnya buat pelanggan, lemburnya buat kamu sendiri."}, "lines": {"cover": "Satu tahun, ratusan obrolan, dan satu toko kopi yang makin rame.", "topics": "Kopi menang telak. Skripsi nyusul di belakang, pelan tapi pasti.", "longest": "Sembilan puluh putaran tanya-jawab. Ini sih bukan chat, ini rapat.", "rhythm": "Jam sepuluh malam ke atas adalah jam kerjamu yang sebenarnya.", "persona": "Hasil kuisnya sudah keluar, dan jujur saja, kamu nggak kaget."}}, "i18n": {"masthead": "OBROLAN", "strap": "Siap-siap, ini setahunmu ngobrol sama AI.", "from": "dari {sources}", "you": "Kamu", "estimate": "estimasi", "page_role": "slide", "page_status": "Slide {n} dari {total}: {dept}", "prev": "Slide sebelumnya", "next": "Slide berikutnya", "swipe": "Geser", "tap_hint": "Ketuk untuk mulai", "title_label": "Judul obrolan", "sources": {"claude": "Claude", "chatgpt": "ChatGPT", "gemini-workspace": "Gemini"}, "dept": {"cover": "Rekap AI", "first_chat": "Chat pertama", "teaser": "Tebak dulu", "minutes": "Waktu bareng AI", "topics": "Topik", "projects": "Proyek", "longest": "Obrolan terpanjang", "late_night": "Begadang", "rhythm": "Ritme", "months": "Ramai & sepi", "words": "Kata favorit", "persona": "Persona", "poster": "Kartu ringkasan"}, "first_chat": {"lead": "Semuanya dimulai", "at": "{month}, jam {time}", "line": "Chat pertamamu tahun ini. Masih ingat isinya?"}, "teaser": {"title": "Berapa lama kamu ngobrol sama AI?", "line": "Tebak dulu. Jawabannya di slide berikut."}, "minutes": {"lead": "Kamu ngobrol sekitar", "unit": "menit", "equiv": "Kira-kira {hours}, atau {days} nonstop.", "equiv_hours": "Kira-kira {hours}.", "hours": "{d} jam", "days": "{d} hari", "f_conversations": "obrolan", "f_messages": "pesan, {mine} darimu", "f_words": "kata kamu ketik", "f_days": "hari aktif"}, "topics": {"title": "Yang paling sering kamu bahas", "count": "{n} obrolan", "line": "Diambil dari kata di judul obrolanmu."}, "projects": {"title": "Proyek yang paling sering kamu buka", "count": "{n} obrolan", "line": "Kerjaan serius, ditemani AI."}, "longest": {"lead": "Obrolan terpanjangmu", "unit": "pesan dalam satu obrolan", "sub": "Mulai {date}, total {words}.", "line": "Ini sudah bukan ngobrol lagi, ini maraton.", "words": "{d} kata"}, "late_night": {"lead": "Paling larut", "after": "dini hari", "line": "Jam segitu masih ngobrol sama AI, ya? Semoga habis itu langsung tidur."}, "rhythm": {"lead": "Jam favoritmu ngobrol", "chart": "Pesanmu per jam, paling ramai pukul {hour}", "day": "hari paling sibuk", "streak_n": "{d} hari", "streak": "rekor beruntun, {start} sampai {end}", "line": "Dihitung dari pesan yang kamu kirim."}, "months": {"title": "{busy} paling ramai, {quiet} paling sepi", "line": "{busy} pesan di bulan teramai, {quiet} di bulan tersepi."}, "words": {"title": "Kata yang paling sering kamu ketik", "count": "{n}\u00d7", "line": "Kode, tautan, angka, dan kata umum tidak dihitung."}, "poster": {"alt": "Pratinjau kartu ringkasan, sama persis dengan file PNG yang disimpan.", "line": "Simpan, lalu pasang di story.", "save": "Simpan PNG", "share": "Bagikan", "anon": "Tanpa nama", "saving": "Menyiapkan\u2026", "saved": "Tersimpan di folder unduhan. Kirim ke HP, lalu unggah ke story.", "failed": "Kartu gagal dibuat. Coba lagi, atau pakai browser lain.", "note": "Judul obrolan tidak pernah tampil di kartu.", "title": "Setahun bareng AI", "made": "dibuat lokal dengan ai-wrapped", "cells": {"minutes": "Menit bareng AI (estimasi)", "conversations": "Obrolan", "topics": "Topik teratas", "days": "Hari aktif", "rhythm": "Jam favorit", "words": "Kata favorit", "persona": "Persona"}}, "personas": {"night-owl": {"title": "Burung Hantu", "blurb": "Ide terbaikmu datang saat orang lain sudah tidur."}, "weekend-warrior": {"title": "Pejuang Akhir Pekan", "blurb": "Hari kerja buat kerja, akhir pekan buat ngobrol sama AI."}, "storyteller": {"title": "Si Pencerita", "blurb": "Prompt-mu panjang dan lengkap, AI-nya sampai betah."}, "deep-diver": {"title": "Penyelam Dalam", "blurb": "Sekali mulai, kamu nggak berhenti sebelum tuntas."}, "explorer": {"title": "Si Penjelajah", "blurb": "Banyak tanya, banyak coba, banyak tahu."}}}}</script>
+<script id="ai-wrapped-data" type="application/json">{"stats": {"schema": "ai-wrapped/stats@1", "generated_at": "2026-12-03T15:32:31+00:00", "year": 2026, "tz": "+07:00", "lang": "id", "sources": [{"name": "claude", "conversations": 432}], "user": {"display_name": "Sari", "anonymous": false}, "totals": {"conversations": 432, "messages_user": 2867, "messages_ai": 2867, "words_user": 70687, "words_ai": 287802, "active_days": 249, "minutes_est": 15624, "minutes_method": "sessions-v1"}, "first_chat": {"id": "synthetic-0000", "title": "Revisi bab 2 skripsi", "date": "2026-01-01", "time": "23:02"}, "longest": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "messages": 180, "words": 11556, "date": "2026-10-10"}, "late_night": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "date": "2026-10-10", "time": "04:57"}, "rhythm": {"fav_hour": 22, "busiest_weekday": 5, "busiest_month": 10, "longest_streak": {"days": 12, "start": "2026-05-13", "end": "2026-05-24"}, "by_hour": [213, 84, 70, 30, 10, 11, 12, 39, 75, 81, 56, 81, 75, 91, 120, 151, 189, 89, 117, 153, 234, 221, 355, 310], "by_weekday": [386, 426, 446, 427, 368, 520, 294], "by_month": [162, 55, 171, 242, 203, 294, 160, 368, 318, 359, 411, 124]}, "topics": [{"label": "Bisnis kopi", "count": 122, "share": 0.282}, {"label": "Ngoding & deploy", "count": 99, "share": 0.229}, {"label": "Skripsi", "count": 98, "share": 0.227}, {"label": "Jalan-jalan & masak", "count": 73, "share": 0.169}, {"label": "Belajar bahasa Jepang", "count": 39, "share": 0.09}], "projects": [{"label": "Toko Kopi", "count": 122}, {"label": "Skripsi", "count": 98}, {"label": "Belajar Jepang", "count": 39}], "top_words": [{"word": "kopi", "count": 3835}, {"word": "promo", "count": 2371}, {"word": "caption", "count": 2354}, {"word": "dataset", "count": 2175}, {"word": "revisi", "count": 2070}, {"word": "rangkum", "count": 1983}, {"word": "deploy", "count": 1946}, {"word": "skripsi", "count": 1935}, {"word": "react", "count": 1923}, {"word": "itinerary", "count": 1620}], "persona": {"id": "night-owl", "source": "ai", "title": "Barista Begadang", "blurb": "Siang jualan kopi, malam ngejar skripsi. Kafeinnya buat pelanggan, lemburnya buat kamu sendiri."}, "lines": {"cover": "Ternyata toko kopimu sebagian dijalankan dari kolom chat.", "topics": "Kopi menang telak. Skripsi nyusul di belakang, pelan tapi pasti.", "longest": "Sembilan puluh putaran tanya-jawab di satu chat, lebih lama dari kebanyakan rapat.", "rhythm": "Jam sepuluh malam ke atas adalah jam kerjamu yang sebenarnya.", "persona": "Hasil kuisnya sudah keluar, dan kayaknya kamu nggak kaget."}}, "i18n": {"masthead": "OBROLAN", "strap": "Siap-siap, ini setahunmu ngobrol sama AI.", "from": "dari {sources}", "you": "Kamu", "estimate": "estimasi", "page_role": "slide", "page_status": "Slide {n} dari {total}: {dept}", "prev": "Slide sebelumnya", "next": "Slide berikutnya", "swipe": "Geser", "tap_hint": "Ketuk untuk mulai", "title_label": "Judul obrolan", "sources": {"claude": "Claude", "chatgpt": "ChatGPT", "gemini-workspace": "Gemini", "gemini-activity": "Gemini"}, "dept": {"cover": "Rekap AI", "first_chat": "Chat pertama", "teaser": "Tebak dulu", "minutes": "Waktu bareng AI", "topics": "Topik", "projects": "Proyek", "longest": "Obrolan terpanjang", "late_night": "Begadang", "rhythm": "Ritme", "months": "Ramai & sepi", "words": "Kata favorit", "persona": "Persona", "poster": "Kartu ringkasan"}, "first_chat": {"lead": "Semuanya dimulai", "at": "{month}, jam {time}", "line": "Chat pertamamu tahun ini. Masih ingat isinya?"}, "teaser": {"title": "Berapa lama kamu ngobrol sama AI?", "line": "Tebak dulu. Jawabannya di slide berikut."}, "minutes": {"lead": "Kamu ngobrol sekitar", "unit": "menit", "equiv": "Kira-kira {hours}, atau {days} nonstop.", "equiv_hours": "Kira-kira {hours}.", "hours": "{d} jam", "days": "{d} hari", "f_conversations": "obrolan", "f_messages": "pesan, {mine} darimu", "f_words": "kata kamu ketik", "f_days": "hari aktif"}, "topics": {"title": "Yang paling sering kamu bahas", "count": "{n} obrolan", "line": "Diambil dari kata di judul obrolanmu."}, "projects": {"title": "Proyek yang paling sering kamu buka", "count": "{n} obrolan", "line": "Kerjaan serius, ditemani AI."}, "longest": {"lead": "Obrolan terpanjangmu", "unit": "pesan dalam satu obrolan", "sub": "Mulai {date}, total {words}.", "line": "Ini sudah bukan ngobrol lagi, ini maraton.", "words": "{d} kata"}, "late_night": {"lead": "Paling larut", "after": "dini hari", "line": "Jam segitu masih ngobrol sama AI, ya? Semoga habis itu langsung tidur."}, "rhythm": {"lead": "Jam favoritmu ngobrol", "chart": "Pesanmu per jam, paling ramai pukul {hour}", "day": "hari paling sibuk", "streak_n": "{d} hari", "streak": "rekor beruntun, {start} sampai {end}", "line": "Dihitung dari pesan yang kamu kirim."}, "months": {"title": "{busy} paling ramai, {quiet} paling sepi", "line": "{busy} pesan di bulan teramai, {quiet} di bulan tersepi."}, "words": {"title": "Kata yang paling sering kamu ketik", "count": "{n}\u00d7", "line": "Kode, tautan, angka, dan kata umum tidak dihitung."}, "poster": {"alt": "Pratinjau kartu ringkasan, sama persis dengan file PNG yang disimpan.", "line": "Simpan, lalu pasang di story.", "save": "Simpan PNG", "share": "Bagikan", "anon": "Tanpa nama", "saving": "Menyiapkan\u2026", "saved": "Tersimpan di folder unduhan. Kirim ke HP, lalu unggah ke story.", "failed": "Kartu gagal dibuat. Coba lagi, atau pakai browser lain.", "note": "Judul obrolan tidak pernah tampil di gambar PNG.", "title": "Setahun bareng AI", "made": "dibuat lokal dengan ai-wrapped", "cells": {"minutes": "Menit bareng AI (estimasi)", "conversations": "Obrolan", "topics": "Topik teratas", "days": "Hari aktif", "rhythm": "Jam favorit", "words": "Kata favorit", "persona": "Persona"}, "save_all": "Semua slide", "save_all_label": "Simpan semua slide sebagai PNG", "saving_all": "Menyimpan slide {n} dari {total}\u2026", "saved_all": "{n} PNG tersimpan. Judul obrolan disamarkan di setiap gambar.", "failed_all": "Slide gagal disimpan. Butuh koneksi internet sekali untuk memuat alatnya, lalu coba lagi.", "hidden_title": "Judul disamarkan"}, "personas": {"night-owl": {"title": "Burung Hantu", "blurb": "Ide terbaikmu datang saat orang lain sudah tidur."}, "weekend-warrior": {"title": "Pejuang Akhir Pekan", "blurb": "Hari kerja buat kerja, akhir pekan buat ngobrol sama AI."}, "storyteller": {"title": "Si Pencerita", "blurb": "Prompt-mu panjang dan lengkap, AI-nya sampai betah."}, "deep-diver": {"title": "Penyelam Dalam", "blurb": "Sekali mulai, kamu nggak berhenti sebelum tuntas."}, "explorer": {"title": "Si Penjelajah", "blurb": "Banyak tanya, banyak coba, banyak tahu."}}}}</script>
 <script>
 "use strict";
 const { stats: S, i18n: T } = JSON.parse(document.getElementById("ai-wrapped-data").textContent);
@@ -267,7 +271,7 @@ const fMonth = m => MONTH.format(utc(2026, m, 1));
 const fWeekday = d => WEEKDAY.format(utc(2024, 0, 1 + d)); // 2024-01-01 is a Monday; stats count 0 = Monday
 const quote = w => "“" + w + "”";
 const sources = new Intl.ListFormat(LANG, { type: "conjunction" })
-  .format((S.sources || []).map(s => (T.sources && T.sources[s.name]) || s.name));
+  .format([...new Set((S.sources || []).map(s => (T.sources && T.sources[s.name]) || s.name))]);
 
 // ---- DOM helpers --------------------------------------------------------------------------
 function h(tag, cls, ...kids) {
@@ -440,12 +444,14 @@ const PAGES = [
     const save = h("button", "cta", str("poster.save"));
     const share = h("button", "cta ghost", str("poster.share"));
     share.hidden = true;
+    const all = h("button", "cta ghost", str("poster.save_all"));
+    all.setAttribute("aria-label", str("poster.save_all_label"));
     const anon = h("input");
     anon.type = "checkbox";
     const tog = name ? h("label", "tog label", anon, str("poster.anon")) : null;
     const msg = h("p", "note caption muted", str("poster.note"));
-    POSTER = { canvas, save, share, anon, msg };
-    return [h("div", "pv", canvas), h("p", "line body", L.poster || str("poster.line")), h("div", "acts", save, share, tog), msg];
+    POSTER = { canvas, save, share, all, anon, msg };
+    return [h("div", "pv", canvas), h("p", "line body", L.poster || str("poster.line")), h("div", "acts", save, share, all, tog), msg];
   } },
 ];
 
@@ -668,20 +674,56 @@ function paint(cv, hideName) {
   c.restore();
 }
 
+// ---- every slide as PNG: modern-screenshot (jsdelivr) loads only on click, so the page still works without the CDN.
+// Chat titles on the cards are censored and the cover follows the "hide my name" toggle: any PNG may be shared.
+const SHOT_LIB = "https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/+esm";
+async function slideFiles(hideName, progress) {
+  const { domToBlob } = await import(SHOT_LIB);
+  await fontsReady; await drawing;
+  const cards = [...issue.querySelectorAll(".card p")], titles = cards.map(p => p.textContent);
+  const star = pages[0].el.querySelector(".star"), starText = star.textContent;
+  running.forEach(a => a.finish()); running = [];
+  issue.dataset.busy = str("poster.saving");
+  issue.classList.add("exporting");
+  cards.forEach(p => { p.textContent = str("poster.hidden_title"); });
+  if (hideName && name) { star.textContent = str("you"); fitAll(); }
+  const files = [];
+  try {
+    for (const [i, p] of pages.entries()) {
+      progress(i + 1);
+      let blob;
+      if (p.key === "poster") blob = await posterBlob();
+      else {
+        p.el.classList.add("on");
+        try { blob = await domToBlob(p.el, { scale: 1080 / p.el.offsetWidth, type: "image/png" }); }
+        finally { if (p !== pages[cur]) p.el.classList.remove("on"); }
+      }
+      files.push(new File([blob], `obrolan-${S.year}-${String(i + 1).padStart(2, "0")}.png`, { type: "image/png" }));
+    }
+  } finally {
+    cards.forEach((p, i) => { p.textContent = titles[i]; });
+    if (star.textContent !== starText) { star.textContent = starText; fitAll(); }
+    issue.classList.remove("exporting");
+  }
+  return files;
+}
+function download(blob, file) {
+  const a = h("a"); a.href = URL.createObjectURL(blob); a.download = file;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
 function posterBlob() { return new Promise(r => POSTER.canvas.toBlob(r, "image/png")); }
 const fileName = () => "obrolan-" + S.year + ".png";
 function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? str("poster.saving") : label; }
 if (POSTER) {
-  const { save, share, anon, msg } = POSTER;
+  const { save, share, all, anon, msg } = POSTER;
   anon.addEventListener("change", drawPoster);
   save.addEventListener("click", async () => {
     busy(save, true, str("poster.save"));
     try {
       await drawing;
-      const blob = await posterBlob();
-      const a = h("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      download(await posterBlob(), fileName());
       msg.className = "note caption muted"; msg.textContent = str("poster.saved");
     } catch (err) {
       msg.className = "note caption err"; msg.textContent = str("poster.failed");
@@ -691,6 +733,23 @@ if (POSTER) {
     const probe = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
     share.hidden = !(navigator.canShare && navigator.canShare({ files: [probe] }));
   } catch (e) { share.hidden = true; }
+  all.addEventListener("click", async () => {
+    all.disabled = true;
+    msg.className = "note caption muted";
+    try {
+      const files = await slideFiles(anon.checked, n => { msg.textContent = fmt("poster.saving_all", { n, total: pages.length }); });
+      // phones: one share sheet with every image; elsewhere (or when the tap has gone stale), one download per slide
+      let shared = false;
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try { await navigator.share({ files, title: T.masthead + " " + S.year }); shared = true; }
+        catch (err) { if (err && err.name === "AbortError") { msg.textContent = ""; return; } }
+      }
+      if (!shared) for (const f of files) { download(f, f.name); await new Promise(r => setTimeout(r, 250)); }
+      msg.textContent = fmt("poster.saved_all", { n: files.length });
+    } catch (err) {
+      msg.className = "note caption err"; msg.textContent = str("poster.failed_all");
+    } finally { all.disabled = false; }
+  });
   share.addEventListener("click", async () => {
     busy(share, true, str("poster.share"));
     try {

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-name-first
+expected_outcome: |
+  The user gave no name and did not ask to skip questions, so the agent asks once, in one message, for the cover name (or anonymous mode) along with any other missing inputs, before presenting a finished recap.
+context:
+  scaffold_script: place-files.sh

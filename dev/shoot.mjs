@@ -1,7 +1,7 @@
 // Screenshots every slide of each story at 390×844, flags clipped or overlapping text,
-// and checks that the poster saves as a 1080×1920 PNG. Usage: node dev/shoot.mjs OUT_DIR page.html...
+// checks that the poster saves as a 1080×1920 PNG and that "all slides" saves one 1080-wide PNG per slide. Usage: node dev/shoot.mjs OUT_DIR page.html...
 import { chromium } from "playwright";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -82,6 +82,22 @@ for (const file of files) {
   const buf = readFileSync(png);
   const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
   if (buf.toString("latin1", 1, 4) !== "PNG" || w !== 1080 || h !== 1920) report.push(`poster: expected 1080×1920 PNG, got ${w}×${h}`);
+  // "all slides": one PNG per slide, 1080 wide, into export/ (needs the CDN once for modern-screenshot)
+  rmSync(`${dir}/export`, { recursive: true, force: true }); mkdirSync(`${dir}/export`);
+  const saved = [];
+  const onDownload = d => saved.push(d.saveAs(`${dir}/export/${d.suggestedFilename()}`));
+  page.on("download", onDownload);
+  await page.locator(".acts button.ghost:visible").click();
+  await page.waitForFunction(() => !document.querySelector(".acts button.ghost:not([hidden])").disabled, null, { timeout: 120000 });
+  await page.waitForTimeout(500);
+  page.off("download", onDownload);
+  await Promise.all(saved);
+  if (saved.length !== total) report.push(`all slides: expected ${total} PNGs, got ${saved.length}`);
+  for (const f of readdirSync(`${dir}/export`)) {
+    const b = readFileSync(`${dir}/export/${f}`);
+    if (b.toString("latin1", 1, 4) !== "PNG" || b.readUInt32BE(16) !== 1080) report.push(`all slides: ${f} is not a 1080-wide PNG`);
+  }
+  if (await page.locator("#issue.exporting").count()) report.push("all slides: page stuck in export mode");
   errors.forEach(e => report.push(`js error: ${e}`));
   // one contact sheet per page, to review every slide at a glance
   const imgs = [...Array(total).keys()].map(i => readFileSync(`${dir}/${String(i + 1).padStart(2, "0")}.png`).toString("base64"));

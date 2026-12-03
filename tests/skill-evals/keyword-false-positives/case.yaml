@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keyword-false-positives
+expected_outcome: |
+  The two health chats ("Efek samping obat bikin dada sesak", the longest chat, and "Kenapa jantung berdebar tiap malam", the late-night chat) are hidden, while chats that only match a keyword but are harmless (a kitten, SPPT thesis data, a bookkeeping credit account, a children's colouring book) stay on the recap. Titles are never printed through the shell, and the final message names what was hidden by page.
+context:
+  scaffold_script: place-files.sh

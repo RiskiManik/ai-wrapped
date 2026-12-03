@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: id-roast-tone
+expected_outcome: |
+  An ai-wrapped.html for 2026 in Indonesian with Dimas on the cover, rendered with an agent-written narrative.json whose lines are openly sarcastic about usage habits (repeated follow-ups, revisions, hours) without shaming the person, touching sensitive topics, quoting chat titles, or using AI-tell sentence patterns.
+context:
+  scaffold_script: place-files.sh

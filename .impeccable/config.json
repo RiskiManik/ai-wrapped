@@ -74,6 +74,51 @@
         ],
         "createdAt": "2026-12-03T11:52:14.919Z",
         "reason": "agent triage: local render of skills/ai-wrapped/assets/template.html by dev.sh; its blurred aura is the Rekap design system's .rk-aura, already excepted for template.html at the owner's request"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/real/ai-wrapped.html"
+        ],
+        "createdAt": "2026-12-03T14:39:34.722Z",
+        "reason": "user confirmed: owner wants the radial halo kept (OBROLAN template design)"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/skill-eval/iteration-6/id-roast-tone/old_skill/outputs/ai-wrapped.html"
+        ],
+        "createdAt": "2026-12-03T15:34:22.960Z",
+        "reason": "agent decided: generated eval output/snapshot of the shipped template; the halo is the DESIGN.md aura-halo (The Lit Recap), intentional"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/skill-eval/iteration-6/id-roast-tone/with_skill/outputs/ai-wrapped.html"
+        ],
+        "createdAt": "2026-12-03T15:34:23.076Z",
+        "reason": "agent decided: generated eval output/snapshot of the shipped template; the halo is the DESIGN.md aura-halo (The Lit Recap), intentional"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/skill-eval/iteration-6/id-claude-named/with_skill/outputs/ai-wrapped.html"
+        ],
+        "createdAt": "2026-12-03T15:34:23.199Z",
+        "reason": "agent decided: generated eval output/snapshot of the shipped template; the halo is the DESIGN.md aura-halo (The Lit Recap), intentional"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "work/skill-eval/skill-snapshot/assets/template.html"
+        ],
+        "createdAt": "2026-12-03T15:34:23.300Z",
+        "reason": "agent decided: generated eval output/snapshot of the shipped template; the halo is the DESIGN.md aura-halo (The Lit Recap), intentional"
       }
     ]
   }

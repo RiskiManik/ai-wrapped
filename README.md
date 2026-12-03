@@ -8,7 +8,7 @@
 
 - **Private.** Everything runs on your computer, with no account, upload or telemetry. Your export never leaves your machine.
 - **Works without AI.** A small Python script does all the counting and builds the page.
-- **Better with AI.** Any coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode, ...) can add human topic names, a persona and one line per page. The agent only reads your chat **titles** and numbers, never your messages.
+- **Better with AI.** Any coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode, ...) can add human topic names, a persona and one line per page. The agent only reads your chat **titles** and numbers, never your messages. (Gemini My Activity has no titles, so there a "title" is the first line of each chat's first prompt, up to 60 characters.)
 - **Several sources at once.** Pass Claude and ChatGPT exports together to get one combined recap.
 
 **Demo:** open [`examples/ai-wrapped.html`](examples/ai-wrapped.html) (Indonesian, with AI narrative) or [`examples/ai-wrapped.en.html`](examples/ai-wrapped.en.html) (English, anonymous, no AI). Download the file and open it in a browser. Both are built from a made-up export.
@@ -52,6 +52,8 @@ Then ask your agent something like:
 
 The agent runs the script, groups your chats into topics, writes the captions, checks for sensitive topics (health, money, relationships, ...) and asks before showing any, then gives you the HTML file.
 
+The captions are warm by default. Ask for a roast if you want them sarcastic: the agent then teases your habits harder (the same follow-up typed forty times, a chapter revised for months) but still leaves sensitive topics alone.
+
 **Agent without skill support?** Paste this:
 
 > Download https://github.com/RiskiManik/ai-wrapped, read `skills/ai-wrapped/SKILL.md` and follow it exactly to build my yearly AI recap from `<path to my export>`. Never open my export directly: only read the `titles.json` and `stats.json` files the script writes.
@@ -86,8 +88,9 @@ Open `ai-wrapped.html` in a browser, then tap (or use the arrow keys) to turn th
 
 - **Save PNG** downloads the 1080×1920 poster.
 - **Share** opens your phone's share sheet. On a laptop it downloads the PNG instead; send that to your phone and post it from there.
+- **All slides** saves every slide as its own PNG (1080 wide), with chat titles blurred out. It loads a small library from cdn.jsdelivr.net the first time, so it needs an internet connection.
 
-**Share the PNG, not the HTML.** The HTML file shows your chat titles. The poster never does.
+**Share the PNGs, not the HTML.** The HTML file shows your chat titles. The PNGs never do.
 
 ## How the numbers work
 

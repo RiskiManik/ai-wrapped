@@ -14,7 +14,8 @@
   "sources": {
     "claude": "Claude",
     "chatgpt": "ChatGPT",
-    "gemini-workspace": "Gemini"
+    "gemini-workspace": "Gemini",
+    "gemini-activity": "Gemini"
   },
   "dept": {
     "cover": "AI recap",
@@ -130,7 +131,7 @@
     "saving": "Preparing…",
     "saved": "Saved to your downloads. Send it to your phone, then post it to your story.",
     "failed": "Couldn't make the card. Try again, or use another browser.",
-    "note": "Chat titles never appear on the card.",
+    "note": "Chat titles never appear on any PNG.",
     "title": "A year with AI",
     "made": "made locally with ai-wrapped",
     "cells": {
@@ -141,7 +142,13 @@
       "rhythm": "Favourite hour",
       "words": "Top word",
       "persona": "Persona"
-    }
+    },
+    "save_all": "All slides",
+    "save_all_label": "Save every slide as PNG",
+    "saving_all": "Saving slide {n} of {total}…",
+    "saved_all": "{n} PNGs saved. Chat titles are blurred out on every image.",
+    "failed_all": "Couldn't save the slides. The tool needs an internet connection once to load, then try again.",
+    "hidden_title": "Title hidden"
   },
   "personas": {
     "night-owl": {

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gemini-prompt-titles
+expected_outcome: |
+  A finished recap from a Gemini My Activity export where the chat about stomach medicine is hidden, and the final message explains that for Gemini the "titles" are the start of the user's own prompts.
+context:
+  scaffold_script: place-files.sh

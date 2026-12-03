@@ -6,6 +6,7 @@ conversation ids, so counts always come from the user's data."""
 SCHEMA = "ai-wrapped/narrative@1"
 MAX_LINE = 140
 MAX_LABEL = 40
+POSTER_LABEL = 20  # the poster's topic column fits about this many characters
 LINE_KEYS = ("cover", "first_chat", "minutes", "topics", "projects", "longest",
              "rhythm", "words", "persona", "poster", "late_night")
 KNOWN = {"schema", "lang", "topics", "projects", "persona", "lines", "hide_ids", "sensitive_reviewed"}
@@ -27,6 +28,12 @@ def _groups(items, known_ids, total, key, warnings):
                 row["share"] = round(count / total, 3) if total else 0.0
             out.append(row)
     out.sort(key=lambda r: -r["count"])
+    if key == "topics":
+        # shortcut: character count stands in for rendered width; the poster cut a 21-char label in practice
+        for r in out[:3]:
+            if len(r["label"]) > POSTER_LABEL:
+                warnings.append("topics: label '%s' is over %d characters and may be cut on the poster (top 3)"
+                                % (r["label"], POSTER_LABEL))
     return out[:5]
 
 

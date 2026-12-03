@@ -14,7 +14,8 @@
   "sources": {
     "claude": "Claude",
     "chatgpt": "ChatGPT",
-    "gemini-workspace": "Gemini"
+    "gemini-workspace": "Gemini",
+    "gemini-activity": "Gemini"
   },
   "dept": {
     "cover": "Rekap AI",
@@ -100,7 +101,7 @@
     "saving": "Menyiapkan…",
     "saved": "Tersimpan di folder unduhan. Kirim ke HP, lalu unggah ke story.",
     "failed": "Kartu gagal dibuat. Coba lagi, atau pakai browser lain.",
-    "note": "Judul obrolan tidak pernah tampil di kartu.",
+    "note": "Judul obrolan tidak pernah tampil di gambar PNG.",
     "title": "Setahun bareng AI",
     "made": "dibuat lokal dengan ai-wrapped",
     "cells": {
@@ -111,7 +112,13 @@
       "rhythm": "Jam favorit",
       "words": "Kata favorit",
       "persona": "Persona"
-    }
+    },
+    "save_all": "Semua slide",
+    "save_all_label": "Simpan semua slide sebagai PNG",
+    "saving_all": "Menyimpan slide {n} dari {total}…",
+    "saved_all": "{n} PNG tersimpan. Judul obrolan disamarkan di setiap gambar.",
+    "failed_all": "Slide gagal disimpan. Butuh koneksi internet sekali untuk memuat alatnya, lalu coba lagi.",
+    "hidden_title": "Judul disamarkan"
   },
   "personas": {
     "night-owl": {

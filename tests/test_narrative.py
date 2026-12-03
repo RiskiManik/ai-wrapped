@@ -39,6 +39,12 @@ class Narrative(unittest.TestCase):
         self.assertEqual(len(s["lines"]["cover"]), MAX_LINE)
         self.assertTrue(any("cover" in w for w in warnings))
 
+    def test_long_topic_label_warns_for_poster(self):
+        _, warnings = apply({"topics": [{"label": "Prompt, logo & desain", "ids": ["a"]}]})
+        self.assertTrue(any("poster" in w for w in warnings))
+        _, warnings = apply({"topics": [{"label": "Website & WordPress", "ids": ["a"]}]})
+        self.assertEqual(warnings, [])
+
     def test_hide_ids_removes_titles(self):
         s, _ = apply({"hide_ids": ["a"]})
         self.assertIsNone(s["first_chat"]["title"])
