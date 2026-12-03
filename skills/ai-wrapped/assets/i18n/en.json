@@ -46,7 +46,16 @@
       "one": "minute",
       "other": "minutes"
     },
-    "equiv": "That's roughly {hours} hours, or {days} days straight.",
+    "equiv": "That's roughly {hours}, or {days} straight.",
+    "equiv_hours": "That's roughly {hours}.",
+    "hours": {
+      "one": "{d} hour",
+      "other": "{d} hours"
+    },
+    "days": {
+      "one": "{d} day",
+      "other": "{d} days"
+    },
     "f_conversations": {
       "one": "chat",
       "other": "chats"

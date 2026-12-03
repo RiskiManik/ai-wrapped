@@ -43,7 +43,10 @@
   "minutes": {
     "lead": "Kamu ngobrol sekitar",
     "unit": "menit",
-    "equiv": "Kira-kira {hours} jam, atau {days} hari nonstop.",
+    "equiv": "Kira-kira {hours}, atau {days} nonstop.",
+    "equiv_hours": "Kira-kira {hours}.",
+    "hours": "{d} jam",
+    "days": "{d} hari",
     "f_conversations": "obrolan",
     "f_messages": "pesan, {mine} darimu",
     "f_words": "kata kamu ketik",
