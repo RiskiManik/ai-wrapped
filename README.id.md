@@ -131,7 +131,7 @@ Buka `ai-wrapped.html` di browser, lalu tap (atau pakai tombol panah) untuk memb
 
 - **Simpan PNG** mengunduh poster 1080×1920.
 - **Bagikan** membuka menu share di HP. Di laptop, tombol ini mengunduh PNG; kirim file itu ke HP lalu posting dari sana.
-- **Semua slide** menyimpan setiap slide sebagai PNG sendiri (lebar 1080), dengan judul chat disamarkan. Tombol ini memuat library kecil dari cdn.jsdelivr.net saat pertama dipakai, jadi butuh koneksi internet.
+- **Semua slide** menyimpan setiap slide sebagai PNG (lebar 1080), dengan judul chat disamarkan. Di HP tombol ini membuka menu share berisi semua gambar; di laptop hasilnya satu file `obrolan-2026.zip`. Tombol ini memuat library kecil dari cdn.jsdelivr.net saat pertama dipakai, jadi butuh koneksi internet.
 
 **Bagikan PNG-nya, bukan HTML-nya.** File HTML menampilkan judul-judul chat-mu, PNG tidak pernah.
 

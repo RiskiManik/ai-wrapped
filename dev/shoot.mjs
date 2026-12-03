@@ -1,12 +1,27 @@
 // Screenshots every slide of each story at 390×844, flags clipped or overlapping text,
-// checks that the poster saves as a 1080×1920 PNG and that "all slides" saves one 1080-wide PNG per slide. Usage: node dev/shoot.mjs OUT_DIR page.html...
+// checks that the poster saves as a 1080×1920 PNG and that "all slides" saves one zip of 1080-wide PNGs. Usage: node dev/shoot.mjs OUT_DIR page.html...
 import { chromium } from "playwright";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import zlib from "node:zlib";
 
 const [outDir, ...files] = process.argv.slice(2);
 if (!outDir || !files.length) { console.error("usage: node dev/shoot.mjs OUT_DIR page.html..."); process.exit(2); }
+
+// Reads the template's stored (method 0) zip via its local headers and checks each CRC.
+function unzipStored(buf, report) {
+  const out = [];
+  for (let o = 0; buf.readUInt32LE(o) === 0x04034b50;) {
+    const method = buf.readUInt16LE(o + 8), crc = buf.readUInt32LE(o + 14), size = buf.readUInt32LE(o + 18);
+    const nameLen = buf.readUInt16LE(o + 26), extra = buf.readUInt16LE(o + 28), start = o + 30 + nameLen + extra;
+    const name = buf.toString("utf8", o + 30, o + 30 + nameLen), data = buf.subarray(start, start + size);
+    if (method !== 0 || zlib.crc32(data) !== crc) report.push(`all slides: zip entry ${name} is damaged`);
+    out.push([name, data]);
+    o = start + size;
+  }
+  return out;
+}
 
 async function launch() {
   try { return await chromium.launch(); }
@@ -82,19 +97,15 @@ for (const file of files) {
   const buf = readFileSync(png);
   const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
   if (buf.toString("latin1", 1, 4) !== "PNG" || w !== 1080 || h !== 1920) report.push(`poster: expected 1080×1920 PNG, got ${w}×${h}`);
-  // "all slides": one PNG per slide, 1080 wide, into export/ (needs the CDN once for modern-screenshot)
+  // "all slides": one zip with a 1080-wide PNG per slide, unpacked into export/ (needs the CDN once for modern-screenshot)
   rmSync(`${dir}/export`, { recursive: true, force: true }); mkdirSync(`${dir}/export`);
-  const saved = [];
-  const onDownload = d => saved.push(d.saveAs(`${dir}/export/${d.suggestedFilename()}`));
-  page.on("download", onDownload);
-  await page.locator(".acts button.ghost:visible").click();
-  await page.waitForFunction(() => !document.querySelector(".acts button.ghost:not([hidden])").disabled, null, { timeout: 120000 });
-  await page.waitForTimeout(500);
-  page.off("download", onDownload);
-  await Promise.all(saved);
-  if (saved.length !== total) report.push(`all slides: expected ${total} PNGs, got ${saved.length}`);
-  for (const f of readdirSync(`${dir}/export`)) {
-    const b = readFileSync(`${dir}/export/${f}`);
+  const [zipDl] = await Promise.all([page.waitForEvent("download", { timeout: 120000 }), page.locator(".acts button.ghost:visible").click()]);
+  const zipPath = `${dir}/export/${zipDl.suggestedFilename()}`;
+  await zipDl.saveAs(zipPath);
+  const pngs = unzipStored(readFileSync(zipPath), report);
+  if (pngs.length !== total) report.push(`all slides: expected ${total} PNGs in the zip, got ${pngs.length}`);
+  for (const [f, b] of pngs) {
+    writeFileSync(`${dir}/export/${f}`, b);
     if (b.toString("latin1", 1, 4) !== "PNG" || b.readUInt32BE(16) !== 1080) report.push(`all slides: ${f} is not a 1080-wide PNG`);
   }
   if (await page.locator("#issue.exporting").count()) report.push("all slides: page stuck in export mode");

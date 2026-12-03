@@ -131,7 +131,7 @@ Open `ai-wrapped.html` in a browser, then tap (or use the arrow keys) to turn th
 
 - **Save PNG** downloads the 1080×1920 poster.
 - **Share** opens your phone's share sheet. On a laptop it downloads the PNG instead; send that to your phone and post it from there.
-- **All slides** saves every slide as its own PNG (1080 wide), with chat titles blurred out. It loads a small library from cdn.jsdelivr.net the first time, so it needs an internet connection.
+- **All slides** saves every slide as a PNG (1080 wide), with chat titles blurred out. On a phone it opens the share sheet with all images; on a laptop you get one `obrolan-2026.zip`. It loads a small library from cdn.jsdelivr.net the first time, so it needs an internet connection.
 
 **Share the PNGs, not the HTML.** The HTML file shows your chat titles. The PNGs never do.
 
