@@ -43,7 +43,7 @@ Kerjakan berurutan. **Berhenti dan tunggu persetujuan setelah Fase 1.** Centang 
 
 - [x] **Fase 0 – Riset.** Baca spesifikasi Agent Skills (agentskills.io), AGENTS.md (agents.md), dan format export Claude & ChatGPT terbaru. Catat aturan penting (frontmatter, penamaan folder, path install tiap agent, perintah `npx skills add`) di `docs/research.md`.
 - [x] **Fase 1 – Rencana.** Pakai skill `impeccable` untuk arah desain. Lihat SEMUA gambar di `referensi/desain`. Catat per gambar: layout, hierarki teks, ritme slide, gaya background, elemen UI. Lalu tulis `PLAN.md`: daftar slide + data yang dibutuhkan tiap slide, skema `stats.json` & `narrative.json`, arsitektur, dan risiko. **STOP, tunggu persetujuan.**
-- [ ] **Fase 2 – Core.** Parsers, statistik, CLI, test dengan data sintetis.
+- [x] **Fase 2 – Core.** Parsers, statistik, CLI, test dengan data sintetis.
 - [ ] **Fase 3 – Template.** Pakai skill `impeccable`. Story + kartu share (html-to-image atau sejenis), i18n.
 - [ ] **Fase 4 – Distribusi.** SKILL.md (tulis dan uji dengan skill `skill-creator`), AGENTS.md (jadikan sumber utama, lalu ringkas CLAUDE.md jadi rujukan `@AGENTS.md`), README EN + ID, CONTRIBUTING, examples.
 - [ ] **Fase 5 – Uji.** Jalankan dengan export asli di `referensi/data` (output ke `work/`). Buat `dev.sh` yang build ulang, screenshot tiap slide dengan Playwright (viewport 390×844), dan tes PNG 1080×1920. Periksa screenshot sendiri dan perbaiki teks terpotong/tumpang tindih. Uji juga apakah SKILL.md bisa diikuti agent lain tanpa konteks percakapan ini.

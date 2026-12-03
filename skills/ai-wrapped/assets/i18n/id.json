@@ -1,0 +1,15 @@
+{
+  "conversations": "Percakapan",
+  "messages": "Pesan",
+  "minutes": "Menit bersama AI",
+  "estimate": "estimasi",
+  "active_days": "Hari aktif",
+  "persona": "Persona",
+  "personas": {
+    "night-owl": { "title": "Burung Hantu", "blurb": "Ide terbaikmu datang saat orang lain sudah tidur." },
+    "weekend-warrior": { "title": "Pejuang Akhir Pekan", "blurb": "Hari kerja buat kerja, akhir pekan buat ngobrol sama AI." },
+    "storyteller": { "title": "Si Pencerita", "blurb": "Prompt-mu panjang dan lengkap, AI-nya sampai betah." },
+    "deep-diver": { "title": "Penyelam Dalam", "blurb": "Sekali mulai, kamu nggak berhenti sebelum tuntas." },
+    "explorer": { "title": "Si Penjelajah", "blurb": "Banyak tanya, banyak coba, banyak tahu." }
+  }
+}

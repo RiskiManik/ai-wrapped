@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBROLAN</title>
+<!-- Phase 2 placeholder: the real story template arrives in Phase 3. -->
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem}</style>
+</head>
+<body>
+<h1>OBROLAN <span id="year"></span></h1>
+<dl id="out"></dl>
+<script id="ai-wrapped-data" type="application/json">/*AI_WRAPPED_DATA*/</script>
+<script>
+const { stats: s, i18n: t } = JSON.parse(document.getElementById("ai-wrapped-data").textContent);
+document.documentElement.lang = s.lang;
+document.getElementById("year").textContent = s.year;
+const rows = [
+  [t.conversations, s.totals.conversations],
+  [t.messages, s.totals.messages_user + s.totals.messages_ai],
+  [t.minutes + " (" + t.estimate + ")", s.totals.minutes_est],
+  [t.active_days, s.totals.active_days],
+  [t.persona, s.persona.title || t.personas[s.persona.id].title],
+];
+const dl = document.getElementById("out");
+for (const [k, v] of rows) {
+  dl.append(Object.assign(document.createElement("dt"), { textContent: k }),
+            Object.assign(document.createElement("dd"), { textContent: v }));
+}
+</script>
+</body>
+</html>

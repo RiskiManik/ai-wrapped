@@ -1,0 +1,15 @@
+{
+  "conversations": "Conversations",
+  "messages": "Messages",
+  "minutes": "Minutes with AI",
+  "estimate": "estimate",
+  "active_days": "Active days",
+  "persona": "Persona",
+  "personas": {
+    "night-owl": { "title": "Night Owl", "blurb": "Your best ideas show up after everyone else is asleep." },
+    "weekend-warrior": { "title": "Weekend Warrior", "blurb": "Weekdays are for work. Weekends are for chatting with AI." },
+    "storyteller": { "title": "The Storyteller", "blurb": "Long, detailed prompts. The AI barely gets a word in." },
+    "deep-diver": { "title": "Deep Diver", "blurb": "Once you start, you don't stop until it's solved." },
+    "explorer": { "title": "The Explorer", "blurb": "Lots of questions, lots of tries, lots learned." }
+  }
+}
