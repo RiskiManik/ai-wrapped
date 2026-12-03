@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from tests.fixtures import chatgpt_conversation, claude_export, gemini_workspace
+from tests.fixtures import chatgpt_conversation, claude_export, gemini_activity, gemini_workspace
 from ai_wrapped.parsers import parse_document
 
 
@@ -59,6 +59,21 @@ class GeminiWorkspaceParser(unittest.TestCase):
         self.assertEqual(c["source"], "gemini-workspace")
         self.assertEqual([m["role"] for m in c["messages"]], ["user", "assistant"])
         self.assertEqual(c["messages"][0]["ts"], utc(2026, 5, 2, 2, 0))
+
+
+class GeminiActivityParser(unittest.TestCase):
+    def test_groups_prompts_into_sessions_by_time_gap(self):
+        doc = gemini_activity([  # newest first, like Takeout
+            ("2026-05-02T10:00:00.000Z", "hari ini", "<p>Jawab &amp; ok</p>"),
+            ("2026-05-02T08:10:00.000Z", "dua", "b"),
+            ("2026-05-02T08:00:00.000Z", "satu", "a"),
+        ])
+        doc.append({"header": "Aplikasi Gemini", "title": "Membuat gambar", "time": "2026-05-02T08:05:00Z"})
+        cs = parse_document("AktivitasSaya.json", doc)
+        self.assertEqual([len(c["messages"]) for c in cs], [4, 2])
+        self.assertEqual(cs[0]["source"], "gemini-activity")
+        self.assertEqual(cs[0]["created_at"], utc(2026, 5, 2, 8, 0))
+        self.assertEqual(cs[1]["messages"][1]["text"], "Jawab & ok")
 
 
 class Detection(unittest.TestCase):

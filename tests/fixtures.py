@@ -65,6 +65,13 @@ def gemini_workspace(title, created, turns):
             "conversation_turns": out}
 
 
+def gemini_activity(entries):
+    """entries: list of (iso_ts, prompt, reply_html), in Takeout order (newest first)."""
+    return [{"header": "Aplikasi Gemini", "title": "Meminta " + p, "time": ts,
+             "products": ["Gemini Apps"], "activityControls": ["Aktivitas Aplikasi Gemini"],
+             "safeHtmlItem": [{"html": r}] if r else []} for ts, p, r in entries]
+
+
 def zip_bytes(files):
     """files: dict name -> str|bytes|dict/list (json)."""
     buf = io.BytesIO()

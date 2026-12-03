@@ -9,9 +9,9 @@ then add it to PARSERS below.
 """
 from datetime import datetime, timezone
 
-from . import chatgpt, claude, gemini_workspace
+from . import chatgpt, claude, gemini_activity, gemini_workspace
 
-PARSERS = [claude, chatgpt, gemini_workspace]
+PARSERS = [claude, chatgpt, gemini_workspace, gemini_activity]
 
 
 def parse_document(name, doc):

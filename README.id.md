@@ -20,8 +20,9 @@
 | **Claude** | claude.ai → Settings → Privacy → **Export data** (web atau aplikasi desktop). Link di email kedaluwarsa setelah 24 jam. Akun besar dapat beberapa file zip; pakai semuanya. |
 | **ChatGPT** | Settings → Data controls → **Export data**. Bisa makan waktu sampai 7 hari. Pakai zip-nya utuh. |
 | **Gemini di Google Workspace** | [Google Takeout](https://takeout.google.com) → pilih **Gemini in Workspace**. Mungkin perlu diizinkan admin. |
+| **Gemini pribadi** | [Google Takeout](https://takeout.google.com) → pilih **My Activity** → **Gemini Apps**, format JSON. Tidak ada pengelompokan chat, jadi prompt dengan jeda kurang dari 30 menit digabung jadi satu "chat" perkiraan. |
 
-Tidak perlu di-unzip. Zip, folder, atau satu file `.json` semuanya bisa. Gemini pribadi ("My Activity" di Takeout) dan export memori Claude belum didukung.
+Tidak perlu di-unzip. Zip, folder, atau satu file `.json` semuanya bisa. Export memori Claude belum didukung.
 
 ## 2a. Dengan AI agent (disarankan)
 

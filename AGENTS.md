@@ -4,7 +4,7 @@ Guide for any coding agent (or human) working **on** this repo. To *use* the too
 
 ## What this is
 
-**ai-wrapped** turns a chat-history export (Claude, ChatGPT, Gemini in Workspace) into a yearly recap called **OBROLAN**: a tappable vertical story page that ends in a 1080×1920 PNG poster for Instagram or WhatsApp Story. It ships as an [Agent Skill](https://agentskills.io) that works in any agent, and as a CLI that works without AI at all.
+**ai-wrapped** turns a chat-history export (Claude, ChatGPT, Gemini in Workspace or My Activity) into a yearly recap called **OBROLAN**: a tappable vertical story page that ends in a 1080×1920 PNG poster for Instagram or WhatsApp Story. It ships as an [Agent Skill](https://agentskills.io) that works in any agent, and as a CLI that works without AI at all.
 
 Product facts and voice: `PRODUCT.md`. Visual system: `DESIGN.md`. Export formats and skill standards: `docs/research.md`.
 

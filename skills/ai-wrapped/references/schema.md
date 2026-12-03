@@ -18,7 +18,7 @@ Written with `--stats-out`, and always embedded in the HTML.
 | `year` | int | local calendar year from `--year` |
 | `tz` | string | offset used for every local time, e.g. `+07:00` |
 | `lang` | `id` \| `en` | UI language |
-| `sources[]` | `{name, conversations}` | `claude`, `chatgpt`, `gemini-workspace` |
+| `sources[]` | `{name, conversations}` | `claude`, `chatgpt`, `gemini-workspace`, `gemini-activity` |
 | `user` | `{display_name: string\|null, anonymous: bool}` | `--anon` forces `display_name` to null |
 | `totals` | object | `conversations`, `messages_user`, `messages_ai`, `words_user`, `words_ai`, `active_days`, `minutes_est`, `minutes_method` |
 | `first_chat` | `{id, title, date, time}` \| null | earliest user message of the year |

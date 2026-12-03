@@ -20,8 +20,9 @@
 | **Claude** | claude.ai → Settings → Privacy → **Export data** (web or desktop app). The email link expires after 24 hours. Large accounts get several zip files; use all of them. |
 | **ChatGPT** | Settings → Data controls → **Export data**. It can take up to 7 days. Use the whole zip. |
 | **Gemini in Google Workspace** | [Google Takeout](https://takeout.google.com) → select **Gemini in Workspace**. Your admin may need to allow it. |
+| **Gemini (personal)** | [Google Takeout](https://takeout.google.com) → select **My Activity** → **Gemini Apps**, JSON format. It has no chat grouping, so prompts less than 30 minutes apart are grouped into one estimated "chat". |
 
-You don't need to unzip anything. A zip, a folder or a single `.json` file all work. Personal Gemini ("My Activity" in Takeout) and Claude's memory export aren't supported yet.
+You don't need to unzip anything. A zip, a folder or a single `.json` file all work. Claude's memory export isn't supported yet.
 
 ## 2a. With an AI agent (recommended)
 

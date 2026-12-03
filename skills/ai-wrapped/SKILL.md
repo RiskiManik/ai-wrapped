@@ -27,7 +27,7 @@ Ask once, in one message, for whatever you don't already know:
 1. **Where the export is.** A `.zip`, an unzipped folder or a `.json` file; several at once are merged into one recap (e.g. Claude + ChatGPT). If the user has none yet:
    - Claude: claude.ai → Settings → Privacy → Export data (web or desktop app; emailed link expires in 24 h). Large exports arrive as several zips: pass all of them.
    - ChatGPT: Settings → Data controls → Export data (can take up to 7 days). Pass the whole zip.
-   - Gemini in Google Workspace: Google Takeout → "Gemini in Workspace". Consumer Gemini ("My Activity") is not supported yet.
+   - Gemini in Google Workspace: Google Takeout → "Gemini in Workspace". Personal Gemini: Takeout → "My Activity" → "Gemini Apps" (JSON); prompts are grouped into estimated chats by time gap.
 2. **Name on the cover**, or anonymous (`--anon` hides the name and every chat title).
 3. **Year** (default: this year), **timezone offset** such as `+07:00` (default: this computer's), and **language** `id` (default) or `en`.
 
