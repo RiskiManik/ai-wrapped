@@ -28,7 +28,7 @@ Be defensive: export formats are undocumented and change. Skip what you don't un
 
 ## Change SKILL.md
 
-Keep it agent-agnostic (spec frontmatter fields only, no tool names specific to one agent). Rerun the cases in `tests/skill-evals/` with your agent, or with `claude plugin eval` from that folder if you use Claude Code. Each case folder has the prompt, input files and the statements a good run satisfies.
+Keep it agent-agnostic (spec frontmatter fields only, no tool names specific to one agent). Rerun the cases in `tests/skill-evals/` with your agent: give it the skill folder, the case's `files/` and the prompt in `prompt.md`, then check the result against the statements in `graders/`. The case folders follow the `claude plugin eval` layout; they live outside the skill folder so they don't get installed with it.
 
 ## Report a parsing problem
 

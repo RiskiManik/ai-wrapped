@@ -66,6 +66,7 @@ py -3 skills/ai-wrapped/scripts/wrapped.py work/demo/claude-export.json --year 2
 - The design references are for mood, layout and rhythm only. Never use their logos, brand names, proprietary fonts or images. The display name is **OBROLAN**, never "Wrapped".
 - Mobile-first (390×844), smooth motion that respects `prefers-reduced-motion`, sufficient contrast.
 - Estimated numbers (minutes) are always labelled "estimasi" / "estimate" in the UI.
+- Minimum pages, in order: cover with the name, first chat of the year, estimated minutes plus total chats/messages/words/active days, top topics, top projects, longest chat, rhythm (favourite hour, busiest day and month, streak), most-typed words, persona, and the summary poster with save/share. A page with no data is skipped. Full list with data fields: `PLAN.md` §3.
 
 ## Conventions
 

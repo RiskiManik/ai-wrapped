@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Fixed by CLAUDE.md: zero-dependency Python 3 CLI (stdlib only, offline) renders a single self-contained HTML file. Libraries/fonts only from `cdn.jsdelivr.net`, and the page must still work when the CDN fails. UI text via `i18n/id.json` and `i18n/en.json`.
+Fixed by AGENTS.md: zero-dependency Python 3 CLI (stdlib only, offline) renders a single self-contained HTML file. Libraries/fonts only from `cdn.jsdelivr.net`, and the page must still work when the CDN fails. UI text via `i18n/id.json` and `i18n/en.json`.
 
 ## Users
 
@@ -30,7 +30,7 @@ Fully local and open source: the export never leaves the user's machine, no tele
 
 ## Capabilities and Constraints
 
-- Minimum slides and backlog: see CLAUDE.md.
+- Minimum slides: see AGENTS.md (design rules); full slide list with data fields in PLAN.md §3. Backlog: CLAUDE.md.
 - Estimated numbers (e.g. minutes) are always labelled "estimasi"/"estimate".
 - Default page language: **Indonesian** (`--lang en` for English).
 - Sensitive topics (health, personal finance, relationships, …) are never shown in the narrative without the user's consent.

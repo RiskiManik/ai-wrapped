@@ -40,7 +40,7 @@ It asks which agents to install for. Add `-g` to install it for all your project
 
 ```
 git clone https://github.com/RiskiManik/ai-wrapped
-cp -r ai-wrapped/skills/ai-wrapped ~/.claude/skills/     # or ~/.agents/skills/
+mkdir -p ~/.claude/skills && cp -r ai-wrapped/skills/ai-wrapped ~/.claude/skills/     # or ~/.agents/skills/
 ```
 
 Then ask your agent something like:
@@ -60,7 +60,7 @@ You need Python 3.8 or newer and nothing else. On Windows, type `py -3` where th
 ```
 git clone https://github.com/RiskiManik/ai-wrapped
 cd ai-wrapped
-python3 skills/ai-wrapped/scripts/wrapped.py ~/Downloads/claude-export.zip --year 2026 --tz +07:00 --name "Sari" --out ai-wrapped.html
+python3 skills/ai-wrapped/scripts/wrapped.py ~/Downloads/claude-export.zip --year 2026 --tz +07:00 --lang en --name "Sari" --out ai-wrapped.html
 ```
 
 | Option | Meaning |

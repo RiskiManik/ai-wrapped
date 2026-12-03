@@ -40,7 +40,7 @@ CLI akan menanyakan agent mana yang mau dipasangi. Tambahkan `-g` supaya terpasa
 
 ```
 git clone https://github.com/RiskiManik/ai-wrapped
-cp -r ai-wrapped/skills/ai-wrapped ~/.claude/skills/     # atau ~/.agents/skills/
+mkdir -p ~/.claude/skills && cp -r ai-wrapped/skills/ai-wrapped ~/.claude/skills/     # atau ~/.agents/skills/
 ```
 
 Lalu minta ke agent-mu, misalnya:
