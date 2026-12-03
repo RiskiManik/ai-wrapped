@@ -11,7 +11,7 @@ Scope: `skills/ai-wrapped/assets/template.html`, the tappable vertical story (mo
 
 Audience/job: someone looking back on a year of chatting with AI, phone in hand, who wants to recognize themselves and post the poster to a story. Content comes only from their own export (stats.json) plus optional narrative.json. Constraints: see PRODUCT.md and CLAUDE.md (single HTML, jsdelivr only, works without CDN, i18n, "estimasi" labels, reduced motion).
 
-Unresolved: display name (masthead), chosen in PLAN.md review.
+Masthead: **OBROLAN** (decided 2026-12-03). Chat titles never appear on the poster.
 
 ## Direction contract
 

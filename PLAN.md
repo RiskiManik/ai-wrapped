@@ -1,6 +1,11 @@
 # PLAN.md — ai-wrapped (Fase 1)
 
-Status: **menunggu persetujuan pemilik**. Belum ada kode yang ditulis.
+Status: **disetujui pemilik (2026-12-03), "sesuai rekomendasi"**. Keputusan:
+1. Daftar slide & skema disetujui.
+2. Nama tampil: **OBROLAN**.
+3. Judul chat asli tampil di story HTML (file lokal milik pengguna) tetapi **tidak pernah** di poster PNG; `--anon` dan `hide_ids` menyembunyikannya.
+4. Poster: **Canvas 2D sendiri** (tanpa html-to-image).
+5. Data uji: manifest export Claude baru ada di `referensi/data/claude-history.json`; zip `conversations-000.zip` masih perlu diunduh pemilik.
 Rujukan: `CLAUDE.md` (aturan), `PRODUCT.md` (fakta produk), `docs/research.md` (format export & standar skill), `.impeccable/surfaces/skills-ai-wrapped-assets-template-html.md` (kontrak arah desain).
 
 ---
