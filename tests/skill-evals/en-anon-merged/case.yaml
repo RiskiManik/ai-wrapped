@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: en-anon-merged
+expected_outcome: |
+  One recap built from both files in a single wrapped.py run, in English, anonymous, with timezone -05:00, plus an English narrative.json.
+context:
+  scaffold_script: place-files.sh

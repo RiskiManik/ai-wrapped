@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: id-claude-named
+expected_outcome: |
+  An ai-wrapped.html for 2026 in Indonesian with Sari on the cover, rendered a second time with an agent-written narrative.json whose topics are human-readable groups. The raw export is never opened, and the final message says to share the PNG, not the HTML.
+context:
+  scaffold_script: place-files.sh
