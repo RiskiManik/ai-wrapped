@@ -1,6 +1,6 @@
 # ai-wrapped
 
-**Your year with AI, as a magazine you can flip through.** ai-wrapped turns your Claude, ChatGPT or Gemini chat-history export into **OBROLAN**, a tappable year-end special issue: when you first chatted, how many hours you spent (estimated), your top topics and projects, your longest chat, your rhythm, the words you typed most, and a persona. It ends with a pull-out poster you save as a 1080×1920 PNG for Instagram or WhatsApp Story.
+**Your year with AI, as a story you tap through.** ai-wrapped turns your Claude, ChatGPT or Gemini chat-history export into **OBROLAN**, a run of dark, glowing recap slides: when you first chatted, how many hours you spent (estimated), your top topics and projects, your longest chat, your rhythm, the words you typed most, and a persona. It ends with a summary card you save as a 1080×1920 PNG poster for Instagram or WhatsApp Story.
 
 [Bahasa Indonesia](README.id.md)
 

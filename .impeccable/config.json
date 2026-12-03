@@ -9,8 +9,8 @@
         "files": [
           "skills/ai-wrapped/assets/template.html"
         ],
-        "createdAt": "2026-12-03T09:08:59.837Z",
-        "reason": "finish reviewer: radial-gradient 0 30%/transparent 33% tiled at 7-9px is a print halftone screen, not a glow"
+        "createdAt": "2026-12-03T10:54:46.149Z",
+        "reason": "owner asked to rebuild on the Rekap design system (claude.ai artifact SJMPTfcdKLfGee5HWJUzgf); its .rk-aura blurred radial light is a core component of that system"
       },
       {
         "rule": "radial-halo",
@@ -18,8 +18,8 @@
         "files": [
           "examples/ai-wrapped.html"
         ],
-        "createdAt": "2026-12-03T10:03:42.417Z",
-        "reason": "agent triage: tiled 7-9px hard-stop radial-gradient dots are the halftone texture required by the direction contract (.impeccable/surfaces), not a glow halo"
+        "createdAt": "2026-12-03T10:54:46.258Z",
+        "reason": "owner asked to rebuild on the Rekap design system (claude.ai artifact SJMPTfcdKLfGee5HWJUzgf); its .rk-aura blurred radial light is a core component of that system"
       },
       {
         "rule": "radial-halo",
@@ -27,8 +27,8 @@
         "files": [
           "examples/ai-wrapped.en.html"
         ],
-        "createdAt": "2026-12-03T10:03:42.502Z",
-        "reason": "agent triage: tiled 7-9px hard-stop radial-gradient dots are the halftone texture required by the direction contract (.impeccable/surfaces), not a glow halo"
+        "createdAt": "2026-12-03T10:54:46.358Z",
+        "reason": "owner asked to rebuild on the Rekap design system (claude.ai artifact SJMPTfcdKLfGee5HWJUzgf); its .rk-aura blurred radial light is a core component of that system"
       }
     ]
   }

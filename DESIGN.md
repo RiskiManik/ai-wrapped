@@ -1,130 +1,168 @@
 ---
 name: OBROLAN
-description: A year with AI, published as one year-end special issue of a pop magazine, ending in a pull-out poster.
+description: A year with AI as a run of dark, grainy recap slides, one idea per slide, ending in a 1080x1920 summary card.
 colors:
-  paper: "#fdfdfc"
-  ink: "#17131a"
-  process-magenta: "#ff2e97"
-  process-yellow: "#ffe100"
-  process-cyan: "#00b4f0"
-  newsstand-dark: "#2a2430"
+  ground: "#141414"
+  ground-raised: "#222225"
+  glass: "rgba(46,46,58,.78)"
+  ink: "#f5f2ea"
+  ink-muted: "#a9a59d"
+  on-accent: "#141414"
+  lavender: "#a7a2f7"
+  lime: "#c8ee7c"
+  coral: "#f4a48f"
+  aura-violet: "#5a3ee0"
+  aura-moss: "#5f8f2e"
+  aura-ember: "#e5553f"
+  aura-ice: "#a6ecf0"
+  hairline: "rgba(244,164,143,.55)"
 typography:
-  display:
-    fontFamily: "Bagel Fat One, Arial Rounded MT Bold, Arial Black, system-ui, sans-serif"
-    fontSize: "34cqw"
-    fontWeight: 400
-    lineHeight: 0.92
-    letterSpacing: "-0.005em"
-  masthead:
-    fontFamily: "Bagel Fat One, Arial Rounded MT Bold, Arial Black, system-ui, sans-serif"
-    fontSize: "22cqw"
-    fontWeight: 400
-    lineHeight: 0.86
-  headline:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "9.4cqw"
+  mega-number:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "calc(300 * var(--u))"
     fontWeight: 800
-    lineHeight: 0.98
+    lineHeight: 0.88
+    letterSpacing: "-0.04em"
+    fontFeature: "'tnum' 1"
+  stat-number:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "calc(168 * var(--u))"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
+    fontFeature: "'tnum' 1"
+  headline-xl:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "calc(92 * var(--u))"
+    fontWeight: 700
+    lineHeight: 1.04
     letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 78"
-  title:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "7.6cqw"
-    fontWeight: 800
-    lineHeight: 1.02
-    fontVariation: "'wdth' 80"
-  lead:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(18px, 5.6cqw)"
+  headline:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "max(20px, calc(68 * var(--u)))"
     fontWeight: 700
     lineHeight: 1.1
-    fontVariation: "'wdth' 85"
+    letterSpacing: "-0.015em"
+  title:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "max(17px, calc(50 * var(--u)))"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  lead:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(17px, calc(42 * var(--u)))"
+    fontWeight: 500
+    lineHeight: 1.3
   body:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(15px, 4.4cqw)"
-    fontWeight: 520
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(15px, calc(34 * var(--u)))"
+    fontWeight: 400
+    lineHeight: 1.4
+  caption:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(13px, calc(28 * var(--u)))"
+    fontWeight: 500
     lineHeight: 1.35
   label:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(11px, 2.9cqw)"
-    fontWeight: 750
-    letterSpacing: "0.09em"
-    fontVariation: "'wdth' 85"
-  data:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(12px, 3.4cqw)"
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(12px, calc(24 * var(--u)))"
     fontWeight: 700
-    fontFeature: "'tnum' 1"
+    lineHeight: 1.2
+    letterSpacing: "0.02em"
 rounded:
   none: "0"
-  issue: "4px"
+  md: "28px"
+  lg: "44px"
   pill: "999px"
-  round: "50%"
 spacing:
-  page-x: "6cqw"
-  page-top: "3.6cqh"
-  page-bottom: "2.4cqh"
-  block: "2.6cqh"
-  group: "1.8cqh"
-  chart-row: "2.4cqh"
+  space-1: "8px"
+  space-2: "16px"
+  space-3: "24px"
+  space-4: "40px"
+  space-5: "64px"
+  space-6: "96px"
+  safe-edge: "80px"
+  stage-y: "56px"
+  safe-story: "250px"
 components:
-  nav-button:
-    backgroundColor: "transparent"
-    textColor: "currentColor"
-    rounded: "{rounded.round}"
-    size: "clamp(44px, 11cqw, 56px)"
-  button-primary:
-    backgroundColor: "{colors.process-yellow}"
+  topic-pill:
+    backgroundColor: "{colors.glass}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    height: "48px"
-    padding: "0 5.4cqw"
-  button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.pill}"
-    height: "48px"
-    padding: "0 5.4cqw"
-  toggle-on:
-    backgroundColor: "{colors.process-magenta}"
-    rounded: "{rounded.pill}"
-  slip:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "1.4cqh 3.6cqw 1.6cqh"
-  stamp:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.5cqh 2cqw 0.6cqh"
+    rounded: "{rounded.pill}"
+    height: "max(30px, calc(56 * var(--u)))"
+    padding: "0 max(12px, calc(24 * var(--u)))"
+  button-round:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    size: "max(44px, calc(88 * var(--u)))"
+  swipe:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 0 0 max(16px, calc(40 * var(--u)))"
+  cta:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.pill}"
+    height: "max(48px, calc(96 * var(--u)))"
+    padding: "0 max(24px, calc(64 * var(--u)))"
+  cta-ghost:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "max(48px, calc(96 * var(--u)))"
+    padding: "0 max(24px, calc(64 * var(--u)))"
+  estimate-badge:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    height: "max(24px, calc(44 * var(--u)))"
+    padding: "0 max(10px, calc(20 * var(--u)))"
+  title-card:
+    backgroundColor: "{colors.ground-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "max(14px, calc(32 * var(--u))) max(18px, calc(40 * var(--u)))"
+  toggle:
+    backgroundColor: "{colors.glass}"
+    rounded: "{rounded.pill}"
+    width: "48px"
+    height: "28px"
+  toggle-on:
+    backgroundColor: "{colors.lime}"
+    textColor: "{colors.on-accent}"
 ---
 
 # Design System: OBROLAN
 
 <!-- impeccable:design-map -->
 Name: OBROLAN
-Colors: primary: process-magenta #ff2e97; secondary: process-yellow #ffe100; tertiary: process-cyan #00b4f0; neutral: paper #fdfdfc; neutral: ink #17131a; neutral: newsstand-dark #2a2430
-Fonts: Bagel Fat One (display, masthead); Bricolage Grotesque Variable (headline, title, lead, body, label, data)
-Spacing: page-x 6cqw, page-top 3.6cqh, page-bottom 2.4cqh, block 2.6cqh, group 1.8cqh, chart-row 2.4cqh
-Radius: none 0, issue 4px, pill 999px, round 50%
-North Star: "The Year-End Special Issue"
+Colors: primary: lavender #a7a2f7; primary: lime #c8ee7c; primary: coral #f4a48f; tertiary (aura only): aura-violet #5a3ee0, aura-moss #5f8f2e, aura-ember #e5553f, aura-ice #a6ecf0; neutral: ground #141414; neutral: ground-raised #222225; neutral: glass rgba(46,46,58,.78); neutral: ink #f5f2ea; neutral: ink-muted #a9a59d; neutral: on-accent #141414; neutral: hairline rgba(244,164,143,.55)
+Fonts: Unbounded (mega-number, stat-number, headline-xl, headline, title); Plus Jakarta Sans (lead, body, caption, label)
+Spacing: space-1 8px, space-2 16px, space-3 24px, space-4 40px, space-5 64px, space-6 96px, safe-edge 80px, stage-y 56px (all x --u on the story), safe-story 250px (PNG only)
+Radius: none 0, md 28px, lg 44px, pill 999px
+North Star: "The Lit Recap"
 Rules:
-- The Field Rotation Rule. Each page takes one field, and the field sets two plate colours that are never the field itself: paper (plates cyan, magenta), magenta (cyan, yellow), yellow (cyan, magenta), cyan (magenta, yellow), ink (magenta, cyan, type in paper).
-- The Ink-Only Type Rule. Running text is always Key Ink, or Paper on an ink field.
-- (+6 more)
+- The One Tone Rule. Each slide sets one text tone (lavender, lime or coral). The statement or stat block (lead-in, figure, unit, note, lead and sub lines), list titles and items take that tone; the closing narrative line, card text and pill text are ink; captions, meta and grid labels are ink-muted. Never mix two accent tones in the text of one slide.
+- The Aura Is Not Ink Rule. aura-violet, aura-moss, aura-ember and aura-ice are only for light: auras, glow blobs and art squares. They never colour text, rules or controls.
+- The Dark Text On Light Rule. Anything set on a light fill (the ink CTA, the lime toggle) uses on-accent, never white.
+- (+10 more)
 Elevation:
-- Pasted slip: 0 1px 2px rgb(0 0 0/.18), 0 14px 26px -14px rgb(0 0 0/.45)
-- Issue on the stand: 0 2px 4px rgb(0 0 0/.3), 0 40px 90px -30px rgb(0 0 0/.7)
-- Poster pull-out: 0 2px 4px rgb(0 0 0/.4), 0 26px 40px -18px rgb(0 0 0/.8)
+- Card lift: 0 24px 60px rgba(0,0,0,.45)
+- Number glow: text-shadow 0 0 28u at 40% of the text colour
 Don't:
-- Don't use dark grain, blurred neon blobs, glows, or a lone giant number centred on a dark screen; an ink field still carries left-set type, plates and halftone.
-- Don't introduce hues, tinted fills or gradient colour fills beyond paper, ink and the three process colours; gradients appear only as masks that fade halftone dots, and secondary text is de-emphasised only as ink or paper at 0.7–0.75 opacity.
-- Don't blur the plate shadows or set them to grey or black; plates are hard and drawn from the palette, never the field colour itself.
-- Don't add uppercase tracked kickers or eyebrows above headlines; tracked uppercase belongs only to the running head, slip caption, stamp and poster cell labels.
-- Don't round page fields, bars, slips or bands; radius is only for nav circles, pills and the framed desktop issue.
-- Don't set running text in a process colour.
-- Don't add an icon set; the only icons are the two SVG arrows in the nav buttons.
+- Don't colour text, rules or controls with the aura colours.
+- Don't put white or ink text on a light fill; use on-accent.
+- Don't set small text directly on an aura; it goes on a glass pill.
+- Don't add drop shadows to pills, buttons, rows or charts; card lift is only for floating cards (the quiet-month bar's inset outline is a stroke, not elevation).
+- Don't add an icon set; the only marks are the three-bar equalizer, the stroke arrow and the table triangle.
+- Don't set uppercase tracked labels or eyebrows; the only all-caps text is the OBROLAN name.
+- Don't put a chat title, or anything from message text, on the PNG.
+- Don't show any display name but OBROLAN, and never "Wrapped"; the package name ai-wrapped appears only in the PNG credit line.
 Map: skills/ai-wrapped/assets/i18n/id.json
 Full: .impeccable/design-full.md (read a section when you need its detail)

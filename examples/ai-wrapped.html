@@ -3,213 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
 <title>OBROLAN</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
-@font-face{font-family:"Bagel Fat One";font-style:normal;font-weight:400;font-display:swap;
-  src:url(https://cdn.jsdelivr.net/npm/@fontsource/bagel-fat-one@5.3.0/files/bagel-fat-one-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Bricolage Grotesque Variable";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
-  src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.0/files/bricolage-grotesque-latin-standard-normal.woff2) format("woff2-variations")}
-@property --mis{syntax:"<length>";inherits:true;initial-value:3px}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5.3.0/files/unbounded-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@5.3.0/files/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2-variations")}
 
+/* Rekap tokens */
 :root{
-  --paper:#fdfdfc;--ink:#17131a;--m:#ff2e97;--y:#ffe100;--c:#00b4f0;
-  --display:"Bagel Fat One","Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;
-  --text:"Bricolage Grotesque Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ground:#141414;--ground-raised:#222225;--glass:rgba(46,46,58,.78);
+  --ink:#f5f2ea;--ink-muted:#a9a59d;--on-accent:#141414;
+  --lavender:#a7a2f7;--lime:#c8ee7c;--coral:#f4a48f;
+  --aura-violet:#5a3ee0;--aura-moss:#5f8f2e;--aura-ember:#e5553f;--aura-ice:#a6ecf0;
+  --hairline:rgba(244,164,143,.55);
+  --font-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --font-sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --grain-opacity:.22;--glow-strength:40%;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#2a2430}
-body{display:grid;place-items:center;overflow:hidden;font-family:var(--text);color:var(--ink);
-  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
-::selection{background:var(--y);color:var(--ink)}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html,body{margin:0;height:100%;background:#0c0c0c}
+body{display:grid;place-items:center;overflow:hidden;font-family:var(--font-sans);color:var(--ink);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--lavender);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* The issue: full screen on phones, a 390:844 page on wide screens. */
-.issue{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;container-type:size;
-  background:var(--paper);touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+/* The story: full screen on phones, a 390:844 frame on wide screens. --u is one px of the system's 1080px canvas. */
+.issue{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;container-type:size;isolation:isolate;
+  background:var(--ground);touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
 @media (min-aspect-ratio:3/4){
-  .issue{width:auto;height:min(calc(100dvh - 40px),920px);aspect-ratio:390/844;border-radius:4px;
-    box-shadow:0 2px 4px rgb(0 0 0/.3),0 40px 90px -30px rgb(0 0 0/.7)}
+  .issue{width:auto;height:min(calc(100dvh - 40px),920px);aspect-ratio:390/844;border-radius:28px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45)}
 }
+/* film grain over everything */
+.issue::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:var(--grain-opacity);mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* Pages */
 .page{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;visibility:hidden;
-  padding:max(3.6cqh,env(safe-area-inset-top)) 6cqw max(2.4cqh,env(safe-area-inset-bottom));
-  background:var(--bg);color:var(--fg);--bg:var(--paper);--fg:var(--ink);--pa:var(--c);--pb:var(--m)}
+  background:var(--ground);color:var(--ink);--u:calc(100cqw / 1080);--tone:var(--lavender)}
 .page.on{visibility:visible}
-.f-m{--bg:var(--m);--pa:var(--c);--pb:var(--y)}
-.f-y{--bg:var(--y);--pa:var(--c);--pb:var(--m)}
-.f-c{--bg:var(--c);--pa:var(--m);--pb:var(--y)}
-.f-ink{--bg:var(--ink);--fg:var(--paper);--pa:var(--m);--pb:var(--c)}
+.tone-lavender{--tone:var(--lavender)}
+.tone-lime{--tone:var(--lime)}
+.tone-coral{--tone:var(--coral)}
 
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:4cqw;flex:none;
-  font-size:max(11px,2.9cqw);font-weight:750;font-stretch:85%;letter-spacing:.09em;text-transform:uppercase;
-  padding-bottom:.9cqh;border-bottom:2px solid currentColor}
-.head b{font-family:var(--display);font-weight:400;letter-spacing:.02em;font-size:1.15em}
-.foot{margin-top:auto;flex:none;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding-top:1.6cqh;
-  font-size:max(12px,3.3cqw);font-weight:700;font-variant-numeric:tabular-nums}
-.folio{display:flex;gap:.6em;align-items:baseline}
-.folio span{font-weight:500}
-.nav{flex:none;width:11cqw;height:11cqw;min-width:44px;min-height:44px;max-width:56px;max-height:56px;padding:0;
-  border:2px solid currentColor;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;
-  transition:background-color .2s,color .2s}
-.nav svg{width:42%;height:42%}
-.nav:hover{background:var(--fg);color:var(--bg)}
-.nav[disabled]{visibility:hidden}
-.hint{font-weight:650;font-size:max(13px,3.5cqw)}
-
-.body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:2.6cqh;min-height:0;padding-top:2.6cqh}
-.grp{display:flex;flex-direction:column;gap:1.8cqh;min-width:0}
-.disp{font-family:var(--display);font-weight:400;line-height:.92;margin:0;letter-spacing:-.005em}
-.ink{text-shadow:calc(var(--mis)*-1) 0 0 var(--pa),var(--mis) calc(var(--mis)*.6) 0 var(--pb)}
-.hl{margin:0;font-weight:800;font-stretch:78%;line-height:.98;letter-spacing:-.02em;font-size:9.4cqw;text-wrap:balance}
-.line{margin:0;font-size:max(15px,4.4cqw);line-height:1.35;font-weight:520;max-width:32ch;text-wrap:pretty}
+/* type scale (1080 canvas px × --u, with reading floors) */
+.mega-number{font-family:var(--font-display);font-size:calc(300*var(--u));line-height:.88;font-weight:800;letter-spacing:-.04em}
+.stat-number{font-family:var(--font-display);font-size:calc(168*var(--u));line-height:.95;font-weight:800;letter-spacing:-.03em}
+.headline-xl{font-family:var(--font-display);font-size:calc(92*var(--u));line-height:1.04;font-weight:700;letter-spacing:-.02em}
+.headline{font-family:var(--font-display);font-size:max(20px,calc(68*var(--u)));line-height:1.1;font-weight:700;letter-spacing:-.015em}
+.title{font-family:var(--font-display);font-size:max(17px,calc(50*var(--u)));line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:max(17px,calc(42*var(--u)));line-height:1.3;font-weight:500}
+.body{font-size:max(15px,calc(34*var(--u)));line-height:1.4;font-weight:400}
+.caption{font-size:max(13px,calc(28*var(--u)));line-height:1.35;font-weight:500}
+.label{font-size:max(12px,calc(24*var(--u)));line-height:1.2;font-weight:700;letter-spacing:.02em}
 .num{font-variant-numeric:tabular-nums}
-b.num{font-weight:800}
-.q{font-weight:750;font-stretch:80%}
+.muted{color:var(--ink-muted)}
+.glow{text-shadow:0 0 calc(28*var(--u)) color-mix(in srgb,currentColor var(--glow-strength),transparent)}
 .fit{white-space:nowrap}
 .fit.wrap{white-space:normal}
+p,h1,h2,ol,ul{margin:0}
+b{font-weight:700}
 
-.burst{position:absolute;display:grid;place-items:center;text-align:center;pointer-events:none}
-.burst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.burst span{position:relative;font-family:var(--display);line-height:.95;color:var(--ink)}
+/* aura: blurred light behind the stage, one variant per slide */
+.aura{position:absolute;inset:0;z-index:0;pointer-events:none}
+.aura::before,.aura::after{content:"";position:absolute;filter:blur(calc(48*var(--u)))}
+.aura-arcs::before,.aura-arcs::after{left:-25%;right:-25%;height:48%;filter:blur(calc(20*var(--u)));
+  --ring:transparent 0 50%,var(--aura-violet) 60%,var(--lavender) 70%,var(--lime) 80%,var(--lavender) 89%,transparent 97%;
+  background:
+    radial-gradient(ellipse 50% 100% at 50% 0%,var(--ring)) 50% calc(-90*var(--u)) / calc(1500*var(--u)) calc(380*var(--u)) no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 0%,var(--ring)) 50% calc(70*var(--u)) / calc(1060*var(--u)) calc(290*var(--u)) no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 0%,var(--ring)) 50% calc(190*var(--u)) / calc(700*var(--u)) calc(210*var(--u)) no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 0%,var(--ring)) 50% calc(280*var(--u)) / calc(420*var(--u)) calc(140*var(--u)) no-repeat}
+.aura-arcs::before{top:calc(-60*var(--u))}
+.aura-arcs::after{bottom:calc(-60*var(--u));transform:scaleY(-1)}
+.aura-flow::before,.aura-flow::after{width:115%;height:calc(1190*var(--u));border-radius:50%;filter:blur(calc(30*var(--u)));
+  background:
+    radial-gradient(ellipse 14% 16% at 30% 62%,var(--aura-ice) 0 25%,var(--lavender) 60%,transparent 100%),
+    radial-gradient(ellipse 50% 50% at 50% 50%,transparent 0 30%,var(--aura-moss) 36%,var(--aura-ember) 43%,var(--lavender) 49%,
+      var(--aura-ice) 55%,var(--lavender) 61%,var(--aura-violet) 67%,transparent 75%)}
+.aura-flow::before{left:-50%;top:calc(-640*var(--u));transform:rotate(-12deg)}
+.aura-flow::after{right:-50%;bottom:calc(-640*var(--u));transform:rotate(-12deg)}
+.aura-prism::before,.aura-prism::after{left:-20%;right:-20%;height:calc(653*var(--u));border-radius:50%;opacity:.78;
+  background:linear-gradient(100deg,var(--aura-ice) 0%,var(--lavender) 22%,var(--aura-ember) 42%,var(--aura-moss) 62%,var(--aura-ice) 82%,var(--aura-violet) 100%)}
+.aura-prism::before{top:calc(-500*var(--u));transform:rotate(-6deg)}
+.aura-prism::after{bottom:calc(-520*var(--u));transform:rotate(-4deg)}
+.aura-halo::before{left:18%;right:18%;top:24%;height:calc(768*var(--u));border-radius:50%;opacity:.55;
+  background:radial-gradient(circle,var(--aura-violet) 0,transparent 70%)}
+.aura-halo::after{display:none}
 
-/* Clipping: a chat title pasted onto the page */
-.slip{align-self:flex-start;max-width:100%;background:var(--paper);color:var(--ink);padding:1.4cqh 3.6cqw 1.6cqh;transform:rotate(-1.5deg);
-  box-shadow:0 1px 2px rgb(0 0 0/.18),0 14px 26px -14px rgb(0 0 0/.45)}
-.slip small{display:block;font-size:max(11px,2.8cqw);font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:.4cqh}
-.slip p{margin:0;font-size:max(16px,4.8cqw);font-weight:700;line-height:1.22;overflow-wrap:anywhere}
+/* stage: top row, centred middle, bottom row */
+.stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;min-height:0;
+  padding:max(calc(56*var(--u)),env(safe-area-inset-top)) calc(80*var(--u)) max(calc(56*var(--u)),env(safe-area-inset-bottom))}
+.top,.bot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(24*var(--u))}
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(64*var(--u));padding:calc(40*var(--u)) 0}
 
-/* Cover */
-.cover{padding-bottom:max(2cqh,env(safe-area-inset-bottom))}
-.mast{color:var(--m);font-size:22cqw;margin:1.4cqh -1cqw 0;--pa:var(--c);--pb:var(--y);line-height:.86}
-.strap{margin:1cqh 0 0;font-size:max(13px,3.7cqw);font-weight:650;display:flex;justify-content:space-between;gap:3cqw}
-.star{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:2cqh;margin:0 -6cqw;padding:3.4cqh 6cqw 5cqh;background:var(--y);overflow:hidden}
-.star::before{content:"";position:absolute;inset:0;--dot:var(--m);--ds:9px;opacity:.9;
-  background-image:radial-gradient(circle,var(--m) 0 30%,transparent 33%);background-size:9px 9px;
-  -webkit-mask-image:linear-gradient(105deg,transparent 35%,#000 95%);mask-image:linear-gradient(105deg,transparent 35%,#000 95%)}
-.star .disp{position:relative;font-size:34cqw;--pa:var(--c);--pb:var(--m)}
-.star .edition{position:relative;margin:0;max-width:52cqw;font-weight:800;font-stretch:76%;font-size:9cqw;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
-.star .tag{position:relative;margin:1cqh 0 0;font-size:max(14px,4.2cqw);font-weight:650;max-width:30ch}
-.clines{list-style:none;margin:3cqh 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2cqh 5cqw}
-.clines li{display:grid;line-height:1.08;font-weight:750;font-stretch:82%;font-size:max(14px,4.3cqw)}
-.clines .disp{font-size:13cqw;color:var(--ink)}
-.clines li:nth-child(1) .disp{color:var(--m)}
-.clines li:nth-child(2) .disp{color:var(--c);--pa:var(--m);--pb:var(--y)}
-.clines .ref{font-weight:600;opacity:.75}
-.starwrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;margin-top:2.2cqh}
-.cover .burst{z-index:2;right:-1cqw;top:2cqh;width:36cqw;height:36cqw;transform:rotate(10deg)}
-.cover .burst span{font-size:6.4cqw}
-.cover .burst small{display:block;font-family:var(--text);font-weight:750;font-size:3.4cqw;margin-top:.6cqh}
+/* glass pills: topic, count, controls */
+.pill{display:inline-flex;align-items:center;gap:max(6px,calc(8*var(--u)));min-width:0;min-height:max(30px,calc(56*var(--u)));
+  padding:0 max(12px,calc(24*var(--u)));border-radius:999px;background:var(--glass);color:var(--ink);white-space:nowrap}
+.pill span{opacity:.8;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.count{flex:none;font-variant-numeric:tabular-nums}
+.bars{flex:none;display:inline-flex;align-items:flex-end;gap:max(2px,calc(4*var(--u)));height:max(10px,calc(22*var(--u)))}
+.bars i{display:block;width:max(2px,calc(5*var(--u)));background:var(--ink);border-radius:2px}
+.bars i:nth-child(1){height:60%}.bars i:nth-child(2){height:100%}.bars i:nth-child(3){height:40%}
+.round{flex:none;display:grid;place-items:center;width:max(44px,calc(88*var(--u)));height:max(44px,calc(88*var(--u)));border-radius:999px}
+.round svg{width:50%;height:50%;stroke:var(--ink);fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;color:inherit;cursor:pointer}
+.nav{padding:0;border:0;background:var(--glass);transition:transform .2s var(--ease),background-color .2s}
+.nav[hidden]{display:grid;visibility:hidden}
+.swipe{display:inline-flex;align-items:center;gap:max(4px,calc(8*var(--u)));padding:0 0 0 max(16px,calc(40*var(--u)));border:0;border-radius:999px;
+  background:var(--glass);transition:transform .2s var(--ease)}
+.swipe[hidden]{display:inline-flex;visibility:hidden}
+.nav:hover,.swipe:hover{transform:translateY(-2px)}
+.nav:active,.swipe:active{transform:translateY(1px)}
 
-/* First chat */
-.when .day{font-size:min(78cqw,32cqh);line-height:.78}
-.when .month{font-size:24cqw}
-.when .at{font-weight:800;font-stretch:78%;font-size:12cqw;line-height:1;margin:0}
-.lead{margin:0;font-size:max(18px,5.6cqw);font-weight:700;font-stretch:85%;line-height:1.1}
+/* statement + stat hero */
+.statement,.stat{text-align:center;color:var(--tone);display:flex;flex-direction:column;align-items:center}
+.statement .sub{margin-top:calc(24*var(--u));text-wrap:balance}
+.star{font-size:calc(184*var(--u));line-height:.95;font-weight:800;max-width:100%}
+.kicker{font-family:var(--font-display);font-size:max(16px,calc(50*var(--u)));line-height:1.1;font-weight:700;margin-bottom:calc(24*var(--u));text-wrap:balance}
+.stat .number{max-width:100%}
+.stat .unit{margin-top:calc(16*var(--u));display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:calc(16*var(--u))}
+.stat .note{margin-top:calc(40*var(--u));max-width:calc(800*var(--u));min-width:min(100%,280px);text-wrap:pretty}
+.stat .note b,.line b{font-weight:700}
+.est{min-height:max(24px,calc(44*var(--u)));padding:0 max(10px,calc(20*var(--u)));color:var(--ink)}
+.line{color:var(--ink);text-align:center;max-width:32ch;align-self:center;text-wrap:pretty}
+.headline-xl,.headline{text-wrap:balance}
 
-/* Teaser */
-.qmark{font-size:66cqw;line-height:.8;color:var(--m);margin:0 0 0 -3cqw;--pa:var(--c);--pb:var(--paper)}
-.teaser .hl{font-size:12cqw}
+/* chat-title card (story only, never on the PNG) */
+.card{align-self:stretch;background:var(--ground-raised);border-radius:calc(44*var(--u));padding:max(14px,calc(32*var(--u))) max(18px,calc(40*var(--u)));
+  box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left}
+.card p{margin-top:max(4px,calc(8*var(--u)));font-weight:700;overflow-wrap:anywhere}
 
-/* Minutes */
-.big{position:relative;display:flex;align-items:flex-end;gap:2cqw}
-.big .disp{flex:1;min-width:0;color:var(--m);font-size:36cqw}
-.unit{margin:-1cqh 0 0;font-weight:800;font-stretch:75%;font-size:10cqw;line-height:1}
-.stamp{display:inline-block;vertical-align:middle;margin-left:2.4cqw;transform:rotate(-6deg);background:var(--ink);color:var(--paper);
-  font-size:max(11px,3.1cqw);font-weight:750;letter-spacing:.08em;text-transform:uppercase;padding:.5cqh 2cqw .6cqh}
-.facts{list-style:none;margin:0;padding:0;border-top:2px solid currentColor}
-.facts li{display:grid;grid-template-columns:auto 1fr;gap:3.4cqw;align-items:baseline;padding:1.05cqh 0;border-bottom:1.5px solid currentColor;
-  font-size:max(14px,4.2cqw);font-weight:560;line-height:1.2}
-.facts li b{font-weight:800;font-size:6.6cqw;font-stretch:80%;font-variant-numeric:tabular-nums;min-width:22cqw;text-align:right}
+/* two-column figures (summary grid) */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u)) calc(64*var(--u));align-self:stretch}
+.grid div{display:flex;flex-direction:column;gap:calc(8*var(--u));min-width:0}
+.grid b{font-family:var(--font-display);font-size:max(22px,calc(72*var(--u)));font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--tone);font-variant-numeric:tabular-nums}
+.grid b.word{font-size:max(18px,calc(52*var(--u)));line-height:1.05}
 
-/* Charts (topics, projects, words) */
-.chart{list-style:none;margin:0;padding:0;display:grid;gap:2.4cqh}
-.chart li{display:grid;grid-template-columns:10cqw 1fr;column-gap:3.4cqw;align-items:center}
-.rk{font-family:var(--display);font-size:11cqw;line-height:.8;text-align:center}
-.lbl{font-weight:800;font-stretch:80%;font-size:7.6cqw;line-height:1.02;overflow-wrap:anywhere;margin-bottom:.6cqh}
-.chart li:first-child .lbl{font-size:14cqw}
-.chart li:first-child .rk{font-size:19cqw}
-.bar{position:relative;height:max(22px,7cqw);display:flex;align-items:center}
-.bar i{display:block;flex:none;height:100%;width:calc(var(--w,1)*(100% - 26cqw));min-width:2px;background:var(--barc,var(--ink))}
-.bar span{padding-left:2cqw;font-weight:700;font-size:max(12px,3.4cqw);white-space:nowrap;font-variant-numeric:tabular-nums}
-.f-m .bar i{--barc:var(--y)}
-.f-c .bar i{--barc:var(--paper)}
-.chart li:first-child .bar i{background-image:radial-gradient(circle,var(--ink) 0 30%,transparent 33%);background-size:7px 7px}
+/* rank list (item + art) */
+.ranklist,.ranktable{color:var(--tone)}
+.ranklist h2,.ranktable h2{text-align:center;margin-bottom:calc(40*var(--u))}
+.ranklist ol,.ranktable ol{list-style:none;padding:0}
+.ranklist ol{display:flex;flex-direction:column;gap:calc(24*var(--u))}
+.ranklist li{display:grid;grid-template-columns:calc(56*var(--u)) calc(136*var(--u)) minmax(0,1fr);align-items:center;column-gap:calc(40*var(--u))}
+.ranklist .n{font-family:var(--font-display);font-size:max(16px,calc(44*var(--u)));font-weight:500;text-align:center}
+.ranklist .meta{margin-top:calc(8*var(--u))}
+.art{width:calc(136*var(--u));height:calc(136*var(--u));position:relative;overflow:hidden;background:var(--ground-raised)}
+.art::before{content:"";position:absolute;inset:-30%;filter:blur(calc(18*var(--u)))}
+.art-1::before{background:radial-gradient(circle at 30% 30%,var(--aura-ice),var(--lavender) 35%,var(--aura-violet) 70%)}
+.art-2::before{background:radial-gradient(circle at 60% 40%,var(--lime),var(--aura-moss) 50%,var(--ground) 90%)}
+.art-3::before{background:radial-gradient(circle at 40% 60%,var(--coral),var(--aura-ember) 45%,var(--aura-violet) 90%)}
+.art-4::before{background:linear-gradient(135deg,var(--aura-ice),var(--lavender) 40%,var(--aura-moss))}
+.art-5::before{background:radial-gradient(circle at 50% 50%,var(--ink),var(--ink-muted) 30%,var(--ground) 75%)}
 
-/* Longest + late night */
-.marathon .disp{font-size:62cqw;line-height:.82}
-.marathon .burst{position:relative;align-self:flex-end;width:50cqw;height:50cqw;margin:-4cqh 2cqw -2cqh 0;transform:rotate(9deg)}
-.marathon .burst span{font-family:var(--text);font-weight:800;font-stretch:78%;font-size:7.4cqw;max-width:34cqw;font-variant-numeric:tabular-nums}
+/* rank table (rows + hairlines, first row active) */
+.ranktable ol{border-top:2px solid var(--hairline)}
+.ranktable li{display:grid;grid-template-columns:calc(64*var(--u)) minmax(0,1fr) auto auto;align-items:center;column-gap:calc(24*var(--u));
+  padding:max(10px,calc(32*var(--u))) 0;border-bottom:2px solid var(--hairline)}
+.ranklist li>div,.ranktable li>div{min-width:0}
+.ranktable .n{font-size:max(15px,calc(40*var(--u)));font-weight:500}
+.ranktable li[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.ranktable .c{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ranktable .arrow{width:0;height:0;border-left:max(9px,calc(26*var(--u))) solid currentColor;
+  border-top:max(6px,calc(16*var(--u))) solid transparent;border-bottom:max(6px,calc(16*var(--u))) solid transparent}
 
-.tone::before{content:"";position:absolute;left:28cqw;right:0;top:23cqh;height:30cqh;background-image:radial-gradient(circle,var(--paper) 0 30%,transparent 33%);background-size:9px 9px;-webkit-mask-image:linear-gradient(200deg,#000 10%,transparent 75%);mask-image:linear-gradient(200deg,#000 10%,transparent 75%);pointer-events:none}
-.tone .body{position:relative}
-.late .disp{color:var(--y);font-size:34cqw;--pa:var(--m);--pb:var(--c)}
-.late .after{font-weight:800;font-stretch:78%;font-size:9cqw;line-height:1;margin:0}
-.sub{margin:0;font-weight:650;font-size:max(14px,4.2cqw);font-variant-numeric:tabular-nums}
+/* bar charts in the slide's tone; the peak is ink */
+.hours{position:relative;display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:13cqh;margin-top:4cqh;
+  border-bottom:2px solid var(--ink-muted);align-self:stretch}
+.hours i{display:block;height:calc(var(--h)*100%);min-height:2px;background:var(--tone);border-radius:2px 2px 0 0}
+.hours i.pk{background:var(--ink)}
+.hours em,.months em{position:absolute;bottom:calc(100% + .6cqh);transform:translateX(-50%);font-style:normal;color:var(--ink);white-space:nowrap}
+.axis{display:flex;justify-content:space-between;margin-top:.8cqh;align-self:stretch}
+.months{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:1.6cqw;align-items:end;height:28cqh;margin:5cqh 0 3.4cqh;
+  border-bottom:2px solid var(--ink-muted);align-self:stretch}
+.months div{position:relative;height:calc(var(--h)*100%);min-height:2px;background:var(--tone);border-radius:3px 3px 0 0}
+.months div.hi{background:var(--ink)}
+.months div.lo{background:none;box-shadow:inset 0 0 0 2px var(--tone)}
+.months em{left:50%}
+.months span{position:absolute;top:calc(100% + .7cqh);left:50%;transform:translateX(-50%)}
 
-/* Rhythm */
-.rhythm .disp{font-size:34cqw;color:var(--c);--pa:var(--m);--pb:var(--y)}
-.hours{position:relative;display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:14cqh;margin-top:4cqh;border-bottom:2px solid currentColor}
-.hours i{display:block;height:calc(var(--h)*100%);min-height:2px;background:var(--ink)}
-.hours i.pk{background:var(--m)}
-.hours em{position:absolute;bottom:calc(100% + .6cqh);transform:translateX(-50%);font-style:normal;font-weight:800;font-size:max(12px,3.3cqw);white-space:nowrap;font-variant-numeric:tabular-nums}
-.axis{display:flex;justify-content:space-between;font-size:max(11px,2.9cqw);font-weight:650;margin-top:.6cqh;font-variant-numeric:tabular-nums}
+/* summary card page */
+.poster .mid{gap:calc(32*var(--u));justify-content:flex-start}
+.pv{height:56cqh;aspect-ratio:9/16;flex:none;align-self:center;border-radius:calc(28*var(--u));overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.pv canvas{display:block;width:100%;height:100%;background:var(--ground)}
+.acts{display:flex;flex-wrap:wrap;gap:calc(24*var(--u));justify-content:center;align-items:center}
+.cta{min-height:max(48px,calc(96*var(--u)));padding:0 max(24px,calc(64*var(--u)));border:0;border-radius:999px;background:var(--ink);color:var(--on-accent);
+  font-size:max(16px,calc(32*var(--u)));font-weight:700;white-space:nowrap;transition:transform .2s var(--ease)}
+.cta.ghost{background:var(--glass);color:var(--ink)}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px)}
+.cta[disabled]{opacity:.55;cursor:progress;transform:none}
+.tog{display:flex;align-items:center;gap:max(8px,calc(16*var(--u)));cursor:pointer;min-height:44px}
+.tog input{appearance:none;-webkit-appearance:none;margin:0;width:48px;height:28px;border-radius:999px;background:var(--glass);position:relative;cursor:pointer;transition:background-color .2s}
+.tog input::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:left .25s var(--ease),background-color .2s}
+.tog input:checked{background:var(--lime)}
+.tog input:checked::after{left:24px;background:var(--on-accent)}
+.note{text-align:center;max-width:34ch;align-self:center}
+.err{color:var(--coral)}
 
-/* Months */
-.months{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:1.4cqw;align-items:end;height:30cqh;border-bottom:2px solid currentColor;margin-top:5cqh}
-.months div{position:relative;height:calc(var(--h)*100%);min-height:2px;background:var(--ink)}
-.months div.hi{background:var(--m)}
-.months div.lo{background:var(--paper);outline:2px solid var(--ink);outline-offset:-2px}
-.months em{position:absolute;bottom:calc(100% + .6cqh);left:50%;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:max(12px,3.3cqw);white-space:nowrap;font-variant-numeric:tabular-nums}
-.months span{position:absolute;top:calc(100% + .6cqh);left:50%;transform:translateX(-50%);font-size:max(10px,2.8cqw);font-weight:700}
-
-/* Words */
-.words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1.2cqh 3.2cqw;align-items:baseline}
-.words li{display:flex;align-items:baseline;gap:1.2cqw;font-weight:750;font-stretch:80%;font-size:8.2cqw;line-height:1}
-.words li:first-child{flex-basis:100%;font-size:30cqw}
-.words li:first-child .q{flex:0 1 auto;min-width:0}
-.words li:nth-child(2),.words li:nth-child(3){font-size:13cqw}
-.words sup{font-size:max(11px,3cqw);font-weight:700;font-stretch:100%;font-variant-numeric:tabular-nums;vertical-align:baseline;opacity:.8}
-
-/* Persona */
-.persona .body{justify-content:flex-end;padding-bottom:3cqh}
-.persona h2.disp{font-size:36cqw;line-height:.86;--pa:var(--c);--pb:var(--y)}
-.persona .burst{right:4cqw;top:10cqh;width:42cqw;height:42cqw;transform:rotate(-8deg)}
-.persona .burst span{font-size:7.4cqw}
-
-/* Poster */
-.poster .body{justify-content:flex-start;align-items:center;gap:2cqh;padding-top:2.2cqh}
-.pv{height:55cqh;outline:2px dashed rgb(253 253 252/.55);outline-offset:9px;margin:11px 0 calc(11px + 1cqh);aspect-ratio:9/16;flex:none;box-shadow:0 2px 4px rgb(0 0 0/.4),0 26px 40px -18px rgb(0 0 0/.8)}
-.pv canvas{display:block;width:100%;height:100%;background:var(--paper)}
-.poster .line{text-align:center;font-size:max(14px,4cqw)}
-.acts{display:flex;flex-wrap:wrap;gap:1.4cqh 3cqw;justify-content:center;align-items:center}
-.btn{font:inherit;font-weight:800;font-stretch:85%;font-size:max(15px,4.3cqw);min-height:48px;padding:0 5.4cqw;border-radius:999px;cursor:pointer;
-  border:2px solid var(--paper);background:none;color:var(--paper);transition:transform .2s var(--ease),background-color .2s}
-.btn.pri{background:var(--y);border-color:var(--y);color:var(--ink)}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(1px)}
-.btn[disabled]{opacity:.55;cursor:progress;transform:none}
-.tog{display:flex;align-items:center;gap:2.4cqw;font-weight:700;font-size:max(14px,3.9cqw);cursor:pointer;min-height:44px}
-.tog input{appearance:none;-webkit-appearance:none;margin:0;width:11cqw;height:6.2cqw;min-width:44px;min-height:26px;border-radius:999px;border:2px solid var(--paper);position:relative;cursor:pointer;transition:background-color .2s}
-.tog input::after{content:"";position:absolute;top:50%;left:3px;width:calc(50% - 4px);aspect-ratio:1;border-radius:50%;background:var(--paper);transform:translateY(-50%);transition:left .25s var(--ease),background-color .2s}
-.tog input:checked{background:var(--m);border-color:var(--m)}
-.tog input:checked::after{left:calc(50% + 1px)}
-.note{margin:0;text-align:center;font-size:max(12px,3.2cqw);font-weight:550;opacity:.75;max-width:34ch}
-.err{color:var(--y)}
-
-@media (prefers-reduced-motion:reduce){.btn,.nav,.tog input,.tog input::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.nav,.swipe,.cta,.tog input,.tog input::after{transition:none}}
 </style>
 </head>
 <body>
-<main class="issue" id="issue" aria-roledescription="majalah"></main>
+<main class="issue" id="issue"></main>
 <p class="sr" id="status" aria-live="polite"></p>
-<noscript><p style="color:#fff;padding:2rem;font:16px system-ui">OBROLAN needs JavaScript to turn its pages.</p></noscript>
-<script id="ai-wrapped-data" type="application/json">{"stats": {"schema": "ai-wrapped/stats@1", "generated_at": "2026-12-03T09:54:06+00:00", "year": 2026, "tz": "+07:00", "lang": "id", "sources": [{"name": "claude", "conversations": 432}], "user": {"display_name": "Sari", "anonymous": false}, "totals": {"conversations": 432, "messages_user": 2867, "messages_ai": 2867, "words_user": 70687, "words_ai": 287802, "active_days": 249, "minutes_est": 15624, "minutes_method": "sessions-v1"}, "first_chat": {"id": "synthetic-0000", "title": "Revisi bab 2 skripsi", "date": "2026-01-01", "time": "23:02"}, "longest": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "messages": 180, "words": 11556, "date": "2026-10-10"}, "late_night": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "date": "2026-10-10", "time": "04:57"}, "rhythm": {"fav_hour": 22, "busiest_weekday": 5, "busiest_month": 10, "longest_streak": {"days": 12, "start": "2026-05-13", "end": "2026-05-24"}, "by_hour": [213, 84, 70, 30, 10, 11, 12, 39, 75, 81, 56, 81, 75, 91, 120, 151, 189, 89, 117, 153, 234, 221, 355, 310], "by_weekday": [386, 426, 446, 427, 368, 520, 294], "by_month": [162, 55, 171, 242, 203, 294, 160, 368, 318, 359, 411, 124]}, "topics": [{"label": "Bisnis kopi", "count": 122, "share": 0.282}, {"label": "Ngoding & deploy", "count": 99, "share": 0.229}, {"label": "Skripsi", "count": 98, "share": 0.227}, {"label": "Jalan-jalan & masak", "count": 73, "share": 0.169}, {"label": "Belajar bahasa Jepang", "count": 39, "share": 0.09}], "projects": [{"label": "Toko Kopi", "count": 122}, {"label": "Skripsi", "count": 98}, {"label": "Belajar Jepang", "count": 39}], "top_words": [{"word": "kopi", "count": 3835}, {"word": "promo", "count": 2371}, {"word": "caption", "count": 2354}, {"word": "dataset", "count": 2175}, {"word": "revisi", "count": 2070}, {"word": "rangkum", "count": 1983}, {"word": "deploy", "count": 1946}, {"word": "skripsi", "count": 1935}, {"word": "react", "count": 1923}, {"word": "itinerary", "count": 1620}], "persona": {"id": "night-owl", "source": "ai", "title": "Barista Begadang", "blurb": "Siang jualan kopi, malam ngejar skripsi. Kafeinnya buat pelanggan, lemburnya buat kamu sendiri."}, "lines": {"cover": "Satu tahun, ratusan obrolan, dan satu toko kopi yang makin rame.", "topics": "Kopi menang telak. Skripsi nyusul di belakang, pelan tapi pasti.", "longest": "Sembilan puluh putaran tanya-jawab. Ini sih bukan chat, ini rapat.", "rhythm": "Jam sepuluh malam ke atas adalah jam kerjamu yang sebenarnya.", "persona": "Hasil kuisnya sudah keluar, dan jujur saja, kamu nggak kaget."}}, "i18n": {"masthead": "OBROLAN", "issue": "Edisi Spesial Akhir Tahun", "strap": "Setahun ngobrol sama AI", "from": "dari {sources}", "you": "Kamu", "estimate": "estimasi", "folio": "hal. {n}", "page_role": "halaman", "page_status": "Halaman {n} dari {total}: {dept}", "prev": "Halaman sebelumnya", "next": "Halaman berikutnya", "tap_hint": "Ketuk untuk membuka", "title_label": "Judul obrolan", "sources": {"claude": "Claude", "chatgpt": "ChatGPT", "gemini-workspace": "Gemini"}, "dept": {"cover": "Edisi Spesial", "first_chat": "Halaman Pertama", "teaser": "Tebak-tebakan", "minutes": "Laporan Utama", "topics": "Tangga Topik", "projects": "Proyek", "longest": "Liputan Khusus", "late_night": "Begadang", "rhythm": "Ritme", "months": "Pasang Surut", "words": "Kata Terpopuler", "persona": "Kuis: Kamu Tipe Apa?", "poster": "Poster Sisipan"}, "cover": {"conversations": "obrolan dalam setahun", "active_days": "hari ngobrol sama AI", "topic": "Topik paling panas: {topic}", "quiz": "Kuis: kamu tipe apa?", "bonus": "Bonus poster!"}, "first_chat": {"lead": "Semuanya dimulai", "at": "jam {time}", "line": "Chat pertamamu tahun ini. Masih ingat isinya?"}, "teaser": {"title": "Berapa lama kamu ngobrol sama AI tahun ini?", "line": "Tebak dulu. Jawabannya di halaman sebelah."}, "minutes": {"lead": "Tahun ini kamu ngobrol sama AI sekitar", "unit": "menit", "equiv": "Kira-kira {hours} jam, atau {days} hari nonstop.", "f_conversations": "obrolan", "f_messages": "pesan, {mine} di antaranya darimu", "f_words": "kata kamu ketik", "f_days": "hari aktif"}, "topics": {"title": "Yang paling sering kamu bahas", "count": "{n} obrolan", "line": "Diambil dari kata di judul obrolanmu."}, "projects": {"title": "Proyek yang paling sering kamu buka", "count": "{n} obrolan", "line": "Kerjaan serius, ditemani AI."}, "longest": {"lead": "pesan dalam satu obrolan", "sub": "mulai {date}", "line": "Ini sudah bukan ngobrol lagi, ini maraton.", "words": "{d} kata!"}, "late_night": {"lead": "Paling larut kamu masih ngobrol jam", "after": "dini hari", "line": "Jam segitu masih ngobrol sama AI, ya? Semoga habis itu langsung tidur."}, "rhythm": {"lead": "Jam favoritmu ngobrol", "chart": "Pesanmu per jam, paling ramai pukul {hour}", "day": "hari paling sibuk", "streak_n": "{d} hari", "streak": "rekor beruntun, {start} sampai {end}", "line": "Ritmemu setahun, dihitung dari pesan yang kamu kirim."}, "months": {"title": "{busy} paling ramai, {quiet} paling sepi", "line": "{busy} pesan di bulan teramai, {quiet} di bulan tersepi."}, "words": {"title": "Kata yang paling sering kamu ketik", "count": "{n}\u00d7", "line": "Kode, tautan, angka, dan kata umum tidak dihitung."}, "persona": {"sticker": "Hasil kuis!"}, "poster": {"alt": "Pratinjau poster ringkasan, sama persis dengan file PNG yang disimpan.", "line": "Copot, simpan, lalu pajang di story.", "save": "Simpan PNG", "share": "Bagikan", "anon": "Tanpa nama", "saving": "Menyiapkan\u2026", "saved": "Tersimpan di folder unduhan. Kirim ke HP, lalu unggah ke story.", "failed": "Poster gagal dibuat. Coba lagi, atau pakai browser lain.", "note": "Judul obrolan tidak pernah dicetak di poster.", "minutes": "menit bareng AI", "conversations": "obrolan", "days": "{d} hari aktif", "messages": "{d} pesan", "made": "dibuat lokal dengan ai-wrapped", "cells": {"first_chat": "Chat pertama", "topics": "Topik #1", "projects": "Proyek #1", "longest": "Obrolan terpanjang", "late_night": "Paling larut", "rhythm": "Jam favorit", "months": "Bulan teramai", "words": "Kata favorit"}}, "personas": {"night-owl": {"title": "Burung Hantu", "blurb": "Ide terbaikmu datang saat orang lain sudah tidur."}, "weekend-warrior": {"title": "Pejuang Akhir Pekan", "blurb": "Hari kerja buat kerja, akhir pekan buat ngobrol sama AI."}, "storyteller": {"title": "Si Pencerita", "blurb": "Prompt-mu panjang dan lengkap, AI-nya sampai betah."}, "deep-diver": {"title": "Penyelam Dalam", "blurb": "Sekali mulai, kamu nggak berhenti sebelum tuntas."}, "explorer": {"title": "Si Penjelajah", "blurb": "Banyak tanya, banyak coba, banyak tahu."}}}}</script>
+<noscript><p style="color:#f5f2ea;padding:2rem;font:16px system-ui">OBROLAN needs JavaScript to show its slides.</p></noscript>
+<script id="ai-wrapped-data" type="application/json">{"stats": {"schema": "ai-wrapped/stats@1", "generated_at": "2026-12-03T11:16:12+00:00", "year": 2026, "tz": "+07:00", "lang": "id", "sources": [{"name": "claude", "conversations": 432}], "user": {"display_name": "Sari", "anonymous": false}, "totals": {"conversations": 432, "messages_user": 2867, "messages_ai": 2867, "words_user": 70687, "words_ai": 287802, "active_days": 249, "minutes_est": 15624, "minutes_method": "sessions-v1"}, "first_chat": {"id": "synthetic-0000", "title": "Revisi bab 2 skripsi", "date": "2026-01-01", "time": "23:02"}, "longest": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "messages": 180, "words": 11556, "date": "2026-10-10"}, "late_night": {"id": "synthetic-0318", "title": "Rencana liburan ke Bali", "date": "2026-10-10", "time": "04:57"}, "rhythm": {"fav_hour": 22, "busiest_weekday": 5, "busiest_month": 10, "longest_streak": {"days": 12, "start": "2026-05-13", "end": "2026-05-24"}, "by_hour": [213, 84, 70, 30, 10, 11, 12, 39, 75, 81, 56, 81, 75, 91, 120, 151, 189, 89, 117, 153, 234, 221, 355, 310], "by_weekday": [386, 426, 446, 427, 368, 520, 294], "by_month": [162, 55, 171, 242, 203, 294, 160, 368, 318, 359, 411, 124]}, "topics": [{"label": "Bisnis kopi", "count": 122, "share": 0.282}, {"label": "Ngoding & deploy", "count": 99, "share": 0.229}, {"label": "Skripsi", "count": 98, "share": 0.227}, {"label": "Jalan-jalan & masak", "count": 73, "share": 0.169}, {"label": "Belajar bahasa Jepang", "count": 39, "share": 0.09}], "projects": [{"label": "Toko Kopi", "count": 122}, {"label": "Skripsi", "count": 98}, {"label": "Belajar Jepang", "count": 39}], "top_words": [{"word": "kopi", "count": 3835}, {"word": "promo", "count": 2371}, {"word": "caption", "count": 2354}, {"word": "dataset", "count": 2175}, {"word": "revisi", "count": 2070}, {"word": "rangkum", "count": 1983}, {"word": "deploy", "count": 1946}, {"word": "skripsi", "count": 1935}, {"word": "react", "count": 1923}, {"word": "itinerary", "count": 1620}], "persona": {"id": "night-owl", "source": "ai", "title": "Barista Begadang", "blurb": "Siang jualan kopi, malam ngejar skripsi. Kafeinnya buat pelanggan, lemburnya buat kamu sendiri."}, "lines": {"cover": "Satu tahun, ratusan obrolan, dan satu toko kopi yang makin rame.", "topics": "Kopi menang telak. Skripsi nyusul di belakang, pelan tapi pasti.", "longest": "Sembilan puluh putaran tanya-jawab. Ini sih bukan chat, ini rapat.", "rhythm": "Jam sepuluh malam ke atas adalah jam kerjamu yang sebenarnya.", "persona": "Hasil kuisnya sudah keluar, dan jujur saja, kamu nggak kaget."}}, "i18n": {"masthead": "OBROLAN", "strap": "Siap-siap, ini setahunmu ngobrol sama AI.", "from": "dari {sources}", "you": "Kamu", "estimate": "estimasi", "page_role": "slide", "page_status": "Slide {n} dari {total}: {dept}", "prev": "Slide sebelumnya", "next": "Slide berikutnya", "swipe": "Geser", "tap_hint": "Ketuk untuk mulai", "title_label": "Judul obrolan", "sources": {"claude": "Claude", "chatgpt": "ChatGPT", "gemini-workspace": "Gemini"}, "dept": {"cover": "Rekap AI", "first_chat": "Chat pertama", "teaser": "Tebak dulu", "minutes": "Waktu bareng AI", "topics": "Topik", "projects": "Proyek", "longest": "Obrolan terpanjang", "late_night": "Begadang", "rhythm": "Ritme", "months": "Ramai & sepi", "words": "Kata favorit", "persona": "Persona", "poster": "Kartu ringkasan"}, "first_chat": {"lead": "Semuanya dimulai", "at": "{month}, jam {time}", "line": "Chat pertamamu tahun ini. Masih ingat isinya?"}, "teaser": {"title": "Berapa lama kamu ngobrol sama AI?", "line": "Tebak dulu. Jawabannya di slide berikut."}, "minutes": {"lead": "Kamu ngobrol sekitar", "unit": "menit", "equiv": "Kira-kira {hours} jam, atau {days} hari nonstop.", "f_conversations": "obrolan", "f_messages": "pesan, {mine} darimu", "f_words": "kata kamu ketik", "f_days": "hari aktif"}, "topics": {"title": "Yang paling sering kamu bahas", "count": "{n} obrolan", "line": "Diambil dari kata di judul obrolanmu."}, "projects": {"title": "Proyek yang paling sering kamu buka", "count": "{n} obrolan", "line": "Kerjaan serius, ditemani AI."}, "longest": {"lead": "Obrolan terpanjangmu", "unit": "pesan dalam satu obrolan", "sub": "Mulai {date}, total {words}.", "line": "Ini sudah bukan ngobrol lagi, ini maraton.", "words": "{d} kata"}, "late_night": {"lead": "Paling larut", "after": "dini hari", "line": "Jam segitu masih ngobrol sama AI, ya? Semoga habis itu langsung tidur."}, "rhythm": {"lead": "Jam favoritmu ngobrol", "chart": "Pesanmu per jam, paling ramai pukul {hour}", "day": "hari paling sibuk", "streak_n": "{d} hari", "streak": "rekor beruntun, {start} sampai {end}", "line": "Dihitung dari pesan yang kamu kirim."}, "months": {"title": "{busy} paling ramai, {quiet} paling sepi", "line": "{busy} pesan di bulan teramai, {quiet} di bulan tersepi."}, "words": {"title": "Kata yang paling sering kamu ketik", "count": "{n}\u00d7", "line": "Kode, tautan, angka, dan kata umum tidak dihitung."}, "poster": {"alt": "Pratinjau kartu ringkasan, sama persis dengan file PNG yang disimpan.", "line": "Simpan, lalu pasang di story.", "save": "Simpan PNG", "share": "Bagikan", "anon": "Tanpa nama", "saving": "Menyiapkan\u2026", "saved": "Tersimpan di folder unduhan. Kirim ke HP, lalu unggah ke story.", "failed": "Kartu gagal dibuat. Coba lagi, atau pakai browser lain.", "note": "Judul obrolan tidak pernah tampil di kartu.", "title": "Setahun bareng AI", "made": "dibuat lokal dengan ai-wrapped", "cells": {"minutes": "Menit bareng AI (estimasi)", "conversations": "Obrolan", "topics": "Topik teratas", "days": "Hari aktif", "rhythm": "Jam favorit", "words": "Kata favorit", "persona": "Persona"}}, "personas": {"night-owl": {"title": "Burung Hantu", "blurb": "Ide terbaikmu datang saat orang lain sudah tidur."}, "weekend-warrior": {"title": "Pejuang Akhir Pekan", "blurb": "Hari kerja buat kerja, akhir pekan buat ngobrol sama AI."}, "storyteller": {"title": "Si Pencerita", "blurb": "Prompt-mu panjang dan lengkap, AI-nya sampai betah."}, "deep-diver": {"title": "Penyelam Dalam", "blurb": "Sekali mulai, kamu nggak berhenti sebelum tuntas."}, "explorer": {"title": "Si Penjelajah", "blurb": "Banyak tanya, banyak coba, banyak tahu."}}}}</script>
 <script>
 "use strict";
 const { stats: S, i18n: T } = JSON.parse(document.getElementById("ai-wrapped-data").textContent);
@@ -250,16 +254,15 @@ const TIME = LANG === "id" ? dtf({ hour: "2-digit", minute: "2-digit", hourCycle
 const MONTH = dtf({ month: "long" }), MONTH_S = dtf({ month: "narrow" }), WEEKDAY = dtf({ weekday: "long" });
 const ymd = s => { const [y, m, d] = s.split("-").map(Number); return utc(y, m - 1, d); };
 const fDate = s => DATE.format(ymd(s));
-// "1" and "Januari" as separate display lines, each in the locale's own spelling
-const dayMonth = s => {
+const dateParts = s => {
   const parts = DATE.formatToParts(ymd(s)), part = t => (parts.find(x => x.type === t) || {}).value;
-  return [h("p", "disp ink num day", part("day")), fit(h("p", "disp ink month", part("month")))];
+  return { day: part("day"), month: part("month") };
 };
 const fTime = s => { const [hh, mm] = s.split(":").map(Number); return TIME.format(utc(2026, 0, 1, hh, mm)); };
 const fHour = hr => TIME.format(utc(2026, 0, 1, hr, 0));
 const fMonth = m => MONTH.format(utc(2026, m, 1));
 const fWeekday = d => WEEKDAY.format(utc(2024, 0, 1 + d)); // 2024-01-01 is a Monday; stats count 0 = Monday
-const quote = w => '"' + w + '"';
+const quote = w => "“" + w + "”";
 const sources = new Intl.ListFormat(LANG, { type: "conjunction" })
   .format((S.sources || []).map(s => (T.sources && T.sources[s.name]) || s.name));
 
@@ -271,32 +274,14 @@ function h(tag, cls, ...kids) {
   return e;
 }
 const SVGNS = "http://www.w3.org/2000/svg";
-function svg(view, inner) {
-  const s = document.createElementNS(SVGNS, "svg");
-  s.setAttribute("viewBox", view); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
-  for (const [tag, attrs] of inner) {
-    const n = document.createElementNS(SVGNS, tag);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    s.append(n);
-  }
+function arrow(dir) {
+  const s = document.createElementNS(SVGNS, "svg"), p = document.createElementNS(SVGNS, "path");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+  p.setAttribute("d", dir > 0 ? "M5 12h14M13 6l6 6-6 6" : "M19 12H5M11 6l-6 6 6 6");
+  s.append(p);
   return s;
 }
-const arrow = dir => svg("0 0 24 24", [["path", { d: dir > 0 ? "M4 12h15M13 5l7 7-7 7" : "M20 12H5M11 5l-7 7 7 7",
-  fill: "none", stroke: "currentColor", "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }]]);
-function burstPoints(n = 16, inner = 0.8) {
-  const pts = [];
-  for (let i = 0; i < n * 2; i++) {
-    const r = i % 2 ? inner : 1, a = (i * Math.PI) / n - Math.PI / 2;
-    pts.push([0.5 + 0.5 * r * Math.cos(a), 0.5 + 0.5 * r * Math.sin(a)]);
-  }
-  return pts;
-}
-function burst(color, ...kids) {
-  const pts = burstPoints().map(([x, y]) => (x * 100).toFixed(1) + "," + (y * 100).toFixed(1)).join(" ");
-  const b = h("div", "burst", svg("0 0 100 100", [["polygon", { points: pts, fill: color }]]), h("span", null, ...kids));
-  b.setAttribute("aria-hidden", "true");
-  return b;
-}
+const bars = () => { const b = h("span", "bars", h("i"), h("i"), h("i")); b.setAttribute("aria-hidden", "true"); return b; };
 // Display type that must fit its column: shrinks from its CSS size, at most `lines` lines.
 const fit = (el, lines = 1) => { el.classList.add("fit"); if (lines > 1) el.classList.add("wrap"); el.dataset.lines = lines; return el; };
 function fitAll() {
@@ -310,7 +295,7 @@ function fitAll() {
   }
 }
 
-// ---- pages --------------------------------------------------------------------------------
+// ---- slides -------------------------------------------------------------------------------
 const t = S.totals || {};
 const R = S.rhythm || {};
 const name = (S.user && S.user.display_name) || "";
@@ -325,184 +310,160 @@ const monthsData = (() => {
   const hi = active.reduce((a, b) => (b[0] > a[0] ? b : a)), lo = active.reduce((a, b) => (b[0] < a[0] ? b : a));
   return hi[1] === lo[1] ? null : { by, hi: hi[1], lo: lo[1] };
 })();
-const line = (key, fallback) => h("p", "line", L[key] || str(fallback));
-const grp = (...kids) => h("div", "grp", ...kids);
-const slip = title => title ? h("div", "slip", h("small", null, str("title_label")), h("p", null, title)) : null;
-function chart(rows, unitPath) {
-  const max = Math.max(...rows.map(r => r.count), 1);
-  return h("ol", "chart", ...rows.map((r, i) => {
-    const bar = h("div", "bar", h("i"), h("span", null, fmt(unitPath, { n: N(r.count) })));
-    bar.style.setProperty("--w", (r.count / max).toFixed(3));
-    return h("li", null, h("span", "rk ink", i + 1), h("div", null, h("div", "lbl", r.label), bar));
-  }));
+const line = (key, fallback) => h("p", "line body", L[key] || str(fallback));
+const card = title => title ? h("div", "card", h("small", "caption muted", str("title_label")), h("p", "body", title)) : null;
+// 1–3 digits take the giant size, longer figures the statistic size
+const figure = text => fit(h("p", "number glow num " + (text.length <= 3 ? "mega-number" : "stat-number"), text));
+const stat = (kicker, ...rest) => h("div", "stat", kicker ? h("p", "kicker", kicker) : null, ...rest);
+const grid = cells => h("div", "grid", ...cells.filter(Boolean).map(([v, label, word]) => h("div", null, fit(h("b", word ? "word" : null, v)), h("span", "caption muted", label))));
+function ranktable(title, rows) {
+  return h("div", "ranktable", h("h2", "headline", title), h("ol", null, ...rows.map(([label, count], i) => {
+    const arrowMark = h("span", "arrow"); arrowMark.setAttribute("aria-hidden", "true");
+    const li = h("li", null, h("span", "n num", i + 1), h("div", null, fit(h("p", "title", label))),
+      h("span", "c caption", count), arrowMark);
+    if (!i) li.setAttribute("aria-current", "true");
+    return li;
+  })));
 }
 
 const PAGES = [
-  { key: "cover", field: "f-white", cls: "cover", build: p => {
-    const lines = [
-      h("li", null, h("span", "disp ink num", N(t.conversations || 0)), str("cover.conversations", { n: t.conversations })),
-      h("li", null, h("span", "disp ink num", N(t.active_days || 0)), str("cover.active_days", { n: t.active_days })),
-      S.topics && S.topics[0] ? h("li", null, rich("cover.topic", { topic: S.topics[0].label }, v => h("span", "q", v))) : null,
-      h("li", null, str("cover.quiz"), h("span", "ref", fmt("folio", { n: p.refs.persona }))),
-    ];
-    return [
-      h("h1", "disp ink mast fit", T.masthead),
-      h("p", "strap", h("span", null, str("strap")), sources ? h("span", null, fmt("from", { sources })) : null),
-      h("div", "starwrap",
-        h("div", "star", h("p", "edition", str("issue") + " " + S.year),
-          h("div", null, fit(h("p", "disp ink", name || str("you")), 2), L.cover ? h("p", "tag", L.cover) : null)),
-        burst("var(--c)", str("cover.bonus"), h("small", null, fmt("folio", { n: p.refs.poster })))),
-      h("ul", "clines", ...lines),
-    ];
+  { key: "cover", aura: "arcs", tone: "lavender", build: () => [h("div", "statement",
+    fit(h("h1", "headline-xl star glow", name || str("you")), 2),
+    h("p", "lead sub", str("strap")),
+    L.cover ? h("p", "body sub", L.cover) : null,
+    sources ? h("p", "caption muted sub", fmt("from", { sources })) : null)] },
+  { key: "first_chat", aura: "flow", tone: "lime", when: () => S.first_chat, build: () => {
+    const f = S.first_chat, d = dateParts(f.date);
+    return [stat(str("first_chat.lead"), figure(d.day),
+        h("p", "note body num", fmt("first_chat.at", { month: d.month, time: fTime(f.time) }))),
+      card(f.title), line("first_chat", "first_chat.line")];
   } },
-  { key: "first_chat", field: "f-c", cls: "when", when: () => S.first_chat, build: () => {
-    const f = S.first_chat;
-    return [h("div", "body",
-      grp(h("p", "lead", str("first_chat.lead")),
-        ...dayMonth(f.date),
-        h("p", "at num", fmt("first_chat.at", { time: fTime(f.time) }))),
-      grp(slip(f.title), line("first_chat", "first_chat.line")))];
-  } },
-  { key: "teaser", field: "f-y", cls: "teaser", build: () => [h("div", "body",
-    h("p", "disp ink qmark", "?"),
-    grp(h("h2", "hl", str("teaser.title")), h("p", "line", str("teaser.line"))))] },
-  { key: "minutes", field: "f-white", cls: "minutes", build: () => {
+  { key: "teaser", aura: "halo", tone: "lavender", build: () => [h("div", "statement",
+    h("h2", "headline-xl", str("teaser.title")), h("p", "lead sub", str("teaser.line")))] },
+  { key: "minutes", aura: "flow", tone: "lime", build: () => {
     const hours = Math.round((t.minutes_est || 0) / 60), days = Math.round((t.minutes_est || 0) / 1440 * 10) / 10;
-    return [h("div", "body",
-      grp(h("p", "lead", str("minutes.lead")),
-        h("div", "big", fit(h("p", "disp ink num", N(t.minutes_est || 0)))),
-        h("p", "unit", str("minutes.unit", { n: t.minutes_est }), h("span", "stamp", str("estimate"))),
-        h("p", "line", rich("minutes.equiv", { hours: N(hours), days: N(days) }))),
-      grp(h("ul", "facts",
-        h("li", null, h("b", null, N(t.conversations || 0)), str("minutes.f_conversations", { n: t.conversations })),
-        h("li", null, h("b", null, N((t.messages_user || 0) + (t.messages_ai || 0))), fmt("minutes.f_messages", { n: (t.messages_user || 0) + (t.messages_ai || 0), mine: N(t.messages_user || 0) })),
-        h("li", null, h("b", null, N(t.words_user || 0)), str("minutes.f_words", { n: t.words_user })),
-        h("li", null, h("b", null, N(t.active_days || 0)), str("minutes.f_days", { n: t.active_days }))),
-        L.minutes ? h("p", "line", L.minutes) : null))];
+    const msgs = (t.messages_user || 0) + (t.messages_ai || 0);
+    return [stat(str("minutes.lead"), figure(N(t.minutes_est || 0)),
+        h("p", "unit headline", str("minutes.unit", { n: t.minutes_est }), h("span", "pill est label", str("estimate"))),
+        h("p", "note body", rich("minutes.equiv", { hours: N(hours), days: N(days) }))),
+      grid([[N(t.conversations || 0), str("minutes.f_conversations", { n: t.conversations })],
+        [N(msgs), fmt("minutes.f_messages", { n: msgs, mine: N(t.messages_user || 0) })],
+        [N(t.words_user || 0), str("minutes.f_words", { n: t.words_user })],
+        [N(t.active_days || 0), str("minutes.f_days", { n: t.active_days })]]),
+      L.minutes ? line("minutes") : null];
   } },
-  { key: "topics", field: "f-m", when: () => S.topics && S.topics.length, build: () => [h("div", "body",
-    h("h2", "hl", str("topics.title")), grp(chart(S.topics, "topics.count"), line("topics", "topics.line")))] },
-  { key: "projects", field: "f-c", cls: "tone", when: () => S.projects && S.projects.length, build: () => [h("div", "body",
-    h("h2", "hl", str("projects.title")), grp(chart(S.projects, "projects.count"), line("projects", "projects.line")))] },
-  { key: "longest", field: "f-y", cls: "marathon", when: () => S.longest, build: () => {
+  { key: "topics", aura: "prism", tone: "coral", when: () => S.topics && S.topics.length, build: () => [
+    h("div", "ranklist", h("h2", "headline", str("topics.title")), h("ol", null, ...S.topics.slice(0, 5).map((r, i) =>
+      h("li", null, h("span", "n num", i + 1), h("span", "art art-" + (i + 1)),
+        h("div", null, fit(h("p", "title", r.label)), h("p", "meta caption muted num", fmt("topics.count", { n: N(r.count) }))))))),
+    line("topics", "topics.line")] },
+  { key: "projects", aura: "flow", tone: "coral", when: () => S.projects && S.projects.length, build: () => [
+    ranktable(str("projects.title"), S.projects.slice(0, 5).map(r => [r.label, fmt("projects.count", { n: N(r.count) })])),
+    line("projects", "projects.line")] },
+  { key: "longest", aura: "halo", tone: "lime", when: () => S.longest, build: () => {
     const g = S.longest;
-    const words = burst("var(--c)", fmt("longest.words", { n: g.words, d: N(g.words) }));
-    words.removeAttribute("aria-hidden"); // carries data, unlike the decorative stickers
-    return [h("div", "body",
-      grp(fit(h("p", "disp ink num", N(g.messages))),
-        h("p", "lead", str("longest.lead", { n: g.messages })),
-        h("p", "sub", fmt("longest.sub", { date: fDate(g.date) }))),
-      words,
-      grp(slip(g.title), line("longest", "longest.line")))];
+    return [stat(str("longest.lead"), figure(N(g.messages)),
+        h("p", "note body", str("longest.unit", { n: g.messages })),
+        h("p", "caption muted num", fmt("longest.sub", { date: fDate(g.date), words: fmt("longest.words", { n: g.words, d: N(g.words) }) }))),
+      card(g.title), line("longest", "longest.line")];
   } },
-  { key: "late_night", field: "f-ink", cls: "late", when: () => S.late_night, build: () => {
+  { key: "late_night", aura: "arcs", tone: "lavender", when: () => S.late_night, build: () => {
     const n = S.late_night;
-    return [h("div", "body",
-      grp(h("p", "lead", str("late_night.lead")),
-        fit(h("p", "disp ink num", fTime(n.time))),
-        str("late_night.after") ? h("p", "after", str("late_night.after")) : null,
-        h("p", "sub", fDate(n.date))),
-      grp(slip(n.title), line("late_night", "late_night.line")))];
+    return [stat(str("late_night.lead"), figure(fTime(n.time)),
+        h("p", "note body", [str("late_night.after"), fDate(n.date)].filter(Boolean).join(" · "))),
+      card(n.title), line("late_night", "late_night.line")];
   } },
-  { key: "rhythm", field: "f-white", cls: "rhythm", when: () => R.fav_hour != null, build: () => {
+  { key: "rhythm", aura: "flow", tone: "lime", when: () => R.fav_hour != null, build: () => {
     const by = R.by_hour || [], max = Math.max(...by, 1);
-    const bars = h("div", "hours");
-    bars.setAttribute("role", "img");
-    bars.setAttribute("aria-label", fmt("rhythm.chart", { hour: fHour(R.fav_hour) }));
-    by.forEach((v, i) => { const b = h("i", i === R.fav_hour ? "pk" : null); b.style.setProperty("--h", (v / max).toFixed(3)); bars.append(b); });
-    const tag = h("em", null, fHour(R.fav_hour));
+    const chart = h("div", "hours");
+    chart.setAttribute("role", "img");
+    chart.setAttribute("aria-label", fmt("rhythm.chart", { hour: fHour(R.fav_hour) }));
+    by.forEach((v, i) => { const b = h("i", i === R.fav_hour ? "pk" : null); b.style.setProperty("--h", (v / max).toFixed(3)); chart.append(b); });
+    const tag = h("em", "label num", fHour(R.fav_hour));
     tag.style.left = ((R.fav_hour + 0.5) / 24 * 100).toFixed(2) + "%";
-    bars.append(tag);
+    chart.append(tag);
     const st = R.longest_streak;
-    return [h("div", "body",
-      grp(h("p", "lead", str("rhythm.lead")), fit(h("p", "disp ink num", fHour(R.fav_hour)))),
-      grp(h("div", null, bars, h("div", "axis", ...[0, 6, 12, 18, 23].map(x => h("span", null, fHour(x))))),
-        h("ul", "facts",
-          R.busiest_weekday != null ? h("li", null, h("b", null, fWeekday(R.busiest_weekday)), str("rhythm.day")) : null,
-          st && st.days > 1 ? h("li", null, h("b", null, fmt("rhythm.streak_n", { n: st.days, d: N(st.days) })),
-            fmt("rhythm.streak", { start: DAY_SHORT.format(ymd(st.start)), end: DAY_SHORT.format(ymd(st.end)) })) : null),
-        line("rhythm", "rhythm.line")))];
+    return [stat(str("rhythm.lead"), figure(fHour(R.fav_hour)), chart,
+        h("div", "axis caption muted num", ...[0, 6, 12, 18, 23].map(x => h("span", null, fHour(x))))),
+      grid([R.busiest_weekday != null ? [fWeekday(R.busiest_weekday), str("rhythm.day"), true] : null,
+        st && st.days > 1 ? [fmt("rhythm.streak_n", { n: st.days, d: N(st.days) }),
+          fmt("rhythm.streak", { start: DAY_SHORT.format(ymd(st.start)), end: DAY_SHORT.format(ymd(st.end)) }), true] : null]),
+      line("rhythm", "rhythm.line")];
   } },
-  { key: "months", field: "f-y", when: () => monthsData, build: () => {
+  { key: "months", aura: "prism", tone: "coral", when: () => monthsData, build: () => {
     const { by, hi, lo } = monthsData, max = Math.max(...by, 1);
     const g = h("div", "months");
     g.setAttribute("role", "img");
     g.setAttribute("aria-label", fmt("months.title", { busy: fMonth(hi), quiet: fMonth(lo) }));
     by.forEach((v, i) => {
-      const b = h("div", i === hi ? "hi" : i === lo ? "lo" : null, h("span", null, MONTH_S.format(utc(2026, i, 1))));
+      const b = h("div", i === hi ? "hi" : i === lo ? "lo" : null, h("span", "caption muted", MONTH_S.format(utc(2026, i, 1))));
       b.style.setProperty("--h", (v / max).toFixed(3));
-      if (i === hi || i === lo) b.append(h("em", null, N(v)));
+      if (i === hi || i === lo) b.append(h("em", "label num", N(v)));
       g.append(b);
     });
-    return [h("div", "body",
-      h("h2", "hl", rich("months.title", { busy: fMonth(hi), quiet: fMonth(lo) }, v => h("span", null, v))),
-      grp(g, h("p", "line", rich("months.line", { busy: N(by[hi]), quiet: N(by[lo]) }))))];
+    return [h("div", "statement", h("h2", "headline", fmt("months.title", { busy: fMonth(hi), quiet: fMonth(lo) })), g,
+      h("p", "line body", rich("months.line", { busy: N(by[hi]), quiet: N(by[lo]) })))];
   } },
-  { key: "words", field: "f-c", when: () => S.top_words && S.top_words.length, build: () => [h("div", "body",
-    h("h2", "hl", str("words.title")),
-    grp(h("ol", "words", ...S.top_words.slice(0, 8).map((w, i) => {
-        const word = h("span", "q", quote(w.word));
-        return h("li", null, i ? word : fit(word), h("sup", null, fmt("words.count", { n: N(w.count) })));
-      })),
-      line("words", "words.line")))] },
-  { key: "persona", field: "f-m", cls: "persona", build: () => [
-    burst("var(--y)", str("persona.sticker")),
-    h("div", "body",
-      fit(h("h2", "disp ink", personaText.title), 3),
-      h("p", "line", personaText.blurb),
-      L.persona ? h("p", "line", L.persona) : null)] },
-  { key: "poster", field: "f-ink", cls: "poster", build: () => {
+  { key: "words", aura: "flow", tone: "coral", when: () => S.top_words && S.top_words.length, build: () => [
+    ranktable(str("words.title"), S.top_words.slice(0, 8).map(w => [quote(w.word), fmt("words.count", { n: N(w.count) })])),
+    line("words", "words.line")] },
+  { key: "persona", aura: "arcs", tone: "lavender", build: () => {
+    // the lead keeps one sentence (max 2 lines); the rest of the blurb reads as the ink line
+    const [first, ...rest] = personaText.blurb.split(/(?<=[.!?])\s+/);
+    return [h("div", "statement", fit(h("h2", "headline-xl glow", personaText.title), 3), h("p", "lead sub", first)),
+      rest.length ? h("p", "line body", rest.join(" ")) : null,
+      L.persona ? line("persona") : null];
+  } },
+  { key: "poster", tone: "coral", cls: "poster", build: () => {
     const canvas = h("canvas");
     canvas.width = 1080; canvas.height = 1920;
     canvas.setAttribute("role", "img");
     canvas.setAttribute("aria-label", str("poster.alt"));
-    const save = h("button", "btn pri", str("poster.save"));
-    const share = h("button", "btn", str("poster.share"));
+    const save = h("button", "cta", str("poster.save"));
+    const share = h("button", "cta ghost", str("poster.share"));
     share.hidden = true;
     const anon = h("input");
     anon.type = "checkbox";
-    const tog = name ? h("label", "tog", anon, str("poster.anon")) : null;
-    const msg = h("p", "note", str("poster.note"));
+    const tog = name ? h("label", "tog label", anon, str("poster.anon")) : null;
+    const msg = h("p", "note caption muted", str("poster.note"));
     POSTER = { canvas, save, share, anon, msg };
-    return [h("div", "body",
-      h("div", "pv", canvas),
-      h("p", "line", L.poster || str("poster.line")),
-      h("div", "acts", save, share, tog),
-      msg)];
+    return [h("div", "pv", canvas), h("p", "line body", L.poster || str("poster.line")), h("div", "acts", save, share, tog), msg];
   } },
 ];
 
 let POSTER = null;
 const pages = PAGES.filter(p => !p.when || p.when());
-const refs = Object.fromEntries(pages.map((p, i) => [p.key, i + 1]));
 const issue = document.getElementById("issue");
-const pad = n => String(n).padStart(2, "0");
 issue.setAttribute("aria-label", T.masthead + " " + S.year);
 
 pages.forEach((p, i) => {
-  const el = h("section", "page " + p.field + (p.cls ? " " + p.cls : ""));
+  const el = h("section", "page tone-" + p.tone + (p.cls ? " " + p.cls : ""));
   el.setAttribute("aria-roledescription", str("page_role"));
   el.setAttribute("aria-label", fmt("page_status", { n: i + 1, total: pages.length, dept: str("dept." + p.key) }));
-  el.append(h("header", "head", h("span", null, h("b", null, T.masthead), " " + S.year), h("span", null, i === 0 ? fmt("folio", { n: pad(1) }) : str("dept." + p.key))));
-  el.append(...p.build({ refs }).filter(Boolean));
-  const prev = h("button", "nav", arrow(-1)), next = h("button", "nav", arrow(1));
+  if (p.aura) el.append(h("div", "aura aura-" + p.aura));
+  const pill = h("span", "pill label", bars(), h("b", null, i ? T.masthead : T.masthead + " " + S.year), i ? h("span", null, "· " + str("dept." + p.key)) : null);
+  const count = h("span", "pill count label", (i + 1) + "/" + pages.length);
+  count.setAttribute("aria-hidden", "true");
+  const prev = h("button", "nav round", arrow(-1));
+  const next = h("button", "swipe label", h("span", null, i ? str("swipe") : str("tap_hint")), h("span", "round", arrow(1)));
   prev.setAttribute("aria-label", str("prev")); next.setAttribute("aria-label", str("next"));
-  prev.disabled = i === 0; next.disabled = i === pages.length - 1;
+  prev.hidden = i === 0; next.hidden = i === pages.length - 1;
   prev.addEventListener("click", () => go(cur - 1));
   next.addEventListener("click", () => go(cur + 1));
-  const folio = h("span", "folio num", fmt("folio", { n: pad(i + 1) }), h("span", null, "/ " + pad(pages.length)));
-  el.append(h("footer", "foot", prev, i === 0 ? h("span", "hint", str("tap_hint")) : folio, next));
+  el.append(h("div", "stage", h("header", "top", pill, count), h("div", "mid", ...p.build().filter(Boolean)), h("footer", "bot", prev, next)));
   p.el = el;
   issue.append(el);
 });
 
-// ---- page turning: the new page pushes the old one out, then its ink settles into register ----
+// ---- slide turning: the new slide pushes the old one out, then its light comes on ----
 let cur = 0, running = [];
 const reduced = () => STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const status = document.getElementById("status");
-function settle(el, from = 14) {
-  if (reduced()) return;
-  running.push(el.animate([{ "--mis": from + "px" }, { "--mis": "3px" }], { duration: 900, delay: 120, easing: "cubic-bezier(.2,1.4,.4,1)", fill: "backwards" }));
+function lightUp(el) {
+  const a = el.querySelector(".aura");
+  if (!a || reduced()) return;
+  running.push(a.animate([{ opacity: 0.25, transform: "scale(1.08)" }, { opacity: 1, transform: "scale(1)" }],
+    { duration: 1400, delay: 200, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
 }
 function go(n) {
   n = Math.max(0, Math.min(pages.length - 1, n));
@@ -516,7 +477,7 @@ function go(n) {
     const opt = { duration: 620, easing: "cubic-bezier(.65,0,.2,1)" };
     const out = a.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-d * 100}%)` }], opt);
     running.push(out, b.animate([{ transform: `translateX(${d * 100}%)` }, { transform: "translateX(0)" }], opt));
-    settle(b);
+    lightUp(b);
     out.onfinish = () => { if (pages[cur].el !== a) a.classList.remove("on"); };
   }
   cur = n;
@@ -550,19 +511,20 @@ document.addEventListener("keydown", e => {
   e.preventDefault();
 });
 
-// ---- poster: drawn with Canvas 2D at 1080×1920; the page shows this exact canvas ----
-const INK = "#17131a", PAPER = "#fdfdfc", MAG = "#ff2e97", YEL = "#ffe100", CYA = "#00b4f0";
-const FD = '"Bagel Fat One","Arial Rounded MT Bold","Arial Black",sans-serif';
-const FT = '"Bricolage Grotesque Variable",system-ui,"Segoe UI",Roboto,sans-serif';
+// ---- summary card: drawn with Canvas 2D at 1080×1920 (Rekap story canvas); the page shows this exact canvas ----
+const C = { ground: "#141414", raised: "#222225", glass: "rgba(46,46,58,.78)", ink: "#f5f2ea", muted: "#a9a59d",
+  lavender: "#a7a2f7", lime: "#c8ee7c", coral: "#f4a48f", violet: "#5a3ee0", moss: "#5f8f2e", ember: "#e5553f", ice: "#a6ecf0" };
+const FD = '"Unbounded","Arial Black",sans-serif';
+const FT = '"Plus Jakarta Sans",system-ui,"Segoe UI",Roboto,sans-serif';
 const fontsReady = Promise.race([
-  Promise.all([`400 100px ${FD}`, `800 100px ${FT}`, `600 100px ${FT}`].map(f => document.fonts.load(f).catch(() => null))),
+  Promise.all([`800 100px ${FD}`, `700 100px ${FD}`, `700 100px ${FT}`, `500 100px ${FT}`].map(f => document.fonts.load(f).catch(() => null))),
   new Promise(r => setTimeout(r, 3000)),
 ]);
-function setFont(c, w, size, fam = FT, stretch = "normal") { c.font = `${w} ${size}px ${fam}`; if ("fontStretch" in c) c.fontStretch = stretch; }
-function fitFont(c, text, w, fam, maxW, max, min, stretch) {
+function setFont(c, w, size, fam = FT) { c.font = `${w} ${size}px ${fam}`; }
+function fitFont(c, text, w, fam, maxW, max, min) {
   let s = max;
-  for (; s > min; s -= 2) { setFont(c, w, s, fam, stretch); if (c.measureText(text).width <= maxW) return s; }
-  setFont(c, w, min, fam, stretch);
+  for (; s > min; s -= 2) { setFont(c, w, s, fam); if (c.measureText(text).width <= maxW) return s; }
+  setFont(c, w, min, fam);
   return min;
 }
 function clip(c, text, maxW) {
@@ -570,39 +532,43 @@ function clip(c, text, maxW) {
   while (text.length > 1 && c.measureText(text + "…").width > maxW) text = text.slice(0, -1);
   return text.trimEnd() + "…";
 }
-// Misregistration: two offset plates under the key colour, same as the story's text-shadow.
-function inkText(c, text, x, y, color, plates, off) {
-  c.fillStyle = plates[0]; c.fillText(text, x - off, y);
-  c.fillStyle = plates[1]; c.fillText(text, x + off, y + off * 0.6);
-  c.fillStyle = color; c.fillText(text, x, y);
-}
-function halftone(c, x, y, w, h, color, step, radius) {
-  c.fillStyle = color;
-  for (let j = 0; j * step < h + step; j++) for (let i = 0; i * step < w + step; i++) {
-    const px = x + i * step + (j % 2 ? step / 2 : 0), py = y + j * step;
-    const r = radius((px - x) / w, (py - y) / h) * step * 0.5;
-    if (r > 0.4) { c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill(); }
-  }
-}
-function burstPath(c, cx, cy, rad) {
+function rrect(c, x, y, w, hgt, r) {
   c.beginPath();
-  burstPoints(18, 0.8).forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](cx + (x - 0.5) * 2 * rad, cy + (y - 0.5) * 2 * rad));
-  c.closePath();
+  c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + hgt, r); c.arcTo(x + w, y + hgt, x, y + hgt, r);
+  c.arcTo(x, y + hgt, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+const alpha = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+// soft light without ctx.filter (unsupported in Safari): radial stops fading to `end` (a hex) at alpha 0
+function blob(c, x, y, r, end, stops) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  stops.forEach(([at, col]) => g.addColorStop(at, col));
+  g.addColorStop(1, alpha(end, 0));
+  c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+let GRAIN = null;
+function grain() {
+  if (GRAIN) return GRAIN;
+  const g = document.createElement("canvas"); g.width = g.height = 256;
+  const x = g.getContext("2d"), d = x.createImageData(256, 256);
+  let s = 7; // fixed seed: the same card every time
+  for (let i = 0; i < d.data.length; i += 4) {
+    s = (Math.imul(s, 1103515245) + 12345) >>> 0;
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = s >>> 24; d.data[i + 3] = 255;
+  }
+  x.putImageData(d, 0, 0);
+  return (GRAIN = g);
 }
 
 function posterCells() {
-  const cell = (key, value) => value ? { label: fmt("folio", { n: pad(refs[key]) }) + " · " + str("poster.cells." + key), value } : null;
-  const f = S.first_chat, g = S.longest, n = S.late_night, w = S.top_words && S.top_words[0];
+  const w = S.top_words && S.top_words[0];
   return [
-    f && cell("first_chat", fDate(f.date) + ", " + fTime(f.time)),
-    S.topics && S.topics[0] && cell("topics", S.topics[0].label),
-    S.projects && S.projects[0] && cell("projects", S.projects[0].label),
-    g && cell("longest", fmt("poster.messages", { n: g.messages, d: N(g.messages) })),
-    n && cell("late_night", fTime(n.time)),
-    R.fav_hour != null && cell("rhythm", fHour(R.fav_hour) + (R.busiest_weekday != null ? " · " + fWeekday(R.busiest_weekday) : "")),
-    monthsData && cell("months", fMonth(monthsData.hi)),
-    w && cell("words", quote(w.word)),
-  ].filter(Boolean).slice(0, 8);
+    { label: str("poster.cells.minutes"), value: N(t.minutes_est || 0) },
+    { label: str("poster.cells.conversations"), value: N(t.conversations || 0) },
+    S.topics && S.topics.length ? { label: str("poster.cells.topics"), list: S.topics.slice(0, 3).map(r => r.label) } : null,
+    { label: str("poster.cells.days"), value: N(t.active_days || 0) },
+    R.fav_hour != null ? { label: str("poster.cells.rhythm"), value: fHour(R.fav_hour) } : null,
+    w ? { label: str("poster.cells.words"), value: quote(w.word), word: true } : null,
+  ].filter(Boolean);
 }
 
 let drawing = null;
@@ -612,85 +578,76 @@ function drawPoster() {
   return drawing;
 }
 function paint(cv, hideName) {
-  const c = cv.getContext("2d"), W = 1080, H = 1920, M = 72;
-  c.textBaseline = "alphabetic"; c.textAlign = "left";
-  c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+  const c = cv.getContext("2d"), W = 1080, H = 1920, X = 80, CW = W - 2 * X;
+  c.textBaseline = "top"; c.textAlign = "left";
+  c.fillStyle = C.ground; c.fillRect(0, 0, W, H);
 
-  // running strip
-  c.fillStyle = INK; c.fillRect(0, 0, W, 104);
-  setFont(c, 750, 32, FT, "condensed");
-  c.fillStyle = PAPER; c.fillText(str("issue").toUpperCase(), M, 66);
-  c.textAlign = "right"; c.fillStyle = YEL; c.fillText(String(S.year), W - M, 66); c.textAlign = "left";
+  // topic pill, centred
+  let y = 250; // safe-story: the top and bottom 250px sit under the story app's own UI
+  setFont(c, 700, 24); const bw = c.measureText(T.masthead).width;
+  setFont(c, 500, 24); const tail = " · " + str("dept.cover") + " " + S.year, tw = c.measureText(tail).width;
+  const pw = 24 + 23 + 10 + bw + tw + 24, px = (W - pw) / 2;
+  c.fillStyle = C.glass; rrect(c, px, y, pw, 64, 32); c.fill();
+  c.fillStyle = C.ink;
+  [[0, 13], [9, 22], [18, 9]].forEach(([dx, bh]) => { rrect(c, px + 24 + dx, y + 43 - bh, 5, bh, 2); c.fill(); });
+  setFont(c, 700, 24); c.fillText(T.masthead, px + 57, y + 19);
+  setFont(c, 500, 24); c.globalAlpha = 0.8; c.fillText(tail, px + 57 + bw, y + 19); c.globalAlpha = 1;
 
-  // masthead
-  const ms = fitFont(c, T.masthead, 400, FD, W - 2 * M, 320, 120);
-  const asc = c.measureText(T.masthead).actualBoundingBoxAscent || ms * 0.72;
-  const mastBase = 150 + asc;
-  inkText(c, T.masthead, M, mastBase, MAG, [CYA, YEL], 9);
-  setFont(c, 650, 34, FT);
-  c.fillStyle = INK;
-  c.fillText(clip(c, str("strap") + (sources ? " · " + fmt("from", { sources }) : ""), W - 2 * M), M, mastBase + 70);
-
-  // cover star
-  const sy = mastBase + 116, sh = 300;
-  c.fillStyle = YEL; c.fillRect(0, sy, W, sh);
-  halftone(c, 0, sy, W, sh, MAG, 22, (u) => Math.max(0, (u - 0.35) / 0.65) * 0.95);
+  // media card with glow, name bottom-left
+  y += 64 + 40;
+  const mh = 470;
+  c.save();
+  c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 60; c.shadowOffsetY = 24;
+  c.fillStyle = C.raised; rrect(c, X, y, CW, mh, 44); c.fill();
+  c.restore();
+  c.save(); rrect(c, X, y, CW, mh, 44); c.clip();
+  blob(c, X + CW * 1.06, y + mh * 0.99, 480, C.violet, [[0, C.violet]]);
+  blob(c, X + CW * 0.57, y + mh * 0.92, 420, C.lime, [[0, C.moss], [0.35, C.lime], [0.7, alpha(C.lime, 0.5)]]);
+  blob(c, X + CW * 0.78, y + mh * 0.22, 440, C.lavender, [[0, C.ice], [0.43, C.lavender], [0.75, alpha(C.lavender, 0.45)]]);
+  blob(c, X + CW * 0.15, y + mh * 0.29, 400, C.ember, [[0, C.ember], [0.6, alpha(C.ember, 0.5)]]);
+  const shade = c.createLinearGradient(0, y + mh * 0.35, 0, y + mh);
+  shade.addColorStop(0, alpha(C.ground, 0)); shade.addColorStop(1, alpha(C.ground, 0.7));
+  c.fillStyle = shade; c.fillRect(X, y, CW, mh);
+  c.restore();
   const star = hideName || !name ? str("you") : name;
-  const ss = fitFont(c, star, 400, FD, W - 2 * M, 210, 64);
-  const label = clip(c, star, W - 2 * M);
-  const sAsc = c.measureText(label).actualBoundingBoxAscent || ss * 0.72;
-  inkText(c, label, M, sy + sh / 2 + sAsc / 2, INK, [CYA, MAG], 7);
+  c.fillStyle = C.ink; c.textBaseline = "alphabetic";
+  setFont(c, 500, 42); c.fillText(clip(c, str("poster.title") + " · " + S.year, CW - 80), X + 40, y + mh - 40);
+  fitFont(c, star, 800, FD, CW - 80, 104, 48);
+  c.fillText(clip(c, star, CW - 80), X + 40, y + mh - 40 - 42 * 1.3 - 6);
+  c.textBaseline = "top";
 
-  // two big numbers
-  const ny = sy + sh + 70, colW = (W - 2 * M - 48) / 2;
-  const v1 = N(t.minutes_est || 0), v2 = N(t.conversations || 0);
-  const ns = Math.min(fitFont(c, v1, 400, FD, colW, 170, 70), fitFont(c, v2, 400, FD, colW, 170, 70));
-  const a = ns * 0.74; // both figures share one size and baseline
-  const bigNum = (x, value, color, plates, l1, l2) => {
-    setFont(c, 400, ns, FD);
-    inkText(c, value, x, ny + a, color, plates, 6);
-    setFont(c, 800, 38, FT, "condensed"); c.fillStyle = INK;
-    c.fillText(clip(c, l1, colW), x, ny + a + 56);
-    if (l2) { setFont(c, 650, 30, FT); c.fillText(clip(c, l2, colW), x, ny + a + 96); }
-    return ny + a + 96;
-  };
-  const b1 = bigNum(M, v1, MAG, [CYA, YEL], str("poster.minutes"), "(" + str("estimate") + ")");
-  const b2 = bigNum(M + colW + 48, v2, INK, [CYA, MAG], str("poster.conversations", { n: t.conversations }),
-    fmt("poster.days", { n: t.active_days, d: N(t.active_days || 0) }));
+  // two-column summary grid, then the persona across the width
+  y += mh + 56;
+  const colW = (CW - 64) / 2, cells = posterCells();
+  const cellH = cl => 54 + (cl.list ? cl.list.length * 48 : cl.word ? 56 : 72);
+  for (let i = 0; i < cells.length; i += 2) {
+    const row = cells.slice(i, i + 2);
+    row.forEach((cl, j) => {
+      const x = X + j * (colW + 64);
+      setFont(c, 500, 28); c.fillStyle = C.muted; c.fillText(clip(c, cl.label, colW), x, y);
+      c.fillStyle = C.coral;
+      if (cl.list) cl.list.forEach((label, k) => {
+        setFont(c, 500, 36); c.fillText(String(k + 1), x, y + 54 + k * 48);
+        setFont(c, 700, 36); c.fillText(clip(c, label, colW - 40), x + 40, y + 54 + k * 48);
+      });
+      else { fitFont(c, cl.value, 800, FD, colW, cl.word ? 52 : 72, 32); c.fillText(clip(c, cl.value, colW), x, y + 54); }
+    });
+    y += Math.max(...row.map(cellH)) + 48;
+  }
+  setFont(c, 500, 28); c.fillStyle = C.muted; c.fillText(str("poster.cells.persona"), X, y);
+  c.fillStyle = C.coral; fitFont(c, personaText.title, 800, FD, CW, 52, 32);
+  c.fillText(clip(c, personaText.title, CW), X, y + 54);
 
-  // one line per department
-  const cells = posterCells();
-  let gy = Math.max(b1, b2) + 52;
-  c.fillStyle = INK; c.fillRect(M, gy, W - 2 * M, 4);
-  const rowH = 118;
-  cells.forEach((cl, i) => {
-    const x = M + (i % 2) * (colW + 48), y = gy + Math.floor(i / 2) * rowH;
-    setFont(c, 650, 25, FT); c.fillStyle = INK; c.globalAlpha = 0.72;
-    c.fillText(clip(c, cl.label.toUpperCase(), colW), x, y + 44);
-    c.globalAlpha = 1;
-    setFont(c, 800, 44, FT, "condensed");
-    c.fillText(clip(c, cl.value, colW), x, y + 96);
-    if (i % 2 === 1 || i === cells.length - 1) { c.fillRect(M, y + rowH - 2, W - 2 * M, 2); }
-  });
+  // credit
+  setFont(c, 700, 24); c.fillStyle = C.muted; c.textAlign = "center";
+  c.fillText(clip(c, T.masthead + " · " + str("poster.made"), CW), W / 2, H - 280);
+  c.textAlign = "left";
 
-  // quiz result band
-  const py = H - 330, ph = 250;
-  c.fillStyle = CYA; c.fillRect(0, py, W, ph);
-  halftone(c, 0, py, W, ph, INK, 18, (u, v) => Math.max(0, (u - 0.55) / 0.45) * 0.5);
-  c.save(); c.translate(W - 140, py - 34); c.rotate(0.14);
-  burstPath(c, 0, 0, 104); c.fillStyle = YEL; c.fill();
-  setFont(c, 400, 30, FD); c.fillStyle = INK; c.textAlign = "center";
-  const sw = str("persona.sticker").split(" ").slice(0, 2);
-  sw.forEach((wd, i) => c.fillText(wd, 0, -14 - (sw.length - 1) * 17 + i * 34));
-  setFont(c, 750, 26, FT); c.fillText(fmt("folio", { n: pad(refs.persona) }), 0, 44);
-  c.restore(); c.textAlign = "left";
-  const ps = fitFont(c, personaText.title, 400, FD, W - 2 * M, 140, 56);
-  inkText(c, clip(c, personaText.title, W - 2 * M), M, py + ph / 2 + ps * 0.36, INK, [MAG, YEL], 6);
-
-  // footer
-  setFont(c, 650, 26, FT); c.fillStyle = INK;
-  c.fillText(clip(c, T.masthead + " · " + str("poster.made"), W - 2 * M - 160), M, H - 34);
-  c.textAlign = "right"; c.fillText(fmt("folio", { n: pad(refs.poster) }), W - M, H - 34); c.textAlign = "left";
+  // film grain over the whole card
+  c.save();
+  c.globalAlpha = 0.22; c.globalCompositeOperation = "overlay";
+  c.fillStyle = c.createPattern(grain(), "repeat"); c.fillRect(0, 0, W, H);
+  c.restore();
 }
 
 function posterBlob() { return new Promise(r => POSTER.canvas.toBlob(r, "image/png")); }
@@ -707,9 +664,9 @@ if (POSTER) {
       const a = h("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      msg.className = "note"; msg.textContent = str("poster.saved");
+      msg.className = "note caption muted"; msg.textContent = str("poster.saved");
     } catch (err) {
-      msg.className = "note err"; msg.textContent = str("poster.failed");
+      msg.className = "note caption err"; msg.textContent = str("poster.failed");
     } finally { busy(save, false, str("poster.save")); }
   });
   try {
@@ -723,7 +680,7 @@ if (POSTER) {
       const file = new File([await posterBlob()], fileName(), { type: "image/png" });
       await navigator.share({ files: [file], title: T.masthead + " " + S.year });
     } catch (err) {
-      if (err && err.name !== "AbortError") { msg.className = "note err"; msg.textContent = str("poster.failed"); }
+      if (err && err.name !== "AbortError") { msg.className = "note caption err"; msg.textContent = str("poster.failed"); }
     } finally { busy(share, false, str("poster.share")); }
   });
 }
@@ -738,7 +695,7 @@ document.fonts.ready.then(fitAll);
 fontsReady.then(fitAll);
 let rz;
 addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fitAll, 120); });
-settle(pages[cur].el, 22);
+lightUp(pages[cur].el);
 </script>
 </body>
 </html>

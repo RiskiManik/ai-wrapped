@@ -1,16 +1,15 @@
 {
   "masthead": "OBROLAN",
-  "issue": "Year-End Special Issue",
-  "strap": "A year of chatting with AI",
+  "strap": "Get ready, here's your year of chatting with AI.",
   "from": "from {sources}",
   "you": "You",
   "estimate": "estimate",
-  "folio": "p. {n}",
-  "page_role": "page",
-  "page_status": "Page {n} of {total}: {dept}",
-  "prev": "Previous page",
-  "next": "Next page",
-  "tap_hint": "Tap to open",
+  "page_role": "slide",
+  "page_status": "Slide {n} of {total}: {dept}",
+  "prev": "Previous slide",
+  "next": "Next slide",
+  "swipe": "Next",
+  "tap_hint": "Tap to start",
   "title_label": "Chat title",
   "sources": {
     "claude": "Claude",
@@ -18,44 +17,31 @@
     "gemini-workspace": "Gemini"
   },
   "dept": {
-    "cover": "Special Issue",
-    "first_chat": "Page One",
-    "teaser": "Guess What",
-    "minutes": "Cover Story",
-    "topics": "Topic Charts",
+    "cover": "AI recap",
+    "first_chat": "First chat",
+    "teaser": "Guess first",
+    "minutes": "Time with AI",
+    "topics": "Topics",
     "projects": "Projects",
-    "longest": "Special Report",
-    "late_night": "Up Late",
+    "longest": "Longest chat",
+    "late_night": "Up late",
     "rhythm": "Rhythm",
-    "months": "Highs & Lows",
-    "words": "Top Words",
-    "persona": "Quiz: Which Type Are You?",
-    "poster": "Pull-out Poster"
-  },
-  "cover": {
-    "conversations": {
-      "one": "chat this year",
-      "other": "chats this year"
-    },
-    "active_days": {
-      "one": "day talking to AI",
-      "other": "days talking to AI"
-    },
-    "topic": "Hottest topic: {topic}",
-    "quiz": "Quiz: which type are you?",
-    "bonus": "Bonus poster!"
+    "months": "Highs & lows",
+    "words": "Top words",
+    "persona": "Persona",
+    "poster": "Summary card"
   },
   "first_chat": {
     "lead": "It all started on",
-    "at": "at {time}",
+    "at": "{month}, at {time}",
     "line": "Your first chat of the year. Remember what it was about?"
   },
   "teaser": {
-    "title": "How long did you spend talking to AI this year?",
-    "line": "Take a guess. The answer is on the next page."
+    "title": "How long did you spend with AI?",
+    "line": "Take a guess. The answer is on the next slide."
   },
   "minutes": {
-    "lead": "This year you talked to AI for about",
+    "lead": "You chatted for",
     "unit": {
       "one": "minute",
       "other": "minutes"
@@ -65,7 +51,7 @@
       "one": "chat",
       "other": "chats"
     },
-    "f_messages": "messages, {mine} of them from you",
+    "f_messages": "messages, {mine} from you",
     "f_words": "words you typed",
     "f_days": {
       "one": "active day",
@@ -89,19 +75,20 @@
     "line": "Serious work, with AI by your side."
   },
   "longest": {
-    "lead": {
+    "lead": "Your longest chat",
+    "unit": {
       "one": "message in a single chat",
       "other": "messages in a single chat"
     },
-    "sub": "started {date}",
+    "sub": "Started {date}, {words} in total.",
     "line": "That's not a chat anymore, that's a marathon.",
     "words": {
-      "one": "{d} word!",
-      "other": "{d} words!"
+      "one": "{d} word",
+      "other": "{d} words"
     }
   },
   "late_night": {
-    "lead": "The latest you were still chatting:",
+    "lead": "Latest of all",
     "after": "",
     "line": "Still talking to AI at that hour? Hope you went straight to bed after."
   },
@@ -114,7 +101,7 @@
       "other": "{d} days"
     },
     "streak": "longest streak, {start} to {end}",
-    "line": "Your rhythm for the year, counted from the messages you sent."
+    "line": "Counted from the messages you sent."
   },
   "months": {
     "title": "{busy} was busiest, {quiet} was quietest",
@@ -125,42 +112,26 @@
     "count": "{n}×",
     "line": "Code, links, numbers and common words are left out."
   },
-  "persona": {
-    "sticker": "Quiz result!"
-  },
   "poster": {
-    "alt": "Preview of the summary poster, identical to the PNG file you save.",
-    "line": "Pull it out, save it, post it to your story.",
+    "alt": "Preview of the summary card, identical to the PNG file you save.",
+    "line": "Save it, then post it to your story.",
     "save": "Save PNG",
     "share": "Share",
     "anon": "Hide my name",
     "saving": "Preparing…",
     "saved": "Saved to your downloads. Send it to your phone, then post it to your story.",
-    "failed": "Couldn't make the poster. Try again, or use another browser.",
-    "note": "Chat titles are never printed on the poster.",
-    "minutes": "minutes with AI",
-    "conversations": {
-      "one": "chat",
-      "other": "chats"
-    },
-    "days": {
-      "one": "{d} active day",
-      "other": "{d} active days"
-    },
-    "messages": {
-      "one": "{d} message",
-      "other": "{d} messages"
-    },
+    "failed": "Couldn't make the card. Try again, or use another browser.",
+    "note": "Chat titles never appear on the card.",
+    "title": "A year with AI",
     "made": "made locally with ai-wrapped",
     "cells": {
-      "first_chat": "First chat",
-      "topics": "Topic #1",
-      "projects": "Project #1",
-      "longest": "Longest chat",
-      "late_night": "Latest chat",
+      "minutes": "Minutes with AI (estimate)",
+      "conversations": "Chats",
+      "topics": "Top topics",
+      "days": "Active days",
       "rhythm": "Favourite hour",
-      "months": "Busiest month",
-      "words": "Top word"
+      "words": "Top word",
+      "persona": "Persona"
     }
   },
   "personas": {

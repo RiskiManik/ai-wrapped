@@ -83,6 +83,6 @@ Written by an agent and passed with `--narrative`. Every field is optional. Inva
 
 ## Template behaviour
 
-`assets/template.html` reads only the embedded `stats` and `i18n`. A slide is skipped when its data is missing (`first_chat`, `longest` or `late_night` is null, `topics`/`projects`/`top_words` is empty, `rhythm.fav_hour` is null, or fewer than two months have messages), and the folios renumber so there are no gaps. `lines.<key>` replaces the slide's default sentence. Chat titles appear only on story slides, never on the PNG poster.
+`assets/template.html` reads only the embedded `stats` and `i18n`. A slide is skipped when its data is missing (`first_chat`, `longest` or `late_night` is null, `topics`/`projects`/`top_words` is empty, `rhythm.fav_hour` is null, or fewer than two months have messages), and the slide count (`n/total`) renumbers so there are no gaps. `lines.<key>` replaces the slide's default sentence. Chat titles appear only on story slides, never on the PNG poster.
 
 The URL hash `#p=N` opens page N (1-based). Adding `&still` turns off motion, which is useful for screenshots. Example: `ai-wrapped.html#p=4&still`.

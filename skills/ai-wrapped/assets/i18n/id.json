@@ -1,16 +1,15 @@
 {
   "masthead": "OBROLAN",
-  "issue": "Edisi Spesial Akhir Tahun",
-  "strap": "Setahun ngobrol sama AI",
+  "strap": "Siap-siap, ini setahunmu ngobrol sama AI.",
   "from": "dari {sources}",
   "you": "Kamu",
   "estimate": "estimasi",
-  "folio": "hal. {n}",
-  "page_role": "halaman",
-  "page_status": "Halaman {n} dari {total}: {dept}",
-  "prev": "Halaman sebelumnya",
-  "next": "Halaman berikutnya",
-  "tap_hint": "Ketuk untuk membuka",
+  "page_role": "slide",
+  "page_status": "Slide {n} dari {total}: {dept}",
+  "prev": "Slide sebelumnya",
+  "next": "Slide berikutnya",
+  "swipe": "Geser",
+  "tap_hint": "Ketuk untuk mulai",
   "title_label": "Judul obrolan",
   "sources": {
     "claude": "Claude",
@@ -18,42 +17,35 @@
     "gemini-workspace": "Gemini"
   },
   "dept": {
-    "cover": "Edisi Spesial",
-    "first_chat": "Halaman Pertama",
-    "teaser": "Tebak-tebakan",
-    "minutes": "Laporan Utama",
-    "topics": "Tangga Topik",
+    "cover": "Rekap AI",
+    "first_chat": "Chat pertama",
+    "teaser": "Tebak dulu",
+    "minutes": "Waktu bareng AI",
+    "topics": "Topik",
     "projects": "Proyek",
-    "longest": "Liputan Khusus",
+    "longest": "Obrolan terpanjang",
     "late_night": "Begadang",
     "rhythm": "Ritme",
-    "months": "Pasang Surut",
-    "words": "Kata Terpopuler",
-    "persona": "Kuis: Kamu Tipe Apa?",
-    "poster": "Poster Sisipan"
-  },
-  "cover": {
-    "conversations": "obrolan dalam setahun",
-    "active_days": "hari ngobrol sama AI",
-    "topic": "Topik paling panas: {topic}",
-    "quiz": "Kuis: kamu tipe apa?",
-    "bonus": "Bonus poster!"
+    "months": "Ramai & sepi",
+    "words": "Kata favorit",
+    "persona": "Persona",
+    "poster": "Kartu ringkasan"
   },
   "first_chat": {
     "lead": "Semuanya dimulai",
-    "at": "jam {time}",
+    "at": "{month}, jam {time}",
     "line": "Chat pertamamu tahun ini. Masih ingat isinya?"
   },
   "teaser": {
-    "title": "Berapa lama kamu ngobrol sama AI tahun ini?",
-    "line": "Tebak dulu. Jawabannya di halaman sebelah."
+    "title": "Berapa lama kamu ngobrol sama AI?",
+    "line": "Tebak dulu. Jawabannya di slide berikut."
   },
   "minutes": {
-    "lead": "Tahun ini kamu ngobrol sama AI sekitar",
+    "lead": "Kamu ngobrol sekitar",
     "unit": "menit",
     "equiv": "Kira-kira {hours} jam, atau {days} hari nonstop.",
     "f_conversations": "obrolan",
-    "f_messages": "pesan, {mine} di antaranya darimu",
+    "f_messages": "pesan, {mine} darimu",
     "f_words": "kata kamu ketik",
     "f_days": "hari aktif"
   },
@@ -68,13 +60,14 @@
     "line": "Kerjaan serius, ditemani AI."
   },
   "longest": {
-    "lead": "pesan dalam satu obrolan",
-    "sub": "mulai {date}",
+    "lead": "Obrolan terpanjangmu",
+    "unit": "pesan dalam satu obrolan",
+    "sub": "Mulai {date}, total {words}.",
     "line": "Ini sudah bukan ngobrol lagi, ini maraton.",
-    "words": "{d} kata!"
+    "words": "{d} kata"
   },
   "late_night": {
-    "lead": "Paling larut kamu masih ngobrol jam",
+    "lead": "Paling larut",
     "after": "dini hari",
     "line": "Jam segitu masih ngobrol sama AI, ya? Semoga habis itu langsung tidur."
   },
@@ -84,7 +77,7 @@
     "day": "hari paling sibuk",
     "streak_n": "{d} hari",
     "streak": "rekor beruntun, {start} sampai {end}",
-    "line": "Ritmemu setahun, dihitung dari pesan yang kamu kirim."
+    "line": "Dihitung dari pesan yang kamu kirim."
   },
   "months": {
     "title": "{busy} paling ramai, {quiet} paling sepi",
@@ -95,33 +88,26 @@
     "count": "{n}×",
     "line": "Kode, tautan, angka, dan kata umum tidak dihitung."
   },
-  "persona": {
-    "sticker": "Hasil kuis!"
-  },
   "poster": {
-    "alt": "Pratinjau poster ringkasan, sama persis dengan file PNG yang disimpan.",
-    "line": "Copot, simpan, lalu pajang di story.",
+    "alt": "Pratinjau kartu ringkasan, sama persis dengan file PNG yang disimpan.",
+    "line": "Simpan, lalu pasang di story.",
     "save": "Simpan PNG",
     "share": "Bagikan",
     "anon": "Tanpa nama",
     "saving": "Menyiapkan…",
     "saved": "Tersimpan di folder unduhan. Kirim ke HP, lalu unggah ke story.",
-    "failed": "Poster gagal dibuat. Coba lagi, atau pakai browser lain.",
-    "note": "Judul obrolan tidak pernah dicetak di poster.",
-    "minutes": "menit bareng AI",
-    "conversations": "obrolan",
-    "days": "{d} hari aktif",
-    "messages": "{d} pesan",
+    "failed": "Kartu gagal dibuat. Coba lagi, atau pakai browser lain.",
+    "note": "Judul obrolan tidak pernah tampil di kartu.",
+    "title": "Setahun bareng AI",
     "made": "dibuat lokal dengan ai-wrapped",
     "cells": {
-      "first_chat": "Chat pertama",
-      "topics": "Topik #1",
-      "projects": "Proyek #1",
-      "longest": "Obrolan terpanjang",
-      "late_night": "Paling larut",
+      "minutes": "Menit bareng AI (estimasi)",
+      "conversations": "Obrolan",
+      "topics": "Topik teratas",
+      "days": "Hari aktif",
       "rhythm": "Jam favorit",
-      "months": "Bulan teramai",
-      "words": "Kata favorit"
+      "words": "Kata favorit",
+      "persona": "Persona"
     }
   },
   "personas": {

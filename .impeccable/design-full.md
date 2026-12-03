@@ -1,268 +1,310 @@
 ---
 name: OBROLAN
-description: A year with AI, published as one year-end special issue of a pop magazine, ending in a pull-out poster.
+description: A year with AI as a run of dark, grainy recap slides, one idea per slide, ending in a 1080x1920 summary card.
 colors:
-  paper: "#fdfdfc"
-  ink: "#17131a"
-  process-magenta: "#ff2e97"
-  process-yellow: "#ffe100"
-  process-cyan: "#00b4f0"
-  newsstand-dark: "#2a2430"
+  ground: "#141414"
+  ground-raised: "#222225"
+  glass: "rgba(46,46,58,.78)"
+  ink: "#f5f2ea"
+  ink-muted: "#a9a59d"
+  on-accent: "#141414"
+  lavender: "#a7a2f7"
+  lime: "#c8ee7c"
+  coral: "#f4a48f"
+  aura-violet: "#5a3ee0"
+  aura-moss: "#5f8f2e"
+  aura-ember: "#e5553f"
+  aura-ice: "#a6ecf0"
+  hairline: "rgba(244,164,143,.55)"
 typography:
-  display:
-    fontFamily: "Bagel Fat One, Arial Rounded MT Bold, Arial Black, system-ui, sans-serif"
-    fontSize: "34cqw"
-    fontWeight: 400
-    lineHeight: 0.92
-    letterSpacing: "-0.005em"
-  masthead:
-    fontFamily: "Bagel Fat One, Arial Rounded MT Bold, Arial Black, system-ui, sans-serif"
-    fontSize: "22cqw"
-    fontWeight: 400
-    lineHeight: 0.86
-  headline:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "9.4cqw"
+  mega-number:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "calc(300 * var(--u))"
     fontWeight: 800
-    lineHeight: 0.98
+    lineHeight: 0.88
+    letterSpacing: "-0.04em"
+    fontFeature: "'tnum' 1"
+  stat-number:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "calc(168 * var(--u))"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
+    fontFeature: "'tnum' 1"
+  headline-xl:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "calc(92 * var(--u))"
+    fontWeight: 700
+    lineHeight: 1.04
     letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 78"
-  title:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "7.6cqw"
-    fontWeight: 800
-    lineHeight: 1.02
-    fontVariation: "'wdth' 80"
-  lead:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(18px, 5.6cqw)"
+  headline:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "max(20px, calc(68 * var(--u)))"
     fontWeight: 700
     lineHeight: 1.1
-    fontVariation: "'wdth' 85"
+    letterSpacing: "-0.015em"
+  title:
+    fontFamily: "Unbounded, Arial Black, system-ui, sans-serif"
+    fontSize: "max(17px, calc(50 * var(--u)))"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  lead:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(17px, calc(42 * var(--u)))"
+    fontWeight: 500
+    lineHeight: 1.3
   body:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(15px, 4.4cqw)"
-    fontWeight: 520
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(15px, calc(34 * var(--u)))"
+    fontWeight: 400
+    lineHeight: 1.4
+  caption:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(13px, calc(28 * var(--u)))"
+    fontWeight: 500
     lineHeight: 1.35
   label:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(11px, 2.9cqw)"
-    fontWeight: 750
-    letterSpacing: "0.09em"
-    fontVariation: "'wdth' 85"
-  data:
-    fontFamily: "Bricolage Grotesque Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "max(12px, 3.4cqw)"
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "max(12px, calc(24 * var(--u)))"
     fontWeight: 700
-    fontFeature: "'tnum' 1"
+    lineHeight: 1.2
+    letterSpacing: "0.02em"
 rounded:
   none: "0"
-  issue: "4px"
+  md: "28px"
+  lg: "44px"
   pill: "999px"
-  round: "50%"
 spacing:
-  page-x: "6cqw"
-  page-top: "3.6cqh"
-  page-bottom: "2.4cqh"
-  block: "2.6cqh"
-  group: "1.8cqh"
-  chart-row: "2.4cqh"
+  space-1: "8px"
+  space-2: "16px"
+  space-3: "24px"
+  space-4: "40px"
+  space-5: "64px"
+  space-6: "96px"
+  safe-edge: "80px"
+  stage-y: "56px"
+  safe-story: "250px"
 components:
-  nav-button:
-    backgroundColor: "transparent"
-    textColor: "currentColor"
-    rounded: "{rounded.round}"
-    size: "clamp(44px, 11cqw, 56px)"
-  button-primary:
-    backgroundColor: "{colors.process-yellow}"
+  topic-pill:
+    backgroundColor: "{colors.glass}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    height: "48px"
-    padding: "0 5.4cqw"
-  button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.pill}"
-    height: "48px"
-    padding: "0 5.4cqw"
-  toggle-on:
-    backgroundColor: "{colors.process-magenta}"
-    rounded: "{rounded.pill}"
-  slip:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "1.4cqh 3.6cqw 1.6cqh"
-  stamp:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.5cqh 2cqw 0.6cqh"
+    rounded: "{rounded.pill}"
+    height: "max(30px, calc(56 * var(--u)))"
+    padding: "0 max(12px, calc(24 * var(--u)))"
+  button-round:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    size: "max(44px, calc(88 * var(--u)))"
+  swipe:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 0 0 max(16px, calc(40 * var(--u)))"
+  cta:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.pill}"
+    height: "max(48px, calc(96 * var(--u)))"
+    padding: "0 max(24px, calc(64 * var(--u)))"
+  cta-ghost:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "max(48px, calc(96 * var(--u)))"
+    padding: "0 max(24px, calc(64 * var(--u)))"
+  estimate-badge:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    height: "max(24px, calc(44 * var(--u)))"
+    padding: "0 max(10px, calc(20 * var(--u)))"
+  title-card:
+    backgroundColor: "{colors.ground-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "max(14px, calc(32 * var(--u))) max(18px, calc(40 * var(--u)))"
+  toggle:
+    backgroundColor: "{colors.glass}"
+    rounded: "{rounded.pill}"
+    width: "48px"
+    height: "28px"
+  toggle-on:
+    backgroundColor: "{colors.lime}"
+    textColor: "{colors.on-accent}"
 ---
 
 # Design System: OBROLAN
 
 ## Overview
 
-**Creative North Star: "The Year-End Special Issue"**
+**Creative North Star: "The Lit Recap"**
 
-The recap is printed, not rendered. Every screen is a page of one glossy pop-magazine special: white stock, three process inks laid down as full-bleed page fields, black ink type, and the small imperfections of a cheap four-colour press. Display type sits slightly out of register, tone is made of halftone dots, highlights are die-cut starburst stickers, and the user's chat titles arrive as paper clippings pasted onto the page. The reader flips departments in a strict folio order and ends on a pull-out poster.
+The year with AI is told as a run of dark, grainy recap slides. Each slide carries one idea: a number, a headline or a list. Light enters only at the edges, as a blurred aura in violet, moss, ember and ice, and the middle of the slide stays dark for the type. The figure or headline in the centre glows faintly in its own colour; everything else is quiet. The vocabulary comes from the owner's Rekap design system, ported from its 1080x1920 story canvas to a tappable 390x844 story, and its SummaryCard recipe becomes the PNG the user shares.
 
-Density is magazine density: one dominant figure per page, set big and left, with its facts and labels close by in a condensed grotesque. Everything is sized in container units against a 390:844 issue frame, so a page is a page whether it is a phone screen or a framed page on a desktop newsstand. The voice is warm and a little cheeky; the visual system supplies the cheek through ink, stickers and scale, not through decoration.
+Density is low and deliberate. Ground (#141414) covers most of every slide, film grain sits over everything at 22% overlay so the colour reads as print rather than flat screen, and one text tone (lavender, lime or coral) owns each slide. Small edge furniture (topic pill, page count, navigation) always floats on glass pills, never directly on the aura.
 
-It rejects the category default for year-in-review recaps: dark grain, blurred neon blobs, and one giant centred number floating alone on a black screen.
+The world is dark, warm-neutral and soft-edged. None of the earlier magazine world (fields, process plates, halftone, stickers, folio) survives.
 
 **Key Characteristics:**
-- Paper, ink and three process colours; no other hues, no tinted fills, no gradients as colour.
-- Misregistered display type: two offset colour plates under every Bagel Fat One line.
-- Halftone dots as the only tone; starburst stickers as the only highlight shape.
-- Running head, folio and round nav buttons on every page, in fixed positions.
-- Tabular numbers with their labels set directly against the data.
-- The story and the PNG poster share one palette, one plate system and one folio sequence.
+- Near-black ground with film grain over the whole slide.
+- One blurred aura per slide, at the edges, picked by slide type (arcs, flow, prism, halo).
+- One text tone per slide; numbers and headlines centred with a thin self-coloured glow.
+- Unbounded for figures and headlines, Plus Jakarta Sans for sentences.
+- Glass pills for every edge element; ground-raised cards for anything held.
+- Every size is a 1080px-canvas value multiplied by `--u`, with reading floors on small text.
 
 ## Colors
 
-Process printing on white stock: one paper, one key ink, and cyan, magenta, yellow as flat page fields and plate colours.
+A near-black stage, three pastel text tones, and four saturated aura bands that never carry text.
 
 ### Primary
-- **Process Magenta** (process-magenta): the issue's signature ink. Masthead fill, the busiest bar or hour (the peak), the toggle's on state, and a full page field for departments that need the loudest volume (topics, quiz persona).
+- **Lavender** (lavender): the opening tone. Cover name, teaser, late night, persona; also the bright band inside auras.
+- **Lime** (lime): statements and numbers. First chat, minutes, longest chat, rhythm; the "on" state of the anonymous toggle.
+- **Coral** (coral): lists and summaries. Topics, projects, months, top words, and every figure on the summary card.
 
-### Secondary
-- **Process Yellow** (process-yellow): the cover-star band, the primary action on the poster page, sticker fill on magenta, bar fill on magenta fields, and a page field (teaser, longest chat, months).
-
-### Tertiary
-- **Process Cyan** (process-cyan): the cover's bonus sticker, the second cover-line number, the poster's quiz band, and a page field (first chat, projects, words).
+### Tertiary (aura only)
+- **Aura Violet** (aura-violet), **Aura Moss** (aura-moss), **Aura Ember** (aura-ember), **Aura Ice** (aura-ice): the bands of every aura, the glow blobs in the poster's media card, and the gradient fills of the list art squares. Decorative only.
 
 ### Neutral
-- **Paper** (paper): page stock, slip background, ghost button stroke and text on ink fields, the "quietest month" bar (paper with an ink outline).
-- **Key Ink** (ink): all body type, rules, bars, ranks; also a full page field for the late-night page and the poster spread.
-- **Newsstand Dark** (newsstand-dark): only the desktop surround behind the framed 390:844 issue. Never used inside a page.
+- **Ground** (ground): the base of every slide and of the poster.
+- **Ground Raised** (ground-raised): cards that hold something (the chat-title card, the poster's media card, list art behind its gradient).
+- **Glass** (glass, translucent): every pill and button that floats over an aura.
+- **Ink** (ink): running text, the CTA fill, the active row of a rank table, the peak bar of a chart.
+- **Ink Muted** (ink-muted): captions, cell labels, axis ticks, the poster credit.
+- **On Accent** (on-accent): text and knobs on any light fill (ink, lime, lavender, coral).
+- **Hairline** (hairline, translucent coral): row rules in rank tables only.
+- The page outside the framed desktop story is a darker backdrop (#0c0c0c), never used inside a slide.
 
 ### Named Rules
-**The Field Rotation Rule.** Each page takes one field, and the field sets two plate colours that are never the field itself: paper (plates cyan, magenta), magenta (cyan, yellow), yellow (cyan, magenta), cyan (magenta, yellow), ink (magenta, cyan, type in paper). The shipped order is paper cover, cyan, yellow, paper, magenta, cyan, yellow, ink, paper, yellow, cyan, magenta, ink poster. Two adjacent pages never share a field. With every page present the shipped order honours this, but the rotation is static: when optional pages drop out, same-field pages can meet (longest and months both yellow, minutes and rhythm both paper, projects and words both cyan, topics and persona both magenta). The test for any page set: after filtering, no two consecutive pages share a field.
+**The One Tone Rule.** Each slide sets one text tone (lavender, lime or coral). The statement or stat block (lead-in, figure, unit, note, lead and sub lines), list titles and items take that tone; the closing narrative line, card text and pill text are ink; captions, meta and grid labels are ink-muted. Never mix two accent tones in the text of one slide.
 
-**The Ink-Only Type Rule.** Running text is always Key Ink, or Paper on an ink field. Process colours carry display figures, bars and fields, never paragraphs. The one exception is the poster page's one-line error note, set in yellow on ink so a failed save reads as a warning.
+**The Aura Is Not Ink Rule.** aura-violet, aura-moss, aura-ember and aura-ice are only for light: auras, glow blobs and art squares. They never colour text, rules or controls.
+
+**The Dark Text On Light Rule.** Anything set on a light fill (the ink CTA, the lime toggle) uses on-accent, never white.
 
 ## Typography
 
-**Display Font:** Bagel Fat One (with Arial Rounded MT Bold, Arial Black, system-ui)
-**Body Font:** Bricolage Grotesque Variable, weight 200–800, width 75–100 (with ui-sans-serif, system-ui, Segoe UI, Roboto)
+**Display Font:** Unbounded (with Arial Black, system-ui)
+**Body Font:** Plus Jakarta Sans (with system-ui)
 
-Both load as woff2 from `cdn.jsdelivr.net/npm/@fontsource…@5.3.0` with `font-display: swap`; the page must read correctly on the fallback stacks when the CDN fails.
-
-**Character:** A fat, bouncy, rounded display face for the masthead and the one big figure per page, against a variable grotesque that is squeezed narrow and heavy for headlines and labels and opened back up to normal width for reading text. The width axis does the job a second family would.
+**Character:** A wide, heavy display face carries every number and headline; a friendly humanist sans carries the sentences around them. Both load as variable woff2 from jsDelivr with `font-display: swap`, and the page still reads on the fallbacks.
 
 ### Hierarchy
-- **Masthead** (Bagel 400, 22cqw, 0.86): OBROLAN on the cover, fitted to the column; also the bold word in the running head at 1.15em of the label size.
-- **Display** (Bagel 400, 34–36cqw, 0.92; up to 62–78cqw for a single short figure such as a day number or message count; the day number is also capped at 32cqh so short screens keep the body line clear of the nav): the cover star (the user's name), the page's hero figure, the persona title. Always misregistered.
-- **Headline** (Bricolage 800, width 78%, 9.4cqw, 0.98, -0.02em, balanced wrap): department headlines on chart pages.
-- **Title** (Bricolage 800, width 80%, 7.6cqw, 1.02): chart row labels; the first row grows to 14cqw.
-- **Lead** (Bricolage 700, width 85%, max(18px, 5.6cqw), 1.1): the short line that introduces a hero figure.
-- **Body** (Bricolage 520, max(15px, 4.4cqw), 1.35, max 32ch, pretty wrap): narrative lines.
-- **Label** (Bricolage 750, width 85%, max(11px, 2.9cqw), 0.09em, uppercase): running head, slip caption, stamp. Uppercase tracking is reserved for these three.
-- **Data** (Bricolage 700, max(12px, 3.4cqw), tabular): bar counts, axis ticks, folio, superscript word counts.
+- **Mega number** (800, 300u, 0.88): one figure of one to three characters (a day, a count). Glow on.
+- **Stat number** (800, 168u, 0.95): figures of four or more characters with thousands separators, and clock times. Glow on.
+- **Cover name** (800, 184u, 0.95, from headline-xl): the user's name on the cover only, up to two lines, glow on.
+- **Headline XL** (700, 92u, 1.04): teaser question and persona title; balanced wrapping, up to three lines.
+- **Headline** (700, 68u, 20px floor): list and chart slide titles; the unit line under a stat ("menit").
+- **Title** (700, 50u, 17px floor): item names in rank lists and tables, and the StatHero lead-in.
+- **Grid figure** (800, 72u, 22px floor; 52u for word values): the two-column figures under a stat and on the summary.
+- **Lead** (500, 42u, 17px floor): one sentence under a headline, at most two lines. When a block of copy is longer (the persona blurb), the lead takes its first sentence and the rest drops to an ink body line.
+- **Body** (400, 34u, 15px floor, 1.4): explanations and the narrative line, about 32ch wide; one or two words picked out in bold.
+- **Caption** (500, 28u, 13px floor): item meta, cell labels, axis ticks, sources.
+- **Label** (700, 24u, 12px floor, +0.02em): pill text, swipe label, page count, chart tags, toggle label.
 
 ### Named Rules
-**The Fit, Don't Wrap Rule.** Display lines are set at their full container size and then shrunk (in 6% steps, floor 12px) until they fit their column in a set number of lines: one for figures and the masthead, two for the cover star, three for the persona. Display type never truncates and never breaks mid-word.
+**The Story Port Rule.** Every size is written in the system's 1080px canvas pixels and multiplied by `--u` (100cqw / 1080), so the story scales as one piece. Text that must stay legible on a 390px phone gets a floor: 15px body, 13px caption, 12px label, 17px lead and title, 20px headline. Display figures have no floor; they shrink with the frame.
 
-**The Straight Quotes Rule.** The user's own typed words always sit in straight double quotes ("kopi"), in condensed 750 weight, so they read as quoted speech apart from the editorial voice. Labels from data (topics, projects) are not quoted.
+**The Shrink Data, Cut Copy Rule.** User-supplied strings (name, topic and project labels, top words, persona, grid figures) shrink to fit their column and line cap (steps of 0.94, never below 12px; poster values fit between set maxima and minima). Authored copy is never shrunk to fit; it is cut instead.
 
-**The Tabular Rule.** Every number is tabular (`tnum`) and locale-formatted through `Intl` (15.624 in Indonesian, 15,624 in English). Dates, times, weekdays and months come from `Intl.DateTimeFormat` in the page language, never from hard-coded strings.
+**The Lead-In Rule.** A stat opens with a short sentence-case fragment in the display face at title size and the slide's tone, which reads straight into the figure ("Kamu ngobrol sekitar" then 15.624). It is part of the sentence, not a label: never uppercase, never tracked, never a category tag.
+
+**The Tabular Figure Rule.** Every number uses tabular figures and the locale's separators (Intl), and clock times follow the locale (23.02 in Indonesian).
 
 ## Layout
 
-The page is a 390:844 container (`container-type: size`) and every measurement inside it is in `cqw`/`cqh`, with `px` floors only on reading sizes and hit targets. On phones the issue fills the viewport (`100dvh`); at aspect ratios of 3:4 and wider it becomes a framed page, `min(100dvh - 40px, 920px)` tall, centred on Newsstand Dark.
+Each slide is a full-bleed column: on phones it fills the viewport (100dvh); on wide screens it becomes a 390:844 frame, up to 920px tall, with 28px corners and the card-lift shadow, centred on the darker backdrop. The frame is a size container, so `--u` follows the frame, not the window.
 
-Each page is a column: running head at the top, a body that pushes its groups apart (`space-between`), and the folio bar at the bottom. Page padding is 3.6cqh top, 6cqw sides, 2.4cqh bottom, each yielding to the safe-area inset when larger. Body groups are separated by 2.6cqh, items inside a group by 1.8cqh, chart rows by 2.4cqh. Full-bleed bands (the cover star, poster bands) break out of the side padding with negative margins rather than sitting inside a card.
+Inside, a stage has three rows. The top row holds the topic pill (left) and the page count pill (right). The middle row is centred vertically and stacks its blocks with a 64u gap. The bottom row holds the round back button (left) and the swipe pill (right); on the first slide the back button keeps its place but is hidden, and on the last the swipe pill is hidden. Stage padding is 80u at the sides and 56u at top and bottom, or the device safe-area inset when that is larger.
 
-Composition is left-set: hero figures, headlines and lists start at the left margin; stickers and halftone fields live on the right and top-right, rotated off the grid.
+Headlines and figures are centred; lists, rank tables, grids and the title card are left-set and stretch to the stage width. Spacing follows the system steps (8, 16, 24, 40, 64, 96 in canvas px times `--u`); 32u is the internal step for cards and table rows.
 
-**The One Figure Rule.** A page carries one dominant display figure or headline, never two competing ones. Supporting numbers go into a facts list or cover lines at Title/Data scale.
+Charts sit in the stage on container units: the 24-hour chart is 13cqh tall with 2px gaps, the 12-month chart 28cqh with 1.6cqw gaps. Both stand on a 2px ink-muted baseline; bars take the slide tone, the peak is ink, and the quietest month is an outline in the tone.
 
-### Poster (1080×1920 Canvas)
-The poster is the issue's fast version, drawn with Canvas 2D at 1080×1920 with a 72px margin, and the page shows that exact canvas. Top to bottom: an ink running strip (104px) with the issue name in paper and the year in yellow; the masthead fitted to width (up to 320px); the strap; a full-width yellow cover-star band (300px) with a magenta halftone rising to the right and the name (or "you" in anonymous mode); two big Bagel numbers on one shared size and baseline (minutes with its "(estimate)" line, chats with active days); a two-column index of up to eight department cells, each labelled `folio · department` in tracked uppercase over a condensed 800 value, separated by ink rules; a cyan quiz band (250px) with ink halftone, the persona title and a yellow starburst sticker pointing to the quiz page; a footer line with the masthead, a made-locally credit and the poster's own folio. Chat titles never appear on the poster.
+**The PNG Canvas.** The summary card is drawn with Canvas 2D at 1080x1920 and the poster slide shows that exact canvas at 56cqh tall. Content sits between y = 250 and y = 1670 (safe-story), inside an 80px side margin. Order: centred topic pill, media card (470px tall), two-column grid with a 64px gutter and 48px row gap, the persona across the full width, then the credit centred near the bottom. safe-story applies to the PNG only; story slides use the stage padding above.
 
 ## Elevation & Depth
 
-The page is flat print. Depth inside a page comes from overprinting: misregistered plates behind type, halftone fields behind figures, stickers rotated on top. Real shadows exist only where a physical object sits on another surface.
+Depth comes from light, not stacking. The ground is flat; auras glow behind it, grain sits on top, and only things that float over an aura get a shadow.
 
 ### Shadow Vocabulary
-- **Pasted slip** (`box-shadow: 0 1px 2px rgb(0 0 0/.18), 0 14px 26px -14px rgb(0 0 0/.45)`): a chat-title clipping lifting slightly off the page.
-- **Issue on the stand** (`box-shadow: 0 2px 4px rgb(0 0 0/.3), 0 40px 90px -30px rgb(0 0 0/.7)`): the framed issue on desktop only.
-- **Poster pull-out** (`box-shadow: 0 2px 4px rgb(0 0 0/.4), 0 26px 40px -18px rgb(0 0 0/.8)`, with a 2px dashed paper outline at 9px offset as the perforation): the poster preview on the ink page.
+- **Card lift** (`box-shadow: 0 24px 60px rgba(0,0,0,.45)`): the chat-title card, the poster preview, the framed desktop story, and the poster's media card (drawn with the same blur and offset on canvas).
+- **Number glow** (`text-shadow: 0 0 28u` at 40% of the text's own colour): figures and the cover name. A soft halo, never neon.
 
 ### Named Rules
-**The Misregistration Rule.** Every Bagel Fat One line except the running-head masthead and sticker text carries the plate shadow: `text-shadow: calc(var(--mis)*-1) 0 0 var(--pa), var(--mis) calc(var(--mis)*.6) 0 var(--pb)`, with `--mis` a registered length property resting at 3px. The plates are hard (zero blur), opposite in direction, and always the two plate colours of the current field. A display line may override its plates locally (the masthead uses cyan and yellow under magenta; the teaser's question mark uses cyan and paper) but never drops them. The Canvas poster mirrors this with three opaque `fillText` passes (plate A at −off, plate B at +off/+0.6·off, key colour on top) at 6–9px offsets.
+**The Lift Over Light Rule.** Only a card floating over an aura or ground gets card lift. Pills, buttons, rows and charts are flat.
 
-**The Halftone Rule.** Tone is dots, never a gradient fill: a radial-gradient dot at 30% of a 7–9px cell, faded in and out with a linear mask so the dots thin to nothing. On the canvas the dot radius itself is graded across the band on an offset grid (18–22px cells). Dots appear in plate or ink colour, never as grey.
+**The Grain Always Rule.** Film grain covers every slide (SVG fractal noise, 22% overlay) and the PNG (seeded 256px noise tile, 22% overlay). Never remove it; it is what makes the colour read as print.
+
+**The Edge Light Rule.** One aura per slide, at the edges, chosen by slide type: arcs for the cover, late night and persona; flow for statements and numbers; prism for lists and months; halo for a quiet figure. The summary slide has none; its colour comes from the media card. Blur is 48u, softened bands use 48/2.4 (arcs) and 48/1.6 (flow); never let a band's edge turn hard. Text never sits on the bright part of an aura.
 
 ## Shapes
 
-Square by default: page fields, bands, bars, slips and stamps have no radius. Roundness is reserved for things the hand touches: the round nav buttons (50%), the pill buttons and toggle (999px), and the 4px corner on the framed desktop issue. Stickers are 16-point starbursts (18 on the poster) with an inner radius of 0.8, rotated between −8° and +10°. Slips rotate −1.5°, the estimate stamp −6°.
+Soft and round at the edges, sharp only where art is concerned. Pills and buttons are full pills (999px); cards use the large radius (44u on the story, 44px on the PNG); the poster preview and the framed story use the medium radius (28u / 28px). The list art squares are deliberately sharp (0). Bars in charts get a 2-3px top radius only. Rank tables are drawn with 2px hairline rules, and a CSS triangle marks each row.
 
 ## Components
 
-### Navigation
-- **Character:** a printed page furniture strip, not an app bar.
-- **Running head:** masthead word in Bagel plus the year on the left, the department name (or the cover's folio) on the right, Label style, over a 2px rule in the current text colour.
-- **Folio bar:** a round prev button, the folio (`hal. 05 / 13`, tabular, with the total in 500 weight), and a round next button. On the cover the folio is replaced by the tap hint; the prev button is hidden on the first page and next on the last.
-- **Nav button:** 11cqw circle (44px minimum, 56px maximum), 2px stroke in the current text colour, transparent, a 2.6-stroke SVG arrow. Hover fills with the text colour and inverts the arrow. Focus is a 3px current-colour outline at 3px offset, used everywhere.
-- **Input:** tap the left third to go back and the rest to go forward, swipe horizontally (40px, more horizontal than vertical), or use →/←, PageDown/PageUp, Space, Home, End.
-
 ### Buttons
-- **Shape:** full pill (999px), 48px tall, 5.4cqw side padding, Bricolage 800 at width 85%.
-- **Primary:** yellow fill and stroke with ink text (Save poster).
-- **Ghost:** transparent with a 2px paper stroke and paper text (Share; shown only when the device can share files).
-- **Hover / Active:** lifts 2px on hover, presses 1px on active, over 200ms on the issue easing. Disabled drops to 55% opacity with a progress cursor while saving.
+- **Round button** (back): a glass circle, 88u with a 44px floor, holding a stroke arrow (24-unit SVG, stroke 3.5, round caps and joins, ink).
+- **Swipe pill** (next): glass pill with the label ("Geser", or "Ketuk untuk mulai" on the cover) followed by a round arrow cap.
+- **CTA**: ink pill with on-accent text, 96u tall with a 48px floor, 32u label at a 16px floor, 700 weight. One primary per screen ("Simpan gambar").
+- **Ghost CTA**: the same pill in glass with ink text, for the secondary action (share). It appears only when the browser can share files.
+- **Hover / Active**: lift 2px on hover, sink 1px on press, 200ms on the standard ease. Disabled CTAs drop to 55% opacity and show the saving label.
+- **Focus**: a 3px ink outline offset 3px on every control.
 
-### Toggle
-- **Style:** pill track 11cqw by 6.2cqw (44 by 26px minimum) with a 2px paper stroke and a paper knob; on state fills the track magenta. Labelled "anonymous" and shown only when a name exists.
+### Chips
+- **Topic pill**: glass, label type, three-bar equalizer mark, the masthead in bold and the slide name at 80% after a middle dot. Left on story slides, centred on the PNG.
+- **Count pill**: glass, `n/total` in tabular label type, right of the top row; hidden from assistive tech (the live status line announces the page instead).
+- **Estimate badge**: a small glass pill reading "estimasi" / "estimate", set beside every estimated unit.
 
-### Slip (signature)
-A chat title cut out and pasted on: paper background, ink text, rotated −1.5°, the pasted-slip shadow, a tracked uppercase caption ("Chat title") at 70% opacity over the title in Bricolage 700 at max(16px, 4.8cqw), breaking anywhere. Slips appear only in the HTML story, never on the poster, and are omitted in anonymous builds.
+### Cards / Containers
+- **Chat-title card**: ground-raised, 44u radius, card lift, 32u by 40u padding; a muted caption label over the title in bold body. Story only.
+- **Two-column grid**: figures in the slide tone over muted captions, 40u row gap and 64u gutter.
 
-### Starburst sticker (signature)
-A polygon starburst in a plate colour with Bagel text in ink, rotated off the grid and absolutely placed (cover top-right, persona top-right) or set in flow (longest chat's word count). Decorative stickers are `aria-hidden`; a sticker that carries data stays readable. Stickers point to other pages by folio ("Bonus poster! p. 13").
+### Inputs / Fields
+- **Anonymous toggle**: a 48x28px pill switch in glass with a 20px ink knob; on, the track turns lime and the knob on-accent. Its label row keeps a 44px target. Shown only when a name exists.
 
-### Estimate stamp
-Ink block with paper Label text, rotated −6°, set inline after any estimated figure. Every estimated number carries it (or "(estimate)" on the poster).
+### Navigation
+- Tap the right two thirds or swipe left to go forward, the left third or swipe right to go back. Arrow keys, Page Up/Down, Space, Home and End do the same. The new slide pushes the old one out horizontally (620ms, cubic-bezier(.65,0,.2,1)), then its aura lights up from 25% to full and from 1.08 scale (1400ms after a 200ms delay, on the standard ease).
 
-### Charts (signature)
-- **Ranked bars (topics, projects):** each row is a Bagel rank numeral (11cqw, misregistered; 19cqw for #1), then a Title-style label, then a bar whose length is the share of the top count across the width left after a 26cqw reserve. The count sits directly at the bar's tip in Data style, so the number reads as part of the bar. Row #1 is larger and its bar is filled with ink halftone dots. Bars are ink on paper, yellow on magenta, paper on cyan.
-- **Hours:** 24 ink columns 2px apart on a 2px baseline, 14cqh tall; the favourite hour is magenta and carries its time as a tag directly above it. Five axis ticks below (0, 6, 12, 18, 23).
-- **Months:** 12 ink columns on a 2px baseline, 30cqh tall; the busiest is magenta, the quietest is paper outlined in ink, and only those two carry their count above the column. Narrow month initials sit under every column.
-- **Facts list:** 2px top rule, 1.5px rule under each row; a right-aligned tabular figure (800, width 80%, 6.6cqw) beside its sentence.
+### Rank List
+Up to five rows: a centred index in the display face, a sharp art square (136u) filled with a blurred aura gradient (five fixed variants), then the item title and a muted count. The whole list takes the slide tone.
 
-### Cover
-Masthead across the top, strap with sources, a full-bleed yellow star band with a magenta halftone rising to the right, the issue line, the user's name as cover star, a cyan "Bonus poster" sticker, and a two-by-two grid of cover lines (two big misregistered figures, the top topic, and a teaser pointing to the quiz page by folio).
+### Rank Table
+Rows between 2px hairline rules, each with index, title, count and a triangle marker, all in the slide tone. The first row is the active one: ink text and an ink bottom rule, nothing added under its title.
 
-### Motion
-- **Page turn:** a push. The new page slides in from the side of travel while the old one slides out, 620ms `cubic-bezier(.65,0,.2,1)`.
-- **Ink settle:** as the page lands, `--mis` animates from 14px (22px on first load) down to 3px over 900ms after a 120ms delay with an overshooting `cubic-bezier(.2,1.4,.4,1)`, so the plates snap into near-register.
-- **Controls:** 200ms colour and lift transitions on `cubic-bezier(.16,1,.3,1)`.
-- **Reduced motion:** under `prefers-reduced-motion: reduce` (or the `#still` hash used for screenshots) the turn is a hard cut, the settle does not run, and control transitions are off. Plates stay at their 3px rest.
+### Summary Card (PNG)
+The SummaryCard recipe drawn on canvas: centred topic pill, a ground-raised media card with card lift filled by four glow blobs (violet, moss-to-lime, ice-to-lavender, ember) as radial gradients, shaded to ground at the bottom, carrying the name in display 104px (fits down to 48px) over a 42px lead line. Below, the grid: muted 28px labels over coral values (72px figures, 52px words, or a numbered top-three list at 36px), then the persona, then the credit. The toggle swaps the name for the generic "you".
 
-### Language and folio
-Every UI string comes from `skills/ai-wrapped/assets/i18n/id.json` and `en.json`, Indonesian by default; plurals go through `Intl.PluralRules`. The folio string is localised ("hal. {n}" / "p. {n}") and is always two-digit padded. Folio numbers are assigned after optional pages drop out, so cross-references on the cover, stickers and poster always point at the page that actually exists.
+### Named Rules
+**The Glass Edge Rule.** Every small element at the slide edge (topic pill, count, back, swipe, estimate badge) sits on glass, so it reads over any part of an aura.
+
+**The Repeat, Don't Reveal Rule.** The summary card repeats numbers the story already showed; it never introduces new data, and it never shows a chat title.
+
+**The Portable Canvas Rule.** The PNG is drawn with plain Canvas 2D so it renders the same in every browser: glow blobs are radial gradients, not `ctx.filter` blur (unsupported in Safari), and grain is a fixed-seed noise tile, so the same data always yields the same image.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give every page exactly one field from paper, magenta, yellow, cyan or ink, never the same field as its neighbour, and take its plate colours from the Field Rotation Rule.
-- **Do** misregister every Bagel Fat One line with the `--mis` plates, and mirror it with three opaque passes on the canvas.
-- **Do** size everything in cqw/cqh against the 390:844 frame, with px floors only on reading sizes (15px body, 11px labels) and 44px hit targets.
-- **Do** fit display lines to their column with the fit routine instead of truncating or letting them overflow.
-- **Do** put labels directly on their data: counts at the bar tip, the peak hour above its column, folio and department over each poster value.
-- **Do** mark every estimated number with the estimate stamp or "(estimate)".
-- **Do** keep the running head, folio and nav buttons on every page in the same places.
-- **Do** keep chat titles on slips in the story and off the poster.
+- **Do** start every slide on ground (#141414) with grain over it and one aura from the slide-type table.
+- **Do** pick one text tone per slide: lavender to open and reflect, lime for statements and numbers, coral for lists and the summary.
+- **Do** write every size as canvas px times `--u`, and give small text its floor (15px body, 13px caption, 12px label) and every control a 44px target.
+- **Do** label every estimated number: a glass "estimasi" / "estimate" badge on the slide, and "(estimasi)" in the cell label on the PNG.
+- **Do** keep chat titles to the story's title card; the PNG shows only counts, topics, words, the persona and the name (or "you" when the toggle is on).
+- **Do** honour reduced motion: with `prefers-reduced-motion` or `#still` in the URL, slides cut without the push and the aura shows without lighting up; under `prefers-reduced-motion` the hover and toggle transitions are removed too.
+- **Do** draw poster light with radial gradients and grain with the seeded noise tile.
 
 ### Don't:
-- **Don't** use dark grain, blurred neon blobs, glows, or a lone giant number centred on a dark screen; an ink field still carries left-set type, plates and halftone.
-- **Don't** introduce hues, tinted fills or gradient colour fills beyond paper, ink and the three process colours; gradients appear only as masks that fade halftone dots, and secondary text is de-emphasised only as ink or paper at 0.7–0.75 opacity.
-- **Don't** blur the plate shadows or set them to grey or black; plates are hard and drawn from the palette, never the field colour itself.
-- **Don't** add uppercase tracked kickers or eyebrows above headlines; tracked uppercase belongs only to the running head, slip caption, stamp and poster cell labels.
-- **Don't** round page fields, bars, slips or bands; radius is only for nav circles, pills and the framed desktop issue.
-- **Don't** set running text in a process colour.
-- **Don't** add an icon set; the only icons are the two SVG arrows in the nav buttons.
+- **Don't** colour text, rules or controls with the aura colours.
+- **Don't** put white or ink text on a light fill; use on-accent.
+- **Don't** set small text directly on an aura; it goes on a glass pill.
+- **Don't** add drop shadows to pills, buttons, rows or charts; card lift is only for floating cards (the quiet-month bar's inset outline is a stroke, not elevation).
+- **Don't** add an icon set; the only marks are the three-bar equalizer, the stroke arrow and the table triangle.
+- **Don't** set uppercase tracked labels or eyebrows; the only all-caps text is the OBROLAN name.
+- **Don't** put a chat title, or anything from message text, on the PNG.
+- **Don't** show any display name but OBROLAN, and never "Wrapped"; the package name ai-wrapped appears only in the PNG credit line.

@@ -1,326 +1,494 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T09:23:44+00:00",
+  "generatedAt": "2026-12-03T11:19:41+00:00",
   "title": "Design System: OBROLAN",
   "extensions": {
     "colorMeta": {
-      "process-magenta": {
-        "role": "primary",
-        "displayName": "Process Magenta",
-        "canonical": "#ff2e97",
-        "tonalRamp": [
-          "oklch(15% 0.123 357)",
-          "oklch(27% 0.161 357)",
-          "oklch(39% 0.199 357)",
-          "oklch(51% 0.237 357)",
-          "oklch(63% 0.225 357)",
-          "oklch(75% 0.186 357)",
-          "oklch(86% 0.151 357)",
-          "oklch(95% 0.123 357)"
-        ]
-      },
-      "process-yellow": {
-        "role": "secondary",
-        "displayName": "Process Yellow",
-        "canonical": "#ffe100",
-        "tonalRamp": [
-          "oklch(15% 0.093 100)",
-          "oklch(27% 0.122 100)",
-          "oklch(39% 0.151 100)",
-          "oklch(51% 0.18 100)",
-          "oklch(63% 0.171 100)",
-          "oklch(75% 0.142 100)",
-          "oklch(86% 0.115 100)",
-          "oklch(95% 0.093 100)"
-        ]
-      },
-      "process-cyan": {
-        "role": "tertiary",
-        "displayName": "Process Cyan",
-        "canonical": "#00b4f0",
-        "tonalRamp": [
-          "oklch(15% 0.074 232)",
-          "oklch(27% 0.097 232)",
-          "oklch(39% 0.119 232)",
-          "oklch(51% 0.142 232)",
-          "oklch(63% 0.135 232)",
-          "oklch(75% 0.112 232)",
-          "oklch(86% 0.091 232)",
-          "oklch(95% 0.074 232)"
-        ]
-      },
-      "paper": {
+      "ground": {
         "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#fdfdfc",
+        "displayName": "Ground",
+        "canonical": "oklch(19.1% 0.0 90)",
         "tonalRamp": [
-          "oklch(15% 0.002 100)",
-          "oklch(27% 0.003 100)",
-          "oklch(39% 0.003 100)",
-          "oklch(51% 0.004 100)",
-          "oklch(63% 0.004 100)",
-          "oklch(75% 0.003 100)",
-          "oklch(86% 0.002 100)",
-          "oklch(95% 0.002 100)"
+          "oklch(15% 0.0 90)",
+          "oklch(27% 0.0 90)",
+          "oklch(39% 0.0 90)",
+          "oklch(51% 0.0 90)",
+          "oklch(63% 0.0 90)",
+          "oklch(75% 0.0 90)",
+          "oklch(86% 0.0 90)",
+          "oklch(95% 0.0 90)"
+        ]
+      },
+      "ground-raised": {
+        "role": "neutral",
+        "displayName": "Ground Raised",
+        "canonical": "oklch(25.3% 0.006 286)",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(39% 0.005 286)",
+          "oklch(51% 0.005 286)",
+          "oklch(63% 0.005 286)",
+          "oklch(75% 0.004 286)",
+          "oklch(86% 0.004 286)",
+          "oklch(95% 0.003 286)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Glass",
+        "canonical": "rgba(46,46,58,.78)",
+        "tonalRamp": [
+          "oklch(15% 0.012 285)",
+          "oklch(27% 0.015 285)",
+          "oklch(39% 0.018 285)",
+          "oklch(51% 0.021 285)",
+          "oklch(63% 0.02 285)",
+          "oklch(75% 0.017 285)",
+          "oklch(86% 0.014 285)",
+          "oklch(95% 0.012 285)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Key Ink",
-        "canonical": "#17131a",
+        "displayName": "Ink",
+        "canonical": "oklch(96.1% 0.011 90)",
         "tonalRamp": [
-          "oklch(15% 0.01 315)",
-          "oklch(27% 0.013 315)",
-          "oklch(39% 0.016 315)",
-          "oklch(51% 0.019 315)",
-          "oklch(63% 0.018 315)",
-          "oklch(75% 0.015 315)",
-          "oklch(86% 0.012 315)",
-          "oklch(95% 0.01 315)"
+          "oklch(15% 0.006 90)",
+          "oklch(27% 0.008 90)",
+          "oklch(39% 0.009 90)",
+          "oklch(51% 0.011 90)",
+          "oklch(63% 0.01 90)",
+          "oklch(75% 0.009 90)",
+          "oklch(86% 0.007 90)",
+          "oklch(95% 0.006 90)"
         ]
       },
-      "newsstand-dark": {
+      "ink-muted": {
         "role": "neutral",
-        "displayName": "Newsstand Dark",
-        "canonical": "#2a2430",
+        "displayName": "Ink Muted",
+        "canonical": "oklch(72.3% 0.012 85)",
         "tonalRamp": [
-          "oklch(15% 0.012 310)",
-          "oklch(27% 0.016 310)",
-          "oklch(39% 0.02 310)",
-          "oklch(51% 0.024 310)",
-          "oklch(63% 0.022 310)",
-          "oklch(75% 0.019 310)",
-          "oklch(86% 0.015 310)",
-          "oklch(95% 0.012 310)"
+          "oklch(15% 0.007 85)",
+          "oklch(27% 0.009 85)",
+          "oklch(39% 0.01 85)",
+          "oklch(51% 0.012 85)",
+          "oklch(63% 0.011 85)",
+          "oklch(75% 0.01 85)",
+          "oklch(86% 0.008 85)",
+          "oklch(95% 0.007 85)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent",
+        "canonical": "oklch(19.1% 0.0 90)",
+        "tonalRamp": [
+          "oklch(15% 0.0 90)",
+          "oklch(27% 0.0 90)",
+          "oklch(39% 0.0 90)",
+          "oklch(51% 0.0 90)",
+          "oklch(63% 0.0 90)",
+          "oklch(75% 0.0 90)",
+          "oklch(86% 0.0 90)",
+          "oklch(95% 0.0 90)"
+        ]
+      },
+      "lavender": {
+        "role": "primary",
+        "displayName": "Lavender",
+        "canonical": "oklch(74.9% 0.121 286)",
+        "tonalRamp": [
+          "oklch(15% 0.068 286)",
+          "oklch(27% 0.084 286)",
+          "oklch(39% 0.1 286)",
+          "oklch(51% 0.116 286)",
+          "oklch(63% 0.111 286)",
+          "oklch(75% 0.095 286)",
+          "oklch(86% 0.08 286)",
+          "oklch(95% 0.068 286)"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Lime",
+        "canonical": "oklch(89.8% 0.147 124)",
+        "tonalRamp": [
+          "oklch(15% 0.083 124)",
+          "oklch(27% 0.102 124)",
+          "oklch(39% 0.122 124)",
+          "oklch(51% 0.141 124)",
+          "oklch(63% 0.135 124)",
+          "oklch(75% 0.115 124)",
+          "oklch(86% 0.098 124)",
+          "oklch(95% 0.083 124)"
+        ]
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "Coral",
+        "canonical": "oklch(79.2% 0.1 35)",
+        "tonalRamp": [
+          "oklch(15% 0.056 35)",
+          "oklch(27% 0.07 35)",
+          "oklch(39% 0.083 35)",
+          "oklch(51% 0.096 35)",
+          "oklch(63% 0.091 35)",
+          "oklch(75% 0.078 35)",
+          "oklch(86% 0.066 35)",
+          "oklch(95% 0.056 35)"
+        ]
+      },
+      "aura-violet": {
+        "role": "tertiary",
+        "displayName": "Aura Violet",
+        "canonical": "oklch(50.3% 0.23 282)",
+        "tonalRamp": [
+          "oklch(15% 0.13 282)",
+          "oklch(27% 0.16 282)",
+          "oklch(39% 0.19 282)",
+          "oklch(51% 0.22 282)",
+          "oklch(63% 0.21 282)",
+          "oklch(75% 0.18 282)",
+          "oklch(86% 0.152 282)",
+          "oklch(95% 0.13 282)"
+        ]
+      },
+      "aura-moss": {
+        "role": "tertiary",
+        "displayName": "Aura Moss",
+        "canonical": "oklch(59.5% 0.137 132)",
+        "tonalRamp": [
+          "oklch(15% 0.077 132)",
+          "oklch(27% 0.095 132)",
+          "oklch(39% 0.113 132)",
+          "oklch(51% 0.131 132)",
+          "oklch(63% 0.125 132)",
+          "oklch(75% 0.107 132)",
+          "oklch(86% 0.091 132)",
+          "oklch(95% 0.077 132)"
+        ]
+      },
+      "aura-ember": {
+        "role": "tertiary",
+        "displayName": "Aura Ember",
+        "canonical": "oklch(63.8% 0.183 31)",
+        "tonalRamp": [
+          "oklch(15% 0.103 31)",
+          "oklch(27% 0.127 31)",
+          "oklch(39% 0.151 31)",
+          "oklch(51% 0.175 31)",
+          "oklch(63% 0.167 31)",
+          "oklch(75% 0.143 31)",
+          "oklch(86% 0.121 31)",
+          "oklch(95% 0.103 31)"
+        ]
+      },
+      "aura-ice": {
+        "role": "tertiary",
+        "displayName": "Aura Ice",
+        "canonical": "oklch(89.8% 0.07 200)",
+        "tonalRamp": [
+          "oklch(15% 0.039 200)",
+          "oklch(27% 0.048 200)",
+          "oklch(39% 0.058 200)",
+          "oklch(51% 0.067 200)",
+          "oklch(63% 0.064 200)",
+          "oklch(75% 0.055 200)",
+          "oklch(86% 0.046 200)",
+          "oklch(95% 0.039 200)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(244,164,143,.55)",
+        "tonalRamp": [
+          "oklch(15% 0.056 35)",
+          "oklch(27% 0.07 35)",
+          "oklch(39% 0.083 35)",
+          "oklch(51% 0.096 35)",
+          "oklch(63% 0.091 35)",
+          "oklch(75% 0.078 35)",
+          "oklch(86% 0.066 35)",
+          "oklch(95% 0.056 35)"
         ]
       }
     },
     "typographyMeta": {
-      "masthead": {
-        "displayName": "Masthead",
-        "purpose": "OBROLAN on the cover and in the running head; fitted to the column."
+      "mega-number": {
+        "displayName": "Mega Number",
+        "purpose": "One figure of one to three characters; glow on."
       },
-      "display": {
-        "displayName": "Display",
-        "purpose": "Cover star, the one hero figure per page, persona title, chart ranks. Always misregistered. A lone short figure (day number, message count) may grow to 62–78cqw; the day number is also capped at 32cqh so short screens keep the body line clear of the nav."
+      "stat-number": {
+        "displayName": "Stat Number",
+        "purpose": "Figures of four or more characters and clock times; glow on."
+      },
+      "headline-xl": {
+        "displayName": "Headline Xl",
+        "purpose": "Teaser question, persona title; the cover name runs at 184u/800 from this role."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Department headlines on chart and months pages."
+        "purpose": "List and chart slide titles; unit line under a stat."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Chart row labels; first row grows to 14cqw."
+        "purpose": "Item names in rank lists and tables; the StatHero lead-in."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Short line introducing a hero figure."
+        "purpose": "One sentence under a headline, max two lines."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Narrative lines, max 32ch."
+        "purpose": "Explanations and the narrative line, about 32ch."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Item meta, cell labels, axis ticks, sources."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Running head, slip caption, estimate stamp. Uppercase, tracked 0.09em."
-      },
-      "data": {
-        "displayName": "Data",
-        "purpose": "Bar counts, axis ticks, folio. Tabular."
+        "purpose": "Pill text, swipe label, page count, chart tags."
       }
     },
     "shadows": [
       {
-        "name": "misregistration-plates",
-        "value": "calc(var(--mis)*-1) 0 0 var(--pa), var(--mis) calc(var(--mis)*.6) 0 var(--pb)",
-        "purpose": "text-shadow on every misregistered Bagel line; --mis rests at 3px, --pa/--pb are the field's plate colours."
+        "name": "card-lift",
+        "value": "0 24px 60px rgba(0,0,0,.45)",
+        "purpose": "Cards floating over ground or aura: title card, poster preview, framed story, poster media card."
       },
       {
-        "name": "pasted-slip",
-        "value": "0 1px 2px rgb(0 0 0/.18), 0 14px 26px -14px rgb(0 0 0/.45)",
-        "purpose": "Chat-title clipping lifting off the page."
-      },
-      {
-        "name": "issue-on-stand",
-        "value": "0 2px 4px rgb(0 0 0/.3), 0 40px 90px -30px rgb(0 0 0/.7)",
-        "purpose": "Framed issue on desktop only."
-      },
-      {
-        "name": "poster-pullout",
-        "value": "0 2px 4px rgb(0 0 0/.4), 0 26px 40px -18px rgb(0 0 0/.8)",
-        "purpose": "Poster preview on the ink page, with a 2px dashed paper outline at 9px offset."
+        "name": "number-glow",
+        "value": "0 0 calc(28 * var(--u)) color-mix(in srgb, currentColor 40%, transparent)",
+        "purpose": "Text-shadow on figures and the cover name."
       }
     ],
     "motion": [
       {
-        "name": "page-push",
-        "value": "620ms cubic-bezier(.65,0,.2,1)",
-        "purpose": "New page pushes the old one out horizontally in the direction of travel."
-      },
-      {
-        "name": "ink-settle",
-        "value": "--mis 14px -> 3px, 900ms, delay 120ms, cubic-bezier(.2,1.4,.4,1)",
-        "purpose": "Plates snap into near-register as the page lands; 22px on first load."
-      },
-      {
-        "name": "ease-issue",
+        "name": "ease",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "200ms control transitions (button lift, toggle knob)."
+        "purpose": "Standard ease: hover lift, toggle knob, aura light-up."
       },
       {
-        "name": "reduced-motion",
-        "value": "hard cut",
-        "purpose": "prefers-reduced-motion or #still: no push, no settle, no control transitions."
+        "name": "slide-push",
+        "value": "620ms cubic-bezier(.65,0,.2,1)",
+        "purpose": "New slide pushes the old one out horizontally."
+      },
+      {
+        "name": "aura-light-up",
+        "value": "1400ms, 200ms delay, opacity .25 to 1, scale 1.08 to 1",
+        "purpose": "Aura of the arriving slide comes on."
+      },
+      {
+        "name": "hover-lift",
+        "value": "200ms translateY(-2px); active translateY(1px)",
+        "purpose": "Pills and CTAs."
+      },
+      {
+        "name": "reduced",
+        "value": "prefers-reduced-motion or #still",
+        "purpose": "Slides cut, aura static, transitions removed."
       }
     ],
     "breakpoints": [
       {
-        "name": "framed-issue",
-        "value": "(min-aspect-ratio: 3/4)"
+        "name": "framed",
+        "value": "min-aspect-ratio: 3/4"
+      }
+    ],
+    "effects": [
+      {
+        "name": "grain-opacity",
+        "value": "0.22"
+      },
+      {
+        "name": "aura-blur",
+        "value": "calc(48 * var(--u))"
+      },
+      {
+        "name": "glow-strength",
+        "value": "40%"
+      },
+      {
+        "name": "glow-size",
+        "value": "calc(28 * var(--u))"
+      },
+      {
+        "name": "u",
+        "value": "calc(100cqw / 1080)"
       }
     ]
   },
   "components": [
     {
-      "name": "Nav Button",
-      "kind": "nav",
-      "refersTo": "nav-button",
-      "description": "Round prev/next button in the folio bar on every page.",
-      "html": "<button class=\"ds-nav\" aria-label=\"Next\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
-      "css": ".ds-nav{width:48px;height:48px;padding:0;border:2px solid currentColor;border-radius:50%;background:none;color:var(--ink,#17131a);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s}.ds-nav svg{width:42%;height:42%}.ds-nav:hover{background:var(--ink,#17131a);color:var(--paper,#fdfdfc)}.ds-nav:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+      "name": "Topic Pill",
+      "kind": "chip",
+      "refersTo": "topic-pill",
+      "description": "Glass pill at the top-left of every slide: equalizer mark, masthead, slide name.",
+      "html": "<span class=\"ds-pill\"><span class=\"ds-bars\"><i></i><i></i><i></i></span><b>OBROLAN</b><span>· Topik</span></span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;background:var(--glass,rgba(46,46,58,.78));color:var(--ink,#f5f2ea);font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap} .ds-pill span:last-child{opacity:.8;font-weight:500} .ds-bars{display:inline-flex;align-items:flex-end;gap:2px;height:10px} .ds-bars i{display:block;width:2px;background:var(--ink,#f5f2ea);border-radius:2px} .ds-bars i:nth-child(1){height:60%} .ds-bars i:nth-child(2){height:100%} .ds-bars i:nth-child(3){height:40%}"
     },
     {
-      "name": "Primary Button",
+      "name": "Swipe Pill",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Yellow pill for Save poster on the ink page.",
-      "html": "<div class=\"ds-ink\"><button class=\"ds-btn ds-btn-pri\">Save poster</button></div>",
-      "css": ".ds-ink{background:var(--ink,#17131a);padding:24px}.ds-btn{font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif;font-weight:800;font-stretch:85%;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;border:2px solid var(--paper,#fdfdfc);background:none;color:var(--paper,#fdfdfc);transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s}.ds-btn-pri{background:var(--y,#ffe100);border-color:var(--y,#ffe100);color:var(--ink,#17131a)}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+      "refersTo": "swipe",
+      "description": "Next control at bottom-right: label plus round arrow cap.",
+      "html": "<button class=\"ds-swipe\">Geser<span class=\"ds-round\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></button>",
+      "css": ".ds-swipe{display:inline-flex;align-items:center;gap:4px;padding:0 0 0 16px;border:0;border-radius:999px;background:var(--glass,rgba(46,46,58,.78));color:var(--ink,#f5f2ea);font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)} .ds-swipe:hover{transform:translateY(-2px)} .ds-swipe:active{transform:translateY(1px)} .ds-swipe:focus-visible{outline:3px solid var(--ink,#f5f2ea);outline-offset:3px} .ds-round{display:grid;place-items:center;width:44px;height:44px;border-radius:999px} .ds-round svg{width:50%;height:50%;fill:none;stroke:var(--ink,#f5f2ea);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}"
     },
     {
-      "name": "Ghost Button",
+      "name": "Round Button",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Paper-outlined pill for Share, shown only when files can be shared.",
-      "html": "<div class=\"ds-ink\"><button class=\"ds-btn\">Share</button></div>",
-      "css": ".ds-ink{background:var(--ink,#17131a);padding:24px}.ds-btn{font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif;font-weight:800;font-stretch:85%;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;border:2px solid var(--paper,#fdfdfc);background:none;color:var(--paper,#fdfdfc);transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+      "refersTo": "button-round",
+      "description": "Back control at bottom-left: glass circle with a stroke arrow.",
+      "html": "<button class=\"ds-nav\" aria-label=\"Sebelumnya\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"/></svg></button>",
+      "css": ".ds-nav{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:var(--glass,rgba(46,46,58,.78));cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)} .ds-nav:hover{transform:translateY(-2px)} .ds-nav:active{transform:translateY(1px)} .ds-nav:focus-visible{outline:3px solid var(--ink,#f5f2ea);outline-offset:3px} .ds-nav svg{width:50%;height:50%;fill:none;stroke:var(--ink,#f5f2ea);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "CTA",
+      "kind": "button",
+      "refersTo": "cta",
+      "description": "Primary action on the summary slide: ink pill, on-accent text.",
+      "html": "<button class=\"ds-cta\">Simpan gambar</button>",
+      "css": ".ds-cta{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--ink,#f5f2ea);color:var(--on-accent,#141414);font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)} .ds-cta:hover{transform:translateY(-2px)} .ds-cta:active{transform:translateY(1px)} .ds-cta:focus-visible{outline:3px solid var(--ink,#f5f2ea);outline-offset:3px} .ds-cta[disabled]{opacity:.55;transform:none}"
+    },
+    {
+      "name": "Ghost CTA",
+      "kind": "button",
+      "refersTo": "cta-ghost",
+      "description": "Secondary action (share), glass with ink text; shown only when file sharing works.",
+      "html": "<button class=\"ds-cta-ghost\">Bagikan</button>",
+      "css": ".ds-cta-ghost{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--glass,rgba(46,46,58,.78));color:var(--ink,#f5f2ea);font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)} .ds-cta-ghost:hover{transform:translateY(-2px)} .ds-cta-ghost:active{transform:translateY(1px)} .ds-cta-ghost:focus-visible{outline:3px solid var(--ink,#f5f2ea);outline-offset:3px}"
     },
     {
       "name": "Anonymous Toggle",
       "kind": "input",
-      "refersTo": "toggle-on",
-      "description": "Pill switch that drops the name from the poster; magenta when on.",
-      "html": "<div class=\"ds-ink\"><label class=\"ds-tog\"><input type=\"checkbox\" checked> Anonymous</label></div>",
-      "css": ".ds-ink{background:var(--ink,#17131a);padding:24px}.ds-tog{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:15px;color:var(--paper,#fdfdfc);cursor:pointer;min-height:44px}.ds-tog input{appearance:none;-webkit-appearance:none;margin:0;width:44px;height:26px;border-radius:999px;border:2px solid var(--paper,#fdfdfc);position:relative;cursor:pointer;transition:background-color .2s}.ds-tog input::after{content:\"\";position:absolute;top:50%;left:3px;width:calc(50% - 4px);aspect-ratio:1;border-radius:50%;background:var(--paper,#fdfdfc);transform:translateY(-50%);transition:left .25s cubic-bezier(.16,1,.3,1)}.ds-tog input:checked{background:var(--m,#ff2e97);border-color:var(--m,#ff2e97)}.ds-tog input:checked::after{left:calc(50% + 1px)}.ds-tog input:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+      "refersTo": "toggle",
+      "description": "Pill switch that drops the name from the PNG; lime when on.",
+      "html": "<label class=\"ds-tog\"><input type=\"checkbox\">Tanpa nama</label>",
+      "css": ".ds-tog{background:var(--ground,#141414);padding:8px 16px;display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink,#f5f2ea);font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;font-size:12px;font-weight:700;cursor:pointer} .ds-tog input{appearance:none;-webkit-appearance:none;margin:0;width:48px;height:28px;border-radius:999px;background:var(--glass,rgba(46,46,58,.78));position:relative;cursor:pointer;transition:background-color .2s} .ds-tog input::after{content:\"\";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--ink,#f5f2ea);transition:left .25s cubic-bezier(.16,1,.3,1)} .ds-tog input:checked{background:var(--lime,#c8ee7c)} .ds-tog input:checked::after{left:24px;background:var(--on-accent,#141414)} .ds-tog input:focus-visible{outline:3px solid var(--ink,#f5f2ea);outline-offset:3px}"
     },
     {
-      "name": "Slip",
+      "name": "StatHero",
+      "kind": "custom",
+      "description": "Lead-in fragment, glowing figure, unit with estimate badge; one per slide.",
+      "html": "<div class=\"ds-stat\"><p class=\"ds-kick\">Kamu ngobrol sekitar</p><p class=\"ds-num\">15.624</p><p class=\"ds-unit\">menit <span class=\"ds-est\">estimasi</span></p></div>",
+      "css": ".ds-stat{background:var(--ground,#141414);color:var(--lime,#c8ee7c);text-align:center;padding:32px 20px} .ds-kick{margin:0 0 9px;font-family:\"Unbounded\",\"Arial Black\",sans-serif;font-size:18px;font-weight:700;line-height:1.1} .ds-num{margin:0;font-family:\"Unbounded\",\"Arial Black\",sans-serif;font-size:61px;font-weight:800;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 0 10px color-mix(in srgb,currentColor 40%,transparent)} .ds-unit{margin:6px 0 0;display:flex;justify-content:center;align-items:center;gap:6px;font-family:\"Unbounded\",\"Arial Black\",sans-serif;font-size:20px;font-weight:700} .ds-est{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--glass,rgba(46,46,58,.78));color:var(--ink,#f5f2ea);font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em}"
+    },
+    {
+      "name": "Chat-title Card",
       "kind": "card",
-      "refersTo": "slip",
-      "description": "A chat title clipped and pasted onto the page; story only, never the poster.",
-      "html": "<div class=\"ds-field\"><div class=\"ds-slip\"><small>Chat title</small><p>Menghitung HPP kopi susu literan</p></div></div>",
-      "css": ".ds-field{background:var(--c,#00b4f0);padding:28px}.ds-slip{display:inline-block;background:var(--paper,#fdfdfc);color:var(--ink,#17131a);padding:12px 14px 14px;transform:rotate(-1.5deg);box-shadow:0 1px 2px rgb(0 0 0/.18),0 14px 26px -14px rgb(0 0 0/.45);font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif}.ds-slip small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}.ds-slip p{margin:0;font-size:18px;font-weight:700;line-height:1.22}"
+      "refersTo": "title-card",
+      "description": "Ground-raised card holding a chat title; story only, never on the PNG.",
+      "html": "<div class=\"ds-card\"><small>Judul obrolan</small><p>Revisi bab 2 skripsi</p></div>",
+      "css": ".ds-card{background:var(--ground-raised,#222225);color:var(--ink,#f5f2ea);border-radius:16px;padding:14px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;} .ds-card small{display:block;font-size:13px;font-weight:500;color:var(--ink-muted,#a9a59d)} .ds-card p{margin:4px 0 0;font-size:15px;font-weight:700}"
     },
     {
-      "name": "Starburst Sticker",
+      "name": "Rank Table",
       "kind": "custom",
-      "description": "16-point burst in a plate colour with Bagel ink text, rotated off the grid.",
-      "html": "<div class=\"ds-burst\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><polygon fill=\"#00b4f0\" points=\"50,0 57.8,10.8 69.1,3.8 71.3,16.9 84.6,16.7 81.7,29.6 94.1,34.7 84.6,44.1 94.1,53.6 81.7,58.7 84.6,71.6 71.3,71.4 69.1,84.5 57.8,77.5 50,88.3 42.2,77.5 30.9,84.5 28.7,71.4 15.4,71.6 18.3,58.7 5.9,53.6 15.4,44.1 5.9,34.7 18.3,29.6 15.4,16.7 28.7,16.9 30.9,3.8 42.2,10.8\"/></svg><span>Bonus poster!</span></div>",
-      "css": ".ds-burst{position:relative;width:150px;height:150px;display:grid;place-items:center;text-align:center;transform:rotate(10deg)}.ds-burst svg{position:absolute;inset:0;width:100%;height:100%}.ds-burst span{position:relative;font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-size:24px;line-height:.95;color:var(--ink,#17131a);max-width:100px}"
-    },
-    {
-      "name": "Misregistered Figure",
-      "kind": "custom",
-      "description": "Bagel display figure with two hard offset plates in the field's plate colours.",
-      "html": "<p class=\"ds-mis\">15.624</p>",
-      "css": ".ds-mis{--mis:3px;--pa:#00b4f0;--pb:#ffe100;margin:0;font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-size:72px;line-height:.92;color:var(--m,#ff2e97);font-variant-numeric:tabular-nums;text-shadow:calc(var(--mis)*-1) 0 0 var(--pa),var(--mis) calc(var(--mis)*.6) 0 var(--pb);transition:--mis .3s}.ds-mis:hover{--mis:8px}"
-    },
-    {
-      "name": "Ranked Bar Row",
-      "kind": "custom",
-      "description": "Rank numeral, label, and bar with its count at the bar tip; row #1 bar is halftone.",
-      "html": "<div class=\"ds-chartf\"><div class=\"ds-row\"><span class=\"ds-rk\">1</span><div><div class=\"ds-lbl\">kopi</div><div class=\"ds-bar\"><i style=\"width:70%\"></i><span>122 chats</span></div></div></div></div>",
-      "css": ".ds-chartf{background:var(--m,#ff2e97);color:var(--ink,#17131a);padding:20px;font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif}.ds-row{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}.ds-rk{font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-size:56px;line-height:.8;text-align:center;text-shadow:-3px 0 0 #00b4f0,3px 1.8px 0 #ffe100}.ds-lbl{font-weight:800;font-stretch:80%;font-size:40px;line-height:1.02;margin-bottom:4px}.ds-bar{height:28px;display:flex;align-items:center}.ds-bar i{display:block;height:100%;background-color:var(--y,#ffe100);background-image:radial-gradient(circle,#17131a 0 30%,transparent 33%);background-size:7px 7px}.ds-bar span{padding-left:8px;font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}"
-    },
-    {
-      "name": "Running Head and Folio",
-      "kind": "nav",
-      "description": "Masthead and year over a 2px rule at the top; folio bar at the bottom.",
-      "html": "<div class=\"ds-page\"><header class=\"ds-head\"><span><b>OBROLAN</b> 2026</span><span>Topic Ladder</span></header><footer class=\"ds-folio\">p. 05 <span>/ 13</span></footer></div>",
-      "css": ".ds-page{background:var(--y,#ffe100);color:var(--ink,#17131a);padding:16px 22px;font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif}.ds-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:750;font-stretch:85%;letter-spacing:.09em;text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid currentColor}.ds-head b{font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-weight:400;letter-spacing:.02em;font-size:1.15em}.ds-folio{margin-top:40px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.ds-folio span{font-weight:500}"
+      "description": "Rows between hairline rules with a triangle on each; the first row is active in ink.",
+      "html": "<ol class=\"ds-rt\"><li aria-current=\"true\"><span>1</span><b>Skripsi</b><small>41 obrolan</small><i></i></li><li><span>2</span><b>Toko kopi</b><small>28 obrolan</small><i></i></li></ol>",
+      "css": ".ds-rt{list-style:none;margin:0;padding:0;color:var(--coral,#f4a48f);background:var(--ground,#141414);border-top:2px solid var(--hairline,rgba(244,164,143,.55));font-family:\"Plus Jakarta Sans\",system-ui,sans-serif;} .ds-rt li{display:grid;grid-template-columns:24px 1fr auto auto;align-items:center;column-gap:9px;padding:12px 0;border-bottom:2px solid var(--hairline,rgba(244,164,143,.55))} .ds-rt li[aria-current]{color:var(--ink,#f5f2ea);border-bottom-color:var(--ink,#f5f2ea)} .ds-rt span{font-size:15px;font-weight:500} .ds-rt b{font-family:\"Unbounded\",\"Arial Black\",sans-serif;font-size:18px;font-weight:700} .ds-rt small{font-size:13px;font-weight:500} .ds-rt i{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}"
     }
   ],
   "narrative": {
-    "northStar": "The Year-End Special Issue",
-    "overview": "**Creative North Star: \"The Year-End Special Issue\"**\n\nThe recap is printed, not rendered. Every screen is a page of one glossy pop-magazine special: white stock, three process inks laid down as full-bleed page fields, black ink type, and the small imperfections of a cheap four-colour press. Display type sits slightly out of register, tone is made of halftone dots, highlights are die-cut starburst stickers, and the user's chat titles arrive as paper clippings pasted onto the page. The reader flips departments in a strict folio order and ends on a pull-out poster.\n\nDensity is magazine density: one dominant figure per page, set big and left, with its facts and labels close by in a condensed grotesque. Everything is sized in container units against a 390:844 issue frame, so a page is a page whether it is a phone screen or a framed page on a desktop newsstand. The voice is warm and a little cheeky; the visual system supplies the cheek through ink, stickers and scale, not through decoration.\n\nIt rejects the category default for year-in-review recaps: dark grain, blurred neon blobs, and one giant centred number floating alone on a black screen.",
+    "northStar": "The Lit Recap",
+    "overview": "The year with AI is told as a run of dark, grainy recap slides. Each slide carries one idea: a number, a headline or a list. Light enters only at the edges, as a blurred aura in violet, moss, ember and ice, and the middle of the slide stays dark for the type. The figure or headline in the centre glows faintly in its own colour; everything else is quiet. The vocabulary comes from the owner's Rekap design system, ported from its 1080x1920 story canvas to a tappable 390x844 story, and its SummaryCard recipe becomes the PNG the user shares.\n\nDensity is low and deliberate. Ground (#141414) covers most of every slide, film grain sits over everything at 22% overlay so the colour reads as print rather than flat screen, and one text tone (lavender, lime or coral) owns each slide. Small edge furniture (topic pill, page count, navigation) always floats on glass pills, never directly on the aura.\n\nThe world is dark, warm-neutral and soft-edged. None of the earlier magazine world (fields, process plates, halftone, stickers, folio) survives.",
     "keyCharacteristics": [
-      "Paper, ink and three process colours; no other hues, no tinted fills, no gradients as colour.",
-      "Misregistered display type: two offset colour plates under every Bagel Fat One line.",
-      "Halftone dots as the only tone; starburst stickers as the only highlight shape.",
-      "Running head, folio and round nav buttons on every page, in fixed positions.",
-      "Tabular numbers with their labels set directly against the data.",
-      "The story and the PNG poster share one palette, one plate system and one folio sequence."
+      "Near-black ground with film grain over the whole slide.",
+      "One blurred aura per slide, at the edges, picked by slide type (arcs, flow, prism, halo).",
+      "One text tone per slide; numbers and headlines centred with a thin self-coloured glow.",
+      "Unbounded for figures and headlines, Plus Jakarta Sans for sentences.",
+      "Glass pills for every edge element; ground-raised cards for anything held.",
+      "Every size is a 1080px-canvas value multiplied by `--u`, with reading floors on small text."
     ],
     "rules": [
       {
-        "name": "The Field Rotation Rule",
-        "body": "Each page takes one field, and the field sets two plate colours that are never the field itself: paper (plates cyan, magenta), magenta (cyan, yellow), yellow (cyan, magenta), cyan (magenta, yellow), ink (magenta, cyan, type in paper). The shipped order is paper cover, cyan, yellow, paper, magenta, cyan, yellow, ink, paper, yellow, cyan, magenta, ink poster. Two adjacent pages never share a field. With every page present the shipped order honours this, but the rotation is static: when optional pages drop out, same-field pages can meet (longest and months both yellow, minutes and rhythm both paper, projects and words both cyan, topics and persona both magenta). The test for any page set: after filtering, no two consecutive pages share a field.",
+        "name": "The One Tone Rule",
+        "body": "Each slide sets one text tone (lavender, lime or coral). The statement or stat block (lead-in, figure, unit, note, lead and sub lines), list titles and items take that tone; the closing narrative line, card text and pill text are ink; captions, meta and grid labels are ink-muted. Never mix two accent tones in the text of one slide.",
         "section": "colors"
       },
       {
-        "name": "The Ink-Only Type Rule",
-        "body": "Running text is always Key Ink, or Paper on an ink field. Process colours carry display figures, bars and fields, never paragraphs. The one exception is the poster page's one-line error note, set in yellow on ink so a failed save reads as a warning.",
+        "name": "The Aura Is Not Ink Rule",
+        "body": "aura-violet, aura-moss, aura-ember and aura-ice are only for light: auras, glow blobs and art squares. They never colour text, rules or controls.",
         "section": "colors"
       },
       {
-        "name": "The Fit, Don't Wrap Rule",
-        "body": "Display lines are set at their full container size and then shrunk (in 6% steps, floor 12px) until they fit their column in a set number of lines: one for figures and the masthead, two for the cover star, three for the persona. Display type never truncates and never breaks mid-word.",
+        "name": "The Dark Text On Light Rule",
+        "body": "Anything set on a light fill (the ink CTA, the lime toggle) uses on-accent, never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Story Port Rule",
+        "body": "Every size is written in the system's 1080px canvas pixels and multiplied by `--u` (100cqw / 1080), so the story scales as one piece. Text that must stay legible on a 390px phone gets a floor: 15px body, 13px caption, 12px label, 17px lead and title, 20px headline. Display figures have no floor; they shrink with the frame.",
         "section": "typography"
       },
       {
-        "name": "The Straight Quotes Rule",
-        "body": "The user's own typed words always sit in straight double quotes (\"kopi\"), in condensed 750 weight, so they read as quoted speech apart from the editorial voice. Labels from data (topics, projects) are not quoted.",
+        "name": "The Shrink Data, Cut Copy Rule",
+        "body": "User-supplied strings (name, topic and project labels, top words, persona, grid figures) shrink to fit their column and line cap (steps of 0.94, never below 12px; poster values fit between set maxima and minima). Authored copy is never shrunk to fit; it is cut instead.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Rule",
-        "body": "Every number is tabular (`tnum`) and locale-formatted through `Intl` (15.624 in Indonesian, 15,624 in English). Dates, times, weekdays and months come from `Intl.DateTimeFormat` in the page language, never from hard-coded strings.",
+        "name": "The Lead-In Rule",
+        "body": "A stat opens with a short sentence-case fragment in the display face at title size and the slide's tone, which reads straight into the figure (\"Kamu ngobrol sekitar\" then 15.624). It is part of the sentence, not a label: never uppercase, never tracked, never a category tag.",
         "section": "typography"
       },
       {
-        "name": "The One Figure Rule",
-        "body": "A page carries one dominant display figure or headline, never two competing ones. Supporting numbers go into a facts list or cover lines at Title/Data scale.",
-        "section": "layout"
+        "name": "The Tabular Figure Rule",
+        "body": "Every number uses tabular figures and the locale's separators (Intl), and clock times follow the locale (23.02 in Indonesian).",
+        "section": "typography"
       },
       {
-        "name": "The Misregistration Rule",
-        "body": "Every Bagel Fat One line except the running-head masthead and sticker text carries the plate shadow: `text-shadow: calc(var(--mis)*-1) 0 0 var(--pa), var(--mis) calc(var(--mis)*.6) 0 var(--pb)`, with `--mis` a registered length property resting at 3px. The plates are hard (zero blur), opposite in direction, and always the two plate colours of the current field. A display line may override its plates locally (the masthead uses cyan and yellow under magenta; the teaser's question mark uses cyan and paper) but never drops them. The Canvas poster mirrors this with three opaque `fillText` passes (plate A at −off, plate B at +off/+0.6·off, key colour on top) at 6–9px offsets.",
+        "name": "The Lift Over Light Rule",
+        "body": "Only a card floating over an aura or ground gets card lift. Pills, buttons, rows and charts are flat.",
         "section": "elevation"
       },
       {
-        "name": "The Halftone Rule",
-        "body": "Tone is dots, never a gradient fill: a radial-gradient dot at 30% of a 7–9px cell, faded in and out with a linear mask so the dots thin to nothing. On the canvas the dot radius itself is graded across the band on an offset grid (18–22px cells). Dots appear in plate or ink colour, never as grey.",
+        "name": "The Grain Always Rule",
+        "body": "Film grain covers every slide (SVG fractal noise, 22% overlay) and the PNG (seeded 256px noise tile, 22% overlay). Never remove it; it is what makes the colour read as print.",
         "section": "elevation"
+      },
+      {
+        "name": "The Edge Light Rule",
+        "body": "One aura per slide, at the edges, chosen by slide type: arcs for the cover, late night and persona; flow for statements and numbers; prism for lists and months; halo for a quiet figure. The summary slide has none; its colour comes from the media card. Blur is 48u, softened bands use 48/2.4 (arcs) and 48/1.6 (flow); never let a band's edge turn hard. Text never sits on the bright part of an aura.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass Edge Rule",
+        "body": "Every small element at the slide edge (topic pill, count, back, swipe, estimate badge) sits on glass, so it reads over any part of an aura.",
+        "section": "components"
+      },
+      {
+        "name": "The Repeat, Don't Reveal Rule",
+        "body": "The summary card repeats numbers the story already showed; it never introduces new data, and it never shows a chat title.",
+        "section": "components"
+      },
+      {
+        "name": "The Portable Canvas Rule",
+        "body": "The PNG is drawn with plain Canvas 2D so it renders the same in every browser: glow blobs are radial gradients, not `ctx.filter` blur (unsupported in Safari), and grain is a fixed-seed noise tile, so the same data always yields the same image.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do give every page exactly one field from paper, magenta, yellow, cyan or ink, never the same field as its neighbour, and take its plate colours from the Field Rotation Rule.",
-      "Do misregister every Bagel Fat One line with the `--mis` plates, and mirror it with three opaque passes on the canvas.",
-      "Do size everything in cqw/cqh against the 390:844 frame, with px floors only on reading sizes (15px body, 11px labels) and 44px hit targets.",
-      "Do fit display lines to their column with the fit routine instead of truncating or letting them overflow.",
-      "Do put labels directly on their data: counts at the bar tip, the peak hour above its column, folio and department over each poster value.",
-      "Do mark every estimated number with the estimate stamp or \"(estimate)\".",
-      "Do keep the running head, folio and nav buttons on every page in the same places.",
-      "Do keep chat titles on slips in the story and off the poster."
+      "Do start every slide on ground (#141414) with grain over it and one aura from the slide-type table.",
+      "Do pick one text tone per slide: lavender to open and reflect, lime for statements and numbers, coral for lists and the summary.",
+      "Do write every size as canvas px times `--u`, and give small text its floor (15px body, 13px caption, 12px label) and every control a 44px target.",
+      "Do label every estimated number: a glass \"estimasi\" / \"estimate\" badge on the slide, and \"(estimasi)\" in the cell label on the PNG.",
+      "Do keep chat titles to the story's title card; the PNG shows only counts, topics, words, the persona and the name (or \"you\" when the toggle is on).",
+      "Do honour reduced motion: with `prefers-reduced-motion` or `#still` in the URL, slides cut without the push and the aura shows without lighting up; under `prefers-reduced-motion` the hover and toggle transitions are removed too.",
+      "Do draw poster light with radial gradients and grain with the seeded noise tile."
     ],
     "donts": [
-      "Don't use dark grain, blurred neon blobs, glows, or a lone giant number centred on a dark screen; an ink field still carries left-set type, plates and halftone.",
-      "Don't introduce hues, tinted fills or gradient colour fills beyond paper, ink and the three process colours; gradients appear only as masks that fade halftone dots, and secondary text is de-emphasised only as ink or paper at 0.7–0.75 opacity.",
-      "Don't blur the plate shadows or set them to grey or black; plates are hard and drawn from the palette, never the field colour itself.",
-      "Don't add uppercase tracked kickers or eyebrows above headlines; tracked uppercase belongs only to the running head, slip caption, stamp and poster cell labels.",
-      "Don't round page fields, bars, slips or bands; radius is only for nav circles, pills and the framed desktop issue.",
-      "Don't set running text in a process colour.",
-      "Don't add an icon set; the only icons are the two SVG arrows in the nav buttons."
+      "Don't colour text, rules or controls with the aura colours.",
+      "Don't put white or ink text on a light fill; use on-accent.",
+      "Don't set small text directly on an aura; it goes on a glass pill.",
+      "Don't add drop shadows to pills, buttons, rows or charts; card lift is only for floating cards (the quiet-month bar's inset outline is a stroke, not elevation).",
+      "Don't add an icon set; the only marks are the three-bar equalizer, the stroke arrow and the table triangle.",
+      "Don't set uppercase tracked labels or eyebrows; the only all-caps text is the OBROLAN name.",
+      "Don't put a chat title, or anything from message text, on the PNG.",
+      "Don't show any display name but OBROLAN, and never \"Wrapped\"; the package name ai-wrapped appears only in the PNG credit line."
     ]
   }
 }

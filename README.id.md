@@ -1,6 +1,6 @@
 # ai-wrapped
 
-**Setahunmu bersama AI, dalam bentuk majalah yang bisa dibolak-balik.** ai-wrapped mengubah export riwayat chat Claude, ChatGPT, atau Gemini jadi **OBROLAN**, edisi spesial akhir tahun yang bisa di-tap. Isinya: kapan chat pertamamu, berapa jam kamu ngobrol (estimasi), topik dan proyek teratas, chat terpanjang, ritme harianmu, kata yang paling sering kamu ketik, dan persona. Di akhir ada poster sisipan yang bisa disimpan sebagai PNG 1080×1920 untuk Story Instagram atau WhatsApp.
+**Setahunmu bersama AI, dalam bentuk story yang bisa di-tap.** ai-wrapped mengubah export riwayat chat Claude, ChatGPT, atau Gemini jadi **OBROLAN**, rangkaian slide rekap yang gelap dan bercahaya. Isinya: kapan chat pertamamu, berapa jam kamu ngobrol (estimasi), topik dan proyek teratas, chat terpanjang, ritme harianmu, kata yang paling sering kamu ketik, dan persona. Di akhir ada kartu ringkasan yang bisa disimpan sebagai poster PNG 1080×1920 untuk Story Instagram atau WhatsApp.
 
 [English](README.md)
 
