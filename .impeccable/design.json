@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T09:14:07+00:00",
+  "title": "Design System: OBROLAN",
+  "extensions": {
+    "colorMeta": {
+      "process-magenta": {
+        "role": "primary",
+        "displayName": "Process Magenta",
+        "canonical": "#ff2e97",
+        "tonalRamp": [
+          "oklch(15% 0.123 357)",
+          "oklch(27% 0.161 357)",
+          "oklch(39% 0.199 357)",
+          "oklch(51% 0.237 357)",
+          "oklch(63% 0.225 357)",
+          "oklch(75% 0.186 357)",
+          "oklch(86% 0.151 357)",
+          "oklch(95% 0.123 357)"
+        ]
+      },
+      "process-yellow": {
+        "role": "secondary",
+        "displayName": "Process Yellow",
+        "canonical": "#ffe100",
+        "tonalRamp": [
+          "oklch(15% 0.093 100)",
+          "oklch(27% 0.122 100)",
+          "oklch(39% 0.151 100)",
+          "oklch(51% 0.18 100)",
+          "oklch(63% 0.171 100)",
+          "oklch(75% 0.142 100)",
+          "oklch(86% 0.115 100)",
+          "oklch(95% 0.093 100)"
+        ]
+      },
+      "process-cyan": {
+        "role": "tertiary",
+        "displayName": "Process Cyan",
+        "canonical": "#00b4f0",
+        "tonalRamp": [
+          "oklch(15% 0.074 232)",
+          "oklch(27% 0.097 232)",
+          "oklch(39% 0.119 232)",
+          "oklch(51% 0.142 232)",
+          "oklch(63% 0.135 232)",
+          "oklch(75% 0.112 232)",
+          "oklch(86% 0.091 232)",
+          "oklch(95% 0.074 232)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fdfdfc",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(27% 0.003 100)",
+          "oklch(39% 0.003 100)",
+          "oklch(51% 0.004 100)",
+          "oklch(63% 0.004 100)",
+          "oklch(75% 0.003 100)",
+          "oklch(86% 0.002 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Key Ink",
+        "canonical": "#17131a",
+        "tonalRamp": [
+          "oklch(15% 0.01 315)",
+          "oklch(27% 0.013 315)",
+          "oklch(39% 0.016 315)",
+          "oklch(51% 0.019 315)",
+          "oklch(63% 0.018 315)",
+          "oklch(75% 0.015 315)",
+          "oklch(86% 0.012 315)",
+          "oklch(95% 0.01 315)"
+        ]
+      },
+      "newsstand-dark": {
+        "role": "neutral",
+        "displayName": "Newsstand Dark",
+        "canonical": "#2a2430",
+        "tonalRamp": [
+          "oklch(15% 0.012 310)",
+          "oklch(27% 0.016 310)",
+          "oklch(39% 0.02 310)",
+          "oklch(51% 0.024 310)",
+          "oklch(63% 0.022 310)",
+          "oklch(75% 0.019 310)",
+          "oklch(86% 0.015 310)",
+          "oklch(95% 0.012 310)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "OBROLAN on the cover and in the running head; fitted to the column."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cover star, the one hero figure per page, persona title, chart ranks. Always misregistered."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Department headlines on chart and months pages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chart row labels; first row grows to 14cqw."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Short line introducing a hero figure."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Narrative lines, max 32ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Running head, slip caption, estimate stamp. Uppercase, tracked 0.09em."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Bar counts, axis ticks, folio. Tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "misregistration-plates",
+        "value": "calc(var(--mis)*-1) 0 0 var(--pa), var(--mis) calc(var(--mis)*.6) 0 var(--pb)",
+        "purpose": "text-shadow on every misregistered Bagel line; --mis rests at 3px, --pa/--pb are the field's plate colours."
+      },
+      {
+        "name": "pasted-slip",
+        "value": "0 1px 2px rgb(0 0 0/.18), 0 14px 26px -14px rgb(0 0 0/.45)",
+        "purpose": "Chat-title clipping lifting off the page."
+      },
+      {
+        "name": "issue-on-stand",
+        "value": "0 2px 4px rgb(0 0 0/.3), 0 40px 90px -30px rgb(0 0 0/.7)",
+        "purpose": "Framed issue on desktop only."
+      },
+      {
+        "name": "poster-pullout",
+        "value": "0 2px 4px rgb(0 0 0/.4), 0 26px 40px -18px rgb(0 0 0/.8)",
+        "purpose": "Poster preview on the ink page, with a 2px dashed paper outline at 9px offset."
+      }
+    ],
+    "motion": [
+      {
+        "name": "page-push",
+        "value": "620ms cubic-bezier(.65,0,.2,1)",
+        "purpose": "New page pushes the old one out horizontally in the direction of travel."
+      },
+      {
+        "name": "ink-settle",
+        "value": "--mis 14px -> 3px, 900ms, delay 120ms, cubic-bezier(.2,1.4,.4,1)",
+        "purpose": "Plates snap into near-register as the page lands; 22px on first load."
+      },
+      {
+        "name": "ease-issue",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "200ms control transitions (button lift, toggle knob)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "hard cut",
+        "purpose": "prefers-reduced-motion or #still: no push, no settle, no control transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "framed-issue",
+        "value": "(min-aspect-ratio: 3/4)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nav Button",
+      "kind": "nav",
+      "refersTo": "nav-button",
+      "description": "Round prev/next button in the folio bar on every page.",
+      "html": "<button class=\"ds-nav\" aria-label=\"Next\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-nav{width:48px;height:48px;padding:0;border:2px solid currentColor;border-radius:50%;background:none;color:var(--ink,#17131a);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s}.ds-nav svg{width:42%;height:42%}.ds-nav:hover{background:var(--ink,#17131a);color:var(--paper,#fdfdfc)}.ds-nav:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Yellow pill for Save poster on the ink page.",
+      "html": "<div class=\"ds-ink\"><button class=\"ds-btn ds-btn-pri\">Save poster</button></div>",
+      "css": ".ds-ink{background:var(--ink,#17131a);padding:24px}.ds-btn{font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif;font-weight:800;font-stretch:85%;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;border:2px solid var(--paper,#fdfdfc);background:none;color:var(--paper,#fdfdfc);transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s}.ds-btn-pri{background:var(--y,#ffe100);border-color:var(--y,#ffe100);color:var(--ink,#17131a)}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Paper-outlined pill for Share, shown only when files can be shared.",
+      "html": "<div class=\"ds-ink\"><button class=\"ds-btn\">Share</button></div>",
+      "css": ".ds-ink{background:var(--ink,#17131a);padding:24px}.ds-btn{font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif;font-weight:800;font-stretch:85%;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;border:2px solid var(--paper,#fdfdfc);background:none;color:var(--paper,#fdfdfc);transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+    },
+    {
+      "name": "Anonymous Toggle",
+      "kind": "input",
+      "refersTo": "toggle-on",
+      "description": "Pill switch that drops the name from the poster; magenta when on.",
+      "html": "<div class=\"ds-ink\"><label class=\"ds-tog\"><input type=\"checkbox\" checked> Anonymous</label></div>",
+      "css": ".ds-ink{background:var(--ink,#17131a);padding:24px}.ds-tog{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:15px;color:var(--paper,#fdfdfc);cursor:pointer;min-height:44px}.ds-tog input{appearance:none;-webkit-appearance:none;margin:0;width:44px;height:26px;border-radius:999px;border:2px solid var(--paper,#fdfdfc);position:relative;cursor:pointer;transition:background-color .2s}.ds-tog input::after{content:\"\";position:absolute;top:50%;left:3px;width:calc(50% - 4px);aspect-ratio:1;border-radius:50%;background:var(--paper,#fdfdfc);transform:translateY(-50%);transition:left .25s cubic-bezier(.16,1,.3,1)}.ds-tog input:checked{background:var(--m,#ff2e97);border-color:var(--m,#ff2e97)}.ds-tog input:checked::after{left:calc(50% + 1px)}.ds-tog input:focus-visible{outline:3px solid currentColor;outline-offset:3px}"
+    },
+    {
+      "name": "Slip",
+      "kind": "card",
+      "refersTo": "slip",
+      "description": "A chat title clipped and pasted onto the page; story only, never the poster.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-slip\"><small>Chat title</small><p>Menghitung HPP kopi susu literan</p></div></div>",
+      "css": ".ds-field{background:var(--c,#00b4f0);padding:28px}.ds-slip{display:inline-block;background:var(--paper,#fdfdfc);color:var(--ink,#17131a);padding:12px 14px 14px;transform:rotate(-1.5deg);box-shadow:0 1px 2px rgb(0 0 0/.18),0 14px 26px -14px rgb(0 0 0/.45);font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif}.ds-slip small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}.ds-slip p{margin:0;font-size:18px;font-weight:700;line-height:1.22}"
+    },
+    {
+      "name": "Starburst Sticker",
+      "kind": "custom",
+      "description": "16-point burst in a plate colour with Bagel ink text, rotated off the grid.",
+      "html": "<div class=\"ds-burst\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><polygon fill=\"#00b4f0\" points=\"50,0 57.8,10.8 69.1,3.8 71.3,16.9 84.6,16.7 81.7,29.6 94.1,34.7 84.6,44.1 94.1,53.6 81.7,58.7 84.6,71.6 71.3,71.4 69.1,84.5 57.8,77.5 50,88.3 42.2,77.5 30.9,84.5 28.7,71.4 15.4,71.6 18.3,58.7 5.9,53.6 15.4,44.1 5.9,34.7 18.3,29.6 15.4,16.7 28.7,16.9 30.9,3.8 42.2,10.8\"/></svg><span>Bonus poster!</span></div>",
+      "css": ".ds-burst{position:relative;width:150px;height:150px;display:grid;place-items:center;text-align:center;transform:rotate(10deg)}.ds-burst svg{position:absolute;inset:0;width:100%;height:100%}.ds-burst span{position:relative;font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-size:24px;line-height:.95;color:var(--ink,#17131a);max-width:100px}"
+    },
+    {
+      "name": "Misregistered Figure",
+      "kind": "custom",
+      "description": "Bagel display figure with two hard offset plates in the field's plate colours.",
+      "html": "<p class=\"ds-mis\">15.624</p>",
+      "css": ".ds-mis{--mis:3px;--pa:#00b4f0;--pb:#ffe100;margin:0;font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-size:72px;line-height:.92;color:var(--m,#ff2e97);font-variant-numeric:tabular-nums;text-shadow:calc(var(--mis)*-1) 0 0 var(--pa),var(--mis) calc(var(--mis)*.6) 0 var(--pb);transition:--mis .3s}.ds-mis:hover{--mis:8px}"
+    },
+    {
+      "name": "Ranked Bar Row",
+      "kind": "custom",
+      "description": "Rank numeral, label, and bar with its count at the bar tip; row #1 bar is halftone.",
+      "html": "<div class=\"ds-chartf\"><div class=\"ds-row\"><span class=\"ds-rk\">1</span><div><div class=\"ds-lbl\">kopi</div><div class=\"ds-bar\"><i style=\"width:70%\"></i><span>122 chats</span></div></div></div></div>",
+      "css": ".ds-chartf{background:var(--m,#ff2e97);color:var(--ink,#17131a);padding:20px;font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif}.ds-row{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}.ds-rk{font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-size:56px;line-height:.8;text-align:center;text-shadow:-3px 0 0 #00b4f0,3px 1.8px 0 #ffe100}.ds-lbl{font-weight:800;font-stretch:80%;font-size:40px;line-height:1.02;margin-bottom:4px}.ds-bar{height:28px;display:flex;align-items:center}.ds-bar i{display:block;height:100%;background-color:var(--y,#ffe100);background-image:radial-gradient(circle,#17131a 0 30%,transparent 33%);background-size:7px 7px}.ds-bar span{padding-left:8px;font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Running Head and Folio",
+      "kind": "nav",
+      "description": "Masthead and year over a 2px rule at the top; folio bar at the bottom.",
+      "html": "<div class=\"ds-page\"><header class=\"ds-head\"><span><b>OBROLAN</b> 2026</span><span>Topic Ladder</span></header><footer class=\"ds-folio\">p. 05 <span>/ 13</span></footer></div>",
+      "css": ".ds-page{background:var(--y,#ffe100);color:var(--ink,#17131a);padding:16px 22px;font-family:'Bricolage Grotesque Variable',system-ui,'Segoe UI',Roboto,sans-serif}.ds-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:750;font-stretch:85%;letter-spacing:.09em;text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid currentColor}.ds-head b{font-family:'Bagel Fat One','Arial Rounded MT Bold','Arial Black',sans-serif;font-weight:400;letter-spacing:.02em;font-size:1.15em}.ds-folio{margin-top:40px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.ds-folio span{font-weight:500}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Year-End Special Issue",
+    "overview": "**Creative North Star: \"The Year-End Special Issue\"**\n\nThe recap is printed, not rendered. Every screen is a page of one glossy pop-magazine special: white stock, three process inks laid down as full-bleed page fields, black ink type, and the small imperfections of a cheap four-colour press. Display type sits slightly out of register, tone is made of halftone dots, highlights are die-cut starburst stickers, and the user's chat titles arrive as paper clippings pasted onto the page. The reader flips departments in a strict folio order and ends on a pull-out poster.\n\nDensity is magazine density: one dominant figure per page, set big and left, with its facts and labels close by in a condensed grotesque. Everything is sized in container units against a 390:844 issue frame, so a page is a page whether it is a phone screen or a framed page on a desktop newsstand. The voice is warm and a little cheeky; the visual system supplies the cheek through ink, stickers and scale, not through decoration.\n\nIt rejects the category default for year-in-review recaps: dark grain, blurred neon blobs, and one giant centred number floating alone on a black screen.",
+    "keyCharacteristics": [
+      "Paper, ink and three process colours; no other hues, no tinted fills, no gradients as colour.",
+      "Misregistered display type: two offset colour plates under every Bagel Fat One line.",
+      "Halftone dots as the only tone; starburst stickers as the only highlight shape.",
+      "Running head, folio and round nav buttons on every page, in fixed positions.",
+      "Tabular numbers with their labels set directly against the data.",
+      "The story and the PNG poster share one palette, one plate system and one folio sequence."
+    ],
+    "rules": [
+      {
+        "name": "The Field Rotation Rule",
+        "body": "Each page takes one field, and the field sets two plate colours that are never the field itself: paper (plates cyan, magenta), magenta (cyan, yellow), yellow (cyan, magenta), cyan (magenta, yellow), ink (magenta, cyan, type in paper). The shipped order is paper cover, cyan, yellow, paper, magenta, cyan, yellow, ink, paper, yellow, cyan, magenta, ink poster. Two adjacent pages never share a field. With every page present the shipped order honours this, but the rotation is static: when optional pages drop out, same-field pages can meet (longest and months both yellow, minutes and rhythm both paper, projects and words both cyan, topics and persona both magenta). The test for any page set: after filtering, no two consecutive pages share a field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Only Type Rule",
+        "body": "Running text is always Key Ink, or Paper on an ink field. Process colours carry display figures, bars and fields, never paragraphs. The one exception is the poster page's one-line error note, set in yellow on ink so a failed save reads as a warning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fit, Don't Wrap Rule",
+        "body": "Display lines are set at their full container size and then shrunk (in 6% steps, floor 12px) until they fit their column in a set number of lines: one for figures and the masthead, two for the cover star, three for the persona. Display type never truncates and never breaks mid-word.",
+        "section": "typography"
+      },
+      {
+        "name": "The Straight Quotes Rule",
+        "body": "The user's own typed words always sit in straight double quotes (\"kopi\"), in condensed 750 weight, so they read as quoted speech apart from the editorial voice. Labels from data (topics, projects) are not quoted.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number is tabular (`tnum`) and locale-formatted through `Intl` (15.624 in Indonesian, 15,624 in English). Dates, times, weekdays and months come from `Intl.DateTimeFormat` in the page language, never from hard-coded strings.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Figure Rule",
+        "body": "A page carries one dominant display figure or headline, never two competing ones. Supporting numbers go into a facts list or cover lines at Title/Data scale.",
+        "section": "layout"
+      },
+      {
+        "name": "The Misregistration Rule",
+        "body": "Every Bagel Fat One line except the running-head masthead and sticker text carries the plate shadow: `text-shadow: calc(var(--mis)*-1) 0 0 var(--pa), var(--mis) calc(var(--mis)*.6) 0 var(--pb)`, with `--mis` a registered length property resting at 3px. The plates are hard (zero blur), opposite in direction, and always the two plate colours of the current field. A display line may override its plates locally (the masthead uses cyan and yellow under magenta; the teaser's question mark uses cyan and paper) but never drops them. The Canvas poster mirrors this with three opaque `fillText` passes (plate A at −off, plate B at +off/+0.6·off, key colour on top) at 6–9px offsets.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Halftone Rule",
+        "body": "Tone is dots, never a gradient fill: a radial-gradient dot at 30% of a 7–9px cell, faded in and out with a linear mask so the dots thin to nothing. On the canvas the dot radius itself is graded across the band on an offset grid (18–22px cells). Dots appear in plate or ink colour, never as grey.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every page exactly one field from paper, magenta, yellow, cyan or ink, never the same field as its neighbour, and take its plate colours from the Field Rotation Rule.",
+      "Do misregister every Bagel Fat One line with the `--mis` plates, and mirror it with three opaque passes on the canvas.",
+      "Do size everything in cqw/cqh against the 390:844 frame, with px floors only on reading sizes (15px body, 11px labels) and 44px hit targets.",
+      "Do fit display lines to their column with the fit routine instead of truncating or letting them overflow.",
+      "Do put labels directly on their data: counts at the bar tip, the peak hour above its column, folio and department over each poster value.",
+      "Do mark every estimated number with the estimate stamp or \"(estimate)\".",
+      "Do keep the running head, folio and nav buttons on every page in the same places.",
+      "Do keep chat titles on slips in the story and off the poster."
+    ],
+    "donts": [
+      "Don't use dark grain, blurred neon blobs, glows, or a lone giant number centred on a dark screen; an ink field still carries left-set type, plates and halftone.",
+      "Don't introduce hues, tinted fills or gradient colour fills beyond paper, ink and the three process colours; gradients appear only as masks that fade halftone dots, and secondary text is de-emphasised only as ink or paper at 0.7–0.75 opacity.",
+      "Don't blur the plate shadows or set them to grey or black; plates are hard and drawn from the palette, never the field colour itself.",
+      "Don't add uppercase tracked kickers or eyebrows above headlines; tracked uppercase belongs only to the running head, slip caption, stamp and poster cell labels.",
+      "Don't round page fields, bars, slips or bands; radius is only for nav circles, pills and the framed desktop issue.",
+      "Don't set running text in a process colour.",
+      "Don't add an icon set; the only icons are the two SVG arrows in the nav buttons."
+    ]
+  }
+}

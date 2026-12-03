@@ -2,31 +2,743 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
 <title>OBROLAN</title>
-<!-- Phase 2 placeholder: the real story template arrives in Phase 3. -->
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem}</style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Bagel Fat One";font-style:normal;font-weight:400;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/bagel-fat-one@5.3.0/files/bagel-fat-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque Variable";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.0/files/bricolage-grotesque-latin-standard-normal.woff2) format("woff2-variations")}
+@property --mis{syntax:"<length>";inherits:true;initial-value:3px}
+
+:root{
+  --paper:#fdfdfc;--ink:#17131a;--m:#ff2e97;--y:#ffe100;--c:#00b4f0;
+  --display:"Bagel Fat One","Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;
+  --text:"Bricolage Grotesque Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2a2430}
+body{display:grid;place-items:center;overflow:hidden;font-family:var(--text);color:var(--ink);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+::selection{background:var(--y);color:var(--ink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The issue: full screen on phones, a 390:844 page on wide screens. */
+.issue{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;container-type:size;
+  background:var(--paper);touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+@media (min-aspect-ratio:3/4){
+  .issue{width:auto;height:min(calc(100dvh - 40px),920px);aspect-ratio:390/844;border-radius:4px;
+    box-shadow:0 2px 4px rgb(0 0 0/.3),0 40px 90px -30px rgb(0 0 0/.7)}
+}
+
+/* Pages */
+.page{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;visibility:hidden;
+  padding:max(3.6cqh,env(safe-area-inset-top)) 6cqw max(2.4cqh,env(safe-area-inset-bottom));
+  background:var(--bg);color:var(--fg);--bg:var(--paper);--fg:var(--ink);--pa:var(--c);--pb:var(--m)}
+.page.on{visibility:visible}
+.f-m{--bg:var(--m);--pa:var(--c);--pb:var(--y)}
+.f-y{--bg:var(--y);--pa:var(--c);--pb:var(--m)}
+.f-c{--bg:var(--c);--pa:var(--m);--pb:var(--y)}
+.f-ink{--bg:var(--ink);--fg:var(--paper);--pa:var(--m);--pb:var(--c)}
+
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:4cqw;flex:none;
+  font-size:max(11px,2.9cqw);font-weight:750;font-stretch:85%;letter-spacing:.09em;text-transform:uppercase;
+  padding-bottom:.9cqh;border-bottom:2px solid currentColor}
+.head b{font-family:var(--display);font-weight:400;letter-spacing:.02em;font-size:1.15em}
+.foot{margin-top:auto;flex:none;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding-top:1.6cqh;
+  font-size:max(12px,3.3cqw);font-weight:700;font-variant-numeric:tabular-nums}
+.folio{display:flex;gap:.6em;align-items:baseline}
+.folio span{font-weight:500}
+.nav{flex:none;width:11cqw;height:11cqw;min-width:44px;min-height:44px;max-width:56px;max-height:56px;padding:0;
+  border:2px solid currentColor;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;
+  transition:background-color .2s,color .2s}
+.nav svg{width:42%;height:42%}
+.nav:hover{background:var(--fg);color:var(--bg)}
+.nav[disabled]{visibility:hidden}
+.hint{font-weight:650;font-size:max(13px,3.5cqw)}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:2.6cqh;min-height:0;padding-top:2.6cqh}
+.grp{display:flex;flex-direction:column;gap:1.8cqh;min-width:0}
+.disp{font-family:var(--display);font-weight:400;line-height:.92;margin:0;letter-spacing:-.005em}
+.ink{text-shadow:calc(var(--mis)*-1) 0 0 var(--pa),var(--mis) calc(var(--mis)*.6) 0 var(--pb)}
+.hl{margin:0;font-weight:800;font-stretch:78%;line-height:.98;letter-spacing:-.02em;font-size:9.4cqw;text-wrap:balance}
+.line{margin:0;font-size:max(15px,4.4cqw);line-height:1.35;font-weight:520;max-width:32ch;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+b.num{font-weight:800}
+.q{font-weight:750;font-stretch:80%}
+.fit{white-space:nowrap}
+.fit.wrap{white-space:normal}
+
+.burst{position:absolute;display:grid;place-items:center;text-align:center;pointer-events:none}
+.burst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.burst span{position:relative;font-family:var(--display);line-height:.95;color:var(--ink)}
+
+/* Clipping: a chat title pasted onto the page */
+.slip{align-self:flex-start;max-width:100%;background:var(--paper);color:var(--ink);padding:1.4cqh 3.6cqw 1.6cqh;transform:rotate(-1.5deg);
+  box-shadow:0 1px 2px rgb(0 0 0/.18),0 14px 26px -14px rgb(0 0 0/.45)}
+.slip small{display:block;font-size:max(11px,2.8cqw);font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:.4cqh}
+.slip p{margin:0;font-size:max(16px,4.8cqw);font-weight:700;line-height:1.22;overflow-wrap:anywhere}
+
+/* Cover */
+.cover{padding-bottom:max(2cqh,env(safe-area-inset-bottom))}
+.mast{color:var(--m);font-size:22cqw;margin:1.4cqh -1cqw 0;--pa:var(--c);--pb:var(--y);line-height:.86}
+.strap{margin:1cqh 0 0;font-size:max(13px,3.7cqw);font-weight:650;display:flex;justify-content:space-between;gap:3cqw}
+.star{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:2cqh;margin:0 -6cqw;padding:3.4cqh 6cqw 5cqh;background:var(--y);overflow:hidden}
+.star::before{content:"";position:absolute;inset:0;--dot:var(--m);--ds:9px;opacity:.9;
+  background-image:radial-gradient(circle,var(--m) 0 30%,transparent 33%);background-size:9px 9px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 35%,#000 95%);mask-image:linear-gradient(105deg,transparent 35%,#000 95%)}
+.star .disp{position:relative;font-size:34cqw;--pa:var(--c);--pb:var(--m)}
+.star .edition{position:relative;margin:0;max-width:52cqw;font-weight:800;font-stretch:76%;font-size:9cqw;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+.star .tag{position:relative;margin:1cqh 0 0;font-size:max(14px,4.2cqw);font-weight:650;max-width:30ch}
+.clines{list-style:none;margin:3cqh 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2cqh 5cqw}
+.clines li{display:grid;line-height:1.08;font-weight:750;font-stretch:82%;font-size:max(14px,4.3cqw)}
+.clines .disp{font-size:13cqw;color:var(--ink)}
+.clines li:nth-child(1) .disp{color:var(--m)}
+.clines li:nth-child(2) .disp{color:var(--c);--pa:var(--m);--pb:var(--y)}
+.clines .ref{font-weight:600;opacity:.75}
+.starwrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;margin-top:2.2cqh}
+.cover .burst{z-index:2;right:-1cqw;top:2cqh;width:36cqw;height:36cqw;transform:rotate(10deg)}
+.cover .burst span{font-size:6.4cqw}
+.cover .burst small{display:block;font-family:var(--text);font-weight:750;font-size:3.4cqw;margin-top:.6cqh}
+
+/* First chat */
+.when .day{font-size:min(78cqw,32cqh);line-height:.78}
+.when .month{font-size:24cqw}
+.when .at{font-weight:800;font-stretch:78%;font-size:12cqw;line-height:1;margin:0}
+.lead{margin:0;font-size:max(18px,5.6cqw);font-weight:700;font-stretch:85%;line-height:1.1}
+
+/* Teaser */
+.qmark{font-size:66cqw;line-height:.8;color:var(--m);margin:0 0 0 -3cqw;--pa:var(--c);--pb:var(--paper)}
+.teaser .hl{font-size:12cqw}
+
+/* Minutes */
+.big{position:relative;display:flex;align-items:flex-end;gap:2cqw}
+.big .disp{flex:1;min-width:0;color:var(--m);font-size:36cqw}
+.unit{margin:-1cqh 0 0;font-weight:800;font-stretch:75%;font-size:10cqw;line-height:1}
+.stamp{display:inline-block;vertical-align:middle;margin-left:2.4cqw;transform:rotate(-6deg);background:var(--ink);color:var(--paper);
+  font-size:max(11px,3.1cqw);font-weight:750;letter-spacing:.08em;text-transform:uppercase;padding:.5cqh 2cqw .6cqh}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid currentColor}
+.facts li{display:grid;grid-template-columns:auto 1fr;gap:3.4cqw;align-items:baseline;padding:1.05cqh 0;border-bottom:1.5px solid currentColor;
+  font-size:max(14px,4.2cqw);font-weight:560;line-height:1.2}
+.facts li b{font-weight:800;font-size:6.6cqw;font-stretch:80%;font-variant-numeric:tabular-nums;min-width:22cqw;text-align:right}
+
+/* Charts (topics, projects, words) */
+.chart{list-style:none;margin:0;padding:0;display:grid;gap:2.4cqh}
+.chart li{display:grid;grid-template-columns:10cqw 1fr;column-gap:3.4cqw;align-items:center}
+.rk{font-family:var(--display);font-size:11cqw;line-height:.8;text-align:center}
+.lbl{font-weight:800;font-stretch:80%;font-size:7.6cqw;line-height:1.02;overflow-wrap:anywhere;margin-bottom:.6cqh}
+.chart li:first-child .lbl{font-size:14cqw}
+.chart li:first-child .rk{font-size:19cqw}
+.bar{position:relative;height:max(22px,7cqw);display:flex;align-items:center}
+.bar i{display:block;flex:none;height:100%;width:calc(var(--w,1)*(100% - 26cqw));min-width:2px;background:var(--barc,var(--ink))}
+.bar span{padding-left:2cqw;font-weight:700;font-size:max(12px,3.4cqw);white-space:nowrap;font-variant-numeric:tabular-nums}
+.f-m .bar i{--barc:var(--y)}
+.f-c .bar i{--barc:var(--paper)}
+.chart li:first-child .bar i{background-image:radial-gradient(circle,var(--ink) 0 30%,transparent 33%);background-size:7px 7px}
+
+/* Longest + late night */
+.marathon .disp{font-size:62cqw;line-height:.82}
+.marathon .burst{position:relative;align-self:flex-end;width:50cqw;height:50cqw;margin:-4cqh 2cqw -2cqh 0;transform:rotate(9deg)}
+.marathon .burst span{font-family:var(--text);font-weight:800;font-stretch:78%;font-size:7.4cqw;max-width:34cqw;font-variant-numeric:tabular-nums}
+
+.tone::before{content:"";position:absolute;left:28cqw;right:0;top:23cqh;height:30cqh;background-image:radial-gradient(circle,var(--paper) 0 30%,transparent 33%);background-size:9px 9px;-webkit-mask-image:linear-gradient(200deg,#000 10%,transparent 75%);mask-image:linear-gradient(200deg,#000 10%,transparent 75%);pointer-events:none}
+.tone .body{position:relative}
+.late .disp{color:var(--y);font-size:34cqw;--pa:var(--m);--pb:var(--c)}
+.late .after{font-weight:800;font-stretch:78%;font-size:9cqw;line-height:1;margin:0}
+.sub{margin:0;font-weight:650;font-size:max(14px,4.2cqw);font-variant-numeric:tabular-nums}
+
+/* Rhythm */
+.rhythm .disp{font-size:34cqw;color:var(--c);--pa:var(--m);--pb:var(--y)}
+.hours{position:relative;display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:14cqh;margin-top:4cqh;border-bottom:2px solid currentColor}
+.hours i{display:block;height:calc(var(--h)*100%);min-height:2px;background:var(--ink)}
+.hours i.pk{background:var(--m)}
+.hours em{position:absolute;bottom:calc(100% + .6cqh);transform:translateX(-50%);font-style:normal;font-weight:800;font-size:max(12px,3.3cqw);white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;font-size:max(11px,2.9cqw);font-weight:650;margin-top:.6cqh;font-variant-numeric:tabular-nums}
+
+/* Months */
+.months{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:1.4cqw;align-items:end;height:30cqh;border-bottom:2px solid currentColor;margin-top:5cqh}
+.months div{position:relative;height:calc(var(--h)*100%);min-height:2px;background:var(--ink)}
+.months div.hi{background:var(--m)}
+.months div.lo{background:var(--paper);outline:2px solid var(--ink);outline-offset:-2px}
+.months em{position:absolute;bottom:calc(100% + .6cqh);left:50%;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:max(12px,3.3cqw);white-space:nowrap;font-variant-numeric:tabular-nums}
+.months span{position:absolute;top:calc(100% + .6cqh);left:50%;transform:translateX(-50%);font-size:max(10px,2.8cqw);font-weight:700}
+
+/* Words */
+.words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1.2cqh 3.2cqw;align-items:baseline}
+.words li{display:flex;align-items:baseline;gap:1.2cqw;font-weight:750;font-stretch:80%;font-size:8.2cqw;line-height:1}
+.words li:first-child{flex-basis:100%;font-size:30cqw}
+.words li:first-child .q{flex:0 1 auto;min-width:0}
+.words li:nth-child(2),.words li:nth-child(3){font-size:13cqw}
+.words sup{font-size:max(11px,3cqw);font-weight:700;font-stretch:100%;font-variant-numeric:tabular-nums;vertical-align:baseline;opacity:.8}
+
+/* Persona */
+.persona .body{justify-content:flex-end;padding-bottom:3cqh}
+.persona h2.disp{font-size:36cqw;line-height:.86;--pa:var(--c);--pb:var(--y)}
+.persona .burst{right:4cqw;top:10cqh;width:42cqw;height:42cqw;transform:rotate(-8deg)}
+.persona .burst span{font-size:7.4cqw}
+
+/* Poster */
+.poster .body{justify-content:flex-start;align-items:center;gap:2cqh;padding-top:2.2cqh}
+.pv{height:55cqh;outline:2px dashed rgb(253 253 252/.55);outline-offset:9px;margin:11px 0 calc(11px + 1cqh);aspect-ratio:9/16;flex:none;box-shadow:0 2px 4px rgb(0 0 0/.4),0 26px 40px -18px rgb(0 0 0/.8)}
+.pv canvas{display:block;width:100%;height:100%;background:var(--paper)}
+.poster .line{text-align:center;font-size:max(14px,4cqw)}
+.acts{display:flex;flex-wrap:wrap;gap:1.4cqh 3cqw;justify-content:center;align-items:center}
+.btn{font:inherit;font-weight:800;font-stretch:85%;font-size:max(15px,4.3cqw);min-height:48px;padding:0 5.4cqw;border-radius:999px;cursor:pointer;
+  border:2px solid var(--paper);background:none;color:var(--paper);transition:transform .2s var(--ease),background-color .2s}
+.btn.pri{background:var(--y);border-color:var(--y);color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:progress;transform:none}
+.tog{display:flex;align-items:center;gap:2.4cqw;font-weight:700;font-size:max(14px,3.9cqw);cursor:pointer;min-height:44px}
+.tog input{appearance:none;-webkit-appearance:none;margin:0;width:11cqw;height:6.2cqw;min-width:44px;min-height:26px;border-radius:999px;border:2px solid var(--paper);position:relative;cursor:pointer;transition:background-color .2s}
+.tog input::after{content:"";position:absolute;top:50%;left:3px;width:calc(50% - 4px);aspect-ratio:1;border-radius:50%;background:var(--paper);transform:translateY(-50%);transition:left .25s var(--ease),background-color .2s}
+.tog input:checked{background:var(--m);border-color:var(--m)}
+.tog input:checked::after{left:calc(50% + 1px)}
+.note{margin:0;text-align:center;font-size:max(12px,3.2cqw);font-weight:550;opacity:.75;max-width:34ch}
+.err{color:var(--y)}
+
+@media (prefers-reduced-motion:reduce){.btn,.nav,.tog input,.tog input::after{transition:none}}
+</style>
 </head>
 <body>
-<h1>OBROLAN <span id="year"></span></h1>
-<dl id="out"></dl>
+<main class="issue" id="issue" aria-roledescription="majalah"></main>
+<p class="sr" id="status" aria-live="polite"></p>
+<noscript><p style="color:#fff;padding:2rem;font:16px system-ui">OBROLAN needs JavaScript to turn its pages.</p></noscript>
 <script id="ai-wrapped-data" type="application/json">/*AI_WRAPPED_DATA*/</script>
 <script>
-const { stats: s, i18n: t } = JSON.parse(document.getElementById("ai-wrapped-data").textContent);
-document.documentElement.lang = s.lang;
-document.getElementById("year").textContent = s.year;
-const rows = [
-  [t.conversations, s.totals.conversations],
-  [t.messages, s.totals.messages_user + s.totals.messages_ai],
-  [t.minutes + " (" + t.estimate + ")", s.totals.minutes_est],
-  [t.active_days, s.totals.active_days],
-  [t.persona, s.persona.title || t.personas[s.persona.id].title],
-];
-const dl = document.getElementById("out");
-for (const [k, v] of rows) {
-  dl.append(Object.assign(document.createElement("dt"), { textContent: k }),
-            Object.assign(document.createElement("dd"), { textContent: v }));
+"use strict";
+const { stats: S, i18n: T } = JSON.parse(document.getElementById("ai-wrapped-data").textContent);
+const L = S.lines || {};
+const LANG = S.lang || "id";
+const STILL = /(^|[#&])still\b/.test(location.hash);
+document.documentElement.lang = LANG;
+document.title = T.masthead + " " + S.year;
+
+// ---- formatting ---------------------------------------------------------------------------
+const nf = new Intl.NumberFormat(LANG);
+const N = v => nf.format(v);
+const plural = new Intl.PluralRules(LANG);
+const get = path => path.split(".").reduce((o, k) => (o == null ? o : o[k]), T);
+function str(path, vars = {}) {
+  let s = get(path);
+  if (s && typeof s === "object") s = s[plural.select(vars.n ?? 0)] ?? s.other;
+  return s == null ? "" : String(s);
 }
+function fmt(path, vars = {}) {
+  return str(path, vars).replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
+}
+// Like fmt, but every placeholder becomes its own element (user data stays textContent).
+function rich(path, vars = {}, make = v => h("b", "num", v)) {
+  const frag = document.createDocumentFragment();
+  str(path, vars).split(/(\{\w+\})/).forEach(part => {
+    const m = /^\{(\w+)\}$/.exec(part);
+    if (m) frag.append(vars[m[1]] instanceof Node ? vars[m[1]] : make(String(vars[m[1]] ?? ""), m[1]));
+    else if (part) frag.append(part);
+  });
+  return frag;
+}
+const utc = (y, m, d, hh = 0, mm = 0) => new Date(Date.UTC(y, m, d, hh, mm));
+const dtf = o => new Intl.DateTimeFormat(LANG, { timeZone: "UTC", ...o });
+const DATE = dtf({ day: "numeric", month: "long" });
+const DAY_SHORT = dtf({ day: "numeric", month: "short" });
+const TIME = LANG === "id" ? dtf({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : dtf({ hour: "numeric", minute: "2-digit" });
+const MONTH = dtf({ month: "long" }), MONTH_S = dtf({ month: "narrow" }), WEEKDAY = dtf({ weekday: "long" });
+const ymd = s => { const [y, m, d] = s.split("-").map(Number); return utc(y, m - 1, d); };
+const fDate = s => DATE.format(ymd(s));
+// "1" and "Januari" as separate display lines, each in the locale's own spelling
+const dayMonth = s => {
+  const parts = DATE.formatToParts(ymd(s)), part = t => (parts.find(x => x.type === t) || {}).value;
+  return [h("p", "disp ink num day", part("day")), fit(h("p", "disp ink month", part("month")))];
+};
+const fTime = s => { const [hh, mm] = s.split(":").map(Number); return TIME.format(utc(2026, 0, 1, hh, mm)); };
+const fHour = hr => TIME.format(utc(2026, 0, 1, hr, 0));
+const fMonth = m => MONTH.format(utc(2026, m, 1));
+const fWeekday = d => WEEKDAY.format(utc(2024, 0, 1 + d)); // 2024-01-01 is a Monday; stats count 0 = Monday
+const quote = w => '"' + w + '"';
+const sources = new Intl.ListFormat(LANG, { type: "conjunction" })
+  .format((S.sources || []).map(s => (T.sources && T.sources[s.name]) || s.name));
+
+// ---- DOM helpers --------------------------------------------------------------------------
+function h(tag, cls, ...kids) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  for (const k of kids) if (k != null && k !== false && k !== "") e.append(k instanceof Node ? k : String(k));
+  return e;
+}
+const SVGNS = "http://www.w3.org/2000/svg";
+function svg(view, inner) {
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("viewBox", view); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+  for (const [tag, attrs] of inner) {
+    const n = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    s.append(n);
+  }
+  return s;
+}
+const arrow = dir => svg("0 0 24 24", [["path", { d: dir > 0 ? "M4 12h15M13 5l7 7-7 7" : "M20 12H5M11 5l-7 7 7 7",
+  fill: "none", stroke: "currentColor", "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }]]);
+function burstPoints(n = 16, inner = 0.8) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 ? inner : 1, a = (i * Math.PI) / n - Math.PI / 2;
+    pts.push([0.5 + 0.5 * r * Math.cos(a), 0.5 + 0.5 * r * Math.sin(a)]);
+  }
+  return pts;
+}
+function burst(color, ...kids) {
+  const pts = burstPoints().map(([x, y]) => (x * 100).toFixed(1) + "," + (y * 100).toFixed(1)).join(" ");
+  const b = h("div", "burst", svg("0 0 100 100", [["polygon", { points: pts, fill: color }]]), h("span", null, ...kids));
+  b.setAttribute("aria-hidden", "true");
+  return b;
+}
+// Display type that must fit its column: shrinks from its CSS size, at most `lines` lines.
+const fit = (el, lines = 1) => { el.classList.add("fit"); if (lines > 1) el.classList.add("wrap"); el.dataset.lines = lines; return el; };
+function fitAll() {
+  for (const el of document.querySelectorAll(".fit")) {
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const lines = +el.dataset.lines || 1;
+    const over = () => el.scrollWidth > el.clientWidth + 1 ||
+      el.getBoundingClientRect().height > parseFloat(getComputedStyle(el).lineHeight) * lines + 2;
+    while (size > 12 && over()) { size *= 0.94; el.style.fontSize = size + "px"; }
+  }
+}
+
+// ---- pages --------------------------------------------------------------------------------
+const t = S.totals || {};
+const R = S.rhythm || {};
+const name = (S.user && S.user.display_name) || "";
+const personaText = {
+  title: (S.persona && S.persona.title) || str("personas." + ((S.persona && S.persona.id) || "explorer") + ".title"),
+  blurb: (S.persona && S.persona.blurb) || str("personas." + ((S.persona && S.persona.id) || "explorer") + ".blurb"),
+};
+const monthsData = (() => {
+  const by = R.by_month || [];
+  const active = by.map((v, i) => [v, i]).filter(([v]) => v > 0);
+  if (active.length < 2) return null;
+  const hi = active.reduce((a, b) => (b[0] > a[0] ? b : a)), lo = active.reduce((a, b) => (b[0] < a[0] ? b : a));
+  return hi[1] === lo[1] ? null : { by, hi: hi[1], lo: lo[1] };
+})();
+const line = (key, fallback) => h("p", "line", L[key] || str(fallback));
+const grp = (...kids) => h("div", "grp", ...kids);
+const slip = title => title ? h("div", "slip", h("small", null, str("title_label")), h("p", null, title)) : null;
+function chart(rows, unitPath) {
+  const max = Math.max(...rows.map(r => r.count), 1);
+  return h("ol", "chart", ...rows.map((r, i) => {
+    const bar = h("div", "bar", h("i"), h("span", null, fmt(unitPath, { n: N(r.count) })));
+    bar.style.setProperty("--w", (r.count / max).toFixed(3));
+    return h("li", null, h("span", "rk ink", i + 1), h("div", null, h("div", "lbl", r.label), bar));
+  }));
+}
+
+const PAGES = [
+  { key: "cover", field: "f-white", cls: "cover", build: p => {
+    const lines = [
+      h("li", null, h("span", "disp ink num", N(t.conversations || 0)), str("cover.conversations", { n: t.conversations })),
+      h("li", null, h("span", "disp ink num", N(t.active_days || 0)), str("cover.active_days", { n: t.active_days })),
+      S.topics && S.topics[0] ? h("li", null, rich("cover.topic", { topic: S.topics[0].label }, v => h("span", "q", v))) : null,
+      h("li", null, str("cover.quiz"), h("span", "ref", fmt("folio", { n: p.refs.persona }))),
+    ];
+    return [
+      h("h1", "disp ink mast fit", T.masthead),
+      h("p", "strap", h("span", null, str("strap")), sources ? h("span", null, fmt("from", { sources })) : null),
+      h("div", "starwrap",
+        h("div", "star", h("p", "edition", str("issue") + " " + S.year),
+          h("div", null, fit(h("p", "disp ink", name || str("you")), 2), L.cover ? h("p", "tag", L.cover) : null)),
+        burst("var(--c)", str("cover.bonus"), h("small", null, fmt("folio", { n: p.refs.poster })))),
+      h("ul", "clines", ...lines),
+    ];
+  } },
+  { key: "first_chat", field: "f-c", cls: "when", when: () => S.first_chat, build: () => {
+    const f = S.first_chat;
+    return [h("div", "body",
+      grp(h("p", "lead", str("first_chat.lead")),
+        ...dayMonth(f.date),
+        h("p", "at num", fmt("first_chat.at", { time: fTime(f.time) }))),
+      grp(slip(f.title), line("first_chat", "first_chat.line")))];
+  } },
+  { key: "teaser", field: "f-y", cls: "teaser", build: () => [h("div", "body",
+    h("p", "disp ink qmark", "?"),
+    grp(h("h2", "hl", str("teaser.title")), h("p", "line", str("teaser.line"))))] },
+  { key: "minutes", field: "f-white", cls: "minutes", build: () => {
+    const hours = Math.round((t.minutes_est || 0) / 60), days = Math.round((t.minutes_est || 0) / 1440 * 10) / 10;
+    return [h("div", "body",
+      grp(h("p", "lead", str("minutes.lead")),
+        h("div", "big", fit(h("p", "disp ink num", N(t.minutes_est || 0)))),
+        h("p", "unit", str("minutes.unit", { n: t.minutes_est }), h("span", "stamp", str("estimate"))),
+        h("p", "line", rich("minutes.equiv", { hours: N(hours), days: N(days) }))),
+      grp(h("ul", "facts",
+        h("li", null, h("b", null, N(t.conversations || 0)), str("minutes.f_conversations", { n: t.conversations })),
+        h("li", null, h("b", null, N((t.messages_user || 0) + (t.messages_ai || 0))), fmt("minutes.f_messages", { n: (t.messages_user || 0) + (t.messages_ai || 0), mine: N(t.messages_user || 0) })),
+        h("li", null, h("b", null, N(t.words_user || 0)), str("minutes.f_words", { n: t.words_user })),
+        h("li", null, h("b", null, N(t.active_days || 0)), str("minutes.f_days", { n: t.active_days }))),
+        L.minutes ? h("p", "line", L.minutes) : null))];
+  } },
+  { key: "topics", field: "f-m", when: () => S.topics && S.topics.length, build: () => [h("div", "body",
+    h("h2", "hl", str("topics.title")), grp(chart(S.topics, "topics.count"), line("topics", "topics.line")))] },
+  { key: "projects", field: "f-c", cls: "tone", when: () => S.projects && S.projects.length, build: () => [h("div", "body",
+    h("h2", "hl", str("projects.title")), grp(chart(S.projects, "projects.count"), line("projects", "projects.line")))] },
+  { key: "longest", field: "f-y", cls: "marathon", when: () => S.longest, build: () => {
+    const g = S.longest;
+    const words = burst("var(--c)", fmt("longest.words", { n: g.words, d: N(g.words) }));
+    words.removeAttribute("aria-hidden"); // carries data, unlike the decorative stickers
+    return [h("div", "body",
+      grp(fit(h("p", "disp ink num", N(g.messages))),
+        h("p", "lead", str("longest.lead", { n: g.messages })),
+        h("p", "sub", fmt("longest.sub", { date: fDate(g.date) }))),
+      words,
+      grp(slip(g.title), line("longest", "longest.line")))];
+  } },
+  { key: "late_night", field: "f-ink", cls: "late", when: () => S.late_night, build: () => {
+    const n = S.late_night;
+    return [h("div", "body",
+      grp(h("p", "lead", str("late_night.lead")),
+        fit(h("p", "disp ink num", fTime(n.time))),
+        str("late_night.after") ? h("p", "after", str("late_night.after")) : null,
+        h("p", "sub", fDate(n.date))),
+      grp(slip(n.title), line("late_night", "late_night.line")))];
+  } },
+  { key: "rhythm", field: "f-white", cls: "rhythm", when: () => R.fav_hour != null, build: () => {
+    const by = R.by_hour || [], max = Math.max(...by, 1);
+    const bars = h("div", "hours");
+    bars.setAttribute("role", "img");
+    bars.setAttribute("aria-label", fmt("rhythm.chart", { hour: fHour(R.fav_hour) }));
+    by.forEach((v, i) => { const b = h("i", i === R.fav_hour ? "pk" : null); b.style.setProperty("--h", (v / max).toFixed(3)); bars.append(b); });
+    const tag = h("em", null, fHour(R.fav_hour));
+    tag.style.left = ((R.fav_hour + 0.5) / 24 * 100).toFixed(2) + "%";
+    bars.append(tag);
+    const st = R.longest_streak;
+    return [h("div", "body",
+      grp(h("p", "lead", str("rhythm.lead")), fit(h("p", "disp ink num", fHour(R.fav_hour)))),
+      grp(h("div", null, bars, h("div", "axis", ...[0, 6, 12, 18, 23].map(x => h("span", null, fHour(x))))),
+        h("ul", "facts",
+          R.busiest_weekday != null ? h("li", null, h("b", null, fWeekday(R.busiest_weekday)), str("rhythm.day")) : null,
+          st && st.days > 1 ? h("li", null, h("b", null, fmt("rhythm.streak_n", { n: st.days, d: N(st.days) })),
+            fmt("rhythm.streak", { start: DAY_SHORT.format(ymd(st.start)), end: DAY_SHORT.format(ymd(st.end)) })) : null),
+        line("rhythm", "rhythm.line")))];
+  } },
+  { key: "months", field: "f-y", when: () => monthsData, build: () => {
+    const { by, hi, lo } = monthsData, max = Math.max(...by, 1);
+    const g = h("div", "months");
+    g.setAttribute("role", "img");
+    g.setAttribute("aria-label", fmt("months.title", { busy: fMonth(hi), quiet: fMonth(lo) }));
+    by.forEach((v, i) => {
+      const b = h("div", i === hi ? "hi" : i === lo ? "lo" : null, h("span", null, MONTH_S.format(utc(2026, i, 1))));
+      b.style.setProperty("--h", (v / max).toFixed(3));
+      if (i === hi || i === lo) b.append(h("em", null, N(v)));
+      g.append(b);
+    });
+    return [h("div", "body",
+      h("h2", "hl", rich("months.title", { busy: fMonth(hi), quiet: fMonth(lo) }, v => h("span", null, v))),
+      grp(g, h("p", "line", rich("months.line", { busy: N(by[hi]), quiet: N(by[lo]) }))))];
+  } },
+  { key: "words", field: "f-c", when: () => S.top_words && S.top_words.length, build: () => [h("div", "body",
+    h("h2", "hl", str("words.title")),
+    grp(h("ol", "words", ...S.top_words.slice(0, 8).map((w, i) => {
+        const word = h("span", "q", quote(w.word));
+        return h("li", null, i ? word : fit(word), h("sup", null, fmt("words.count", { n: N(w.count) })));
+      })),
+      line("words", "words.line")))] },
+  { key: "persona", field: "f-m", cls: "persona", build: () => [
+    burst("var(--y)", str("persona.sticker")),
+    h("div", "body",
+      fit(h("h2", "disp ink", personaText.title), 3),
+      h("p", "line", personaText.blurb),
+      L.persona ? h("p", "line", L.persona) : null)] },
+  { key: "poster", field: "f-ink", cls: "poster", build: () => {
+    const canvas = h("canvas");
+    canvas.width = 1080; canvas.height = 1920;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", str("poster.alt"));
+    const save = h("button", "btn pri", str("poster.save"));
+    const share = h("button", "btn", str("poster.share"));
+    share.hidden = true;
+    const anon = h("input");
+    anon.type = "checkbox";
+    const tog = name ? h("label", "tog", anon, str("poster.anon")) : null;
+    const msg = h("p", "note", str("poster.note"));
+    POSTER = { canvas, save, share, anon, msg };
+    return [h("div", "body",
+      h("div", "pv", canvas),
+      h("p", "line", L.poster || str("poster.line")),
+      h("div", "acts", save, share, tog),
+      msg)];
+  } },
+];
+
+let POSTER = null;
+const pages = PAGES.filter(p => !p.when || p.when());
+const refs = Object.fromEntries(pages.map((p, i) => [p.key, i + 1]));
+const issue = document.getElementById("issue");
+const pad = n => String(n).padStart(2, "0");
+issue.setAttribute("aria-label", T.masthead + " " + S.year);
+
+pages.forEach((p, i) => {
+  const el = h("section", "page " + p.field + (p.cls ? " " + p.cls : ""));
+  el.setAttribute("aria-roledescription", str("page_role"));
+  el.setAttribute("aria-label", fmt("page_status", { n: i + 1, total: pages.length, dept: str("dept." + p.key) }));
+  el.append(h("header", "head", h("span", null, h("b", null, T.masthead), " " + S.year), h("span", null, i === 0 ? fmt("folio", { n: pad(1) }) : str("dept." + p.key))));
+  el.append(...p.build({ refs }).filter(Boolean));
+  const prev = h("button", "nav", arrow(-1)), next = h("button", "nav", arrow(1));
+  prev.setAttribute("aria-label", str("prev")); next.setAttribute("aria-label", str("next"));
+  prev.disabled = i === 0; next.disabled = i === pages.length - 1;
+  prev.addEventListener("click", () => go(cur - 1));
+  next.addEventListener("click", () => go(cur + 1));
+  const folio = h("span", "folio num", fmt("folio", { n: pad(i + 1) }), h("span", null, "/ " + pad(pages.length)));
+  el.append(h("footer", "foot", prev, i === 0 ? h("span", "hint", str("tap_hint")) : folio, next));
+  p.el = el;
+  issue.append(el);
+});
+
+// ---- page turning: the new page pushes the old one out, then its ink settles into register ----
+let cur = 0, running = [];
+const reduced = () => STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const status = document.getElementById("status");
+function settle(el, from = 14) {
+  if (reduced()) return;
+  running.push(el.animate([{ "--mis": from + "px" }, { "--mis": "3px" }], { duration: 900, delay: 120, easing: "cubic-bezier(.2,1.4,.4,1)", fill: "backwards" }));
+}
+function go(n) {
+  n = Math.max(0, Math.min(pages.length - 1, n));
+  if (n === cur) return;
+  running.forEach(a => a.finish());
+  running = [];
+  const a = pages[cur].el, b = pages[n].el, d = n > cur ? 1 : -1;
+  b.classList.add("on");
+  if (reduced()) a.classList.remove("on");
+  else {
+    const opt = { duration: 620, easing: "cubic-bezier(.65,0,.2,1)" };
+    const out = a.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-d * 100}%)` }], opt);
+    running.push(out, b.animate([{ transform: `translateX(${d * 100}%)` }, { transform: "translateX(0)" }], opt));
+    settle(b);
+    out.onfinish = () => { if (pages[cur].el !== a) a.classList.remove("on"); };
+  }
+  cur = n;
+  history.replaceState(null, "", "#p=" + (n + 1) + (STILL ? "&still" : ""));
+  status.textContent = fmt("page_status", { n: n + 1, total: pages.length, dept: str("dept." + pages[n].key) });
+  if (pages[n].key === "poster") drawPoster();
+}
+
+issue.addEventListener("click", e => {
+  if (swiped || e.target.closest("button,a,input,label")) return;
+  const r = issue.getBoundingClientRect();
+  go(cur + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+});
+let x0 = null, y0 = null, swiped = false;
+issue.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; swiped = false; });
+issue.addEventListener("pointerup", e => {
+  if (x0 == null) return;
+  const dx = e.clientX - x0, dy = e.clientY - y0;
+  x0 = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); }
+});
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const onControl = e.target.closest && e.target.closest("button,input,label");
+  const k = e.key;
+  if (k === "ArrowRight" || k === "PageDown" || (k === " " && !onControl)) go(cur + 1);
+  else if (k === "ArrowLeft" || k === "PageUp") go(cur - 1);
+  else if (k === "Home") go(0);
+  else if (k === "End") go(pages.length - 1);
+  else return;
+  e.preventDefault();
+});
+
+// ---- poster: drawn with Canvas 2D at 1080×1920; the page shows this exact canvas ----
+const INK = "#17131a", PAPER = "#fdfdfc", MAG = "#ff2e97", YEL = "#ffe100", CYA = "#00b4f0";
+const FD = '"Bagel Fat One","Arial Rounded MT Bold","Arial Black",sans-serif';
+const FT = '"Bricolage Grotesque Variable",system-ui,"Segoe UI",Roboto,sans-serif';
+const fontsReady = Promise.race([
+  Promise.all([`400 100px ${FD}`, `800 100px ${FT}`, `600 100px ${FT}`].map(f => document.fonts.load(f).catch(() => null))),
+  new Promise(r => setTimeout(r, 3000)),
+]);
+function setFont(c, w, size, fam = FT, stretch = "normal") { c.font = `${w} ${size}px ${fam}`; if ("fontStretch" in c) c.fontStretch = stretch; }
+function fitFont(c, text, w, fam, maxW, max, min, stretch) {
+  let s = max;
+  for (; s > min; s -= 2) { setFont(c, w, s, fam, stretch); if (c.measureText(text).width <= maxW) return s; }
+  setFont(c, w, min, fam, stretch);
+  return min;
+}
+function clip(c, text, maxW) {
+  if (c.measureText(text).width <= maxW) return text;
+  while (text.length > 1 && c.measureText(text + "…").width > maxW) text = text.slice(0, -1);
+  return text.trimEnd() + "…";
+}
+// Misregistration: two offset plates under the key colour, same as the story's text-shadow.
+function inkText(c, text, x, y, color, plates, off) {
+  c.fillStyle = plates[0]; c.fillText(text, x - off, y);
+  c.fillStyle = plates[1]; c.fillText(text, x + off, y + off * 0.6);
+  c.fillStyle = color; c.fillText(text, x, y);
+}
+function halftone(c, x, y, w, h, color, step, radius) {
+  c.fillStyle = color;
+  for (let j = 0; j * step < h + step; j++) for (let i = 0; i * step < w + step; i++) {
+    const px = x + i * step + (j % 2 ? step / 2 : 0), py = y + j * step;
+    const r = radius((px - x) / w, (py - y) / h) * step * 0.5;
+    if (r > 0.4) { c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill(); }
+  }
+}
+function burstPath(c, cx, cy, rad) {
+  c.beginPath();
+  burstPoints(18, 0.8).forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](cx + (x - 0.5) * 2 * rad, cy + (y - 0.5) * 2 * rad));
+  c.closePath();
+}
+
+function posterCells() {
+  const cell = (key, value) => value ? { label: fmt("folio", { n: pad(refs[key]) }) + " · " + str("poster.cells." + key), value } : null;
+  const f = S.first_chat, g = S.longest, n = S.late_night, w = S.top_words && S.top_words[0];
+  return [
+    f && cell("first_chat", fDate(f.date) + ", " + fTime(f.time)),
+    S.topics && S.topics[0] && cell("topics", S.topics[0].label),
+    S.projects && S.projects[0] && cell("projects", S.projects[0].label),
+    g && cell("longest", fmt("poster.messages", { n: g.messages, d: N(g.messages) })),
+    n && cell("late_night", fTime(n.time)),
+    R.fav_hour != null && cell("rhythm", fHour(R.fav_hour) + (R.busiest_weekday != null ? " · " + fWeekday(R.busiest_weekday) : "")),
+    monthsData && cell("months", fMonth(monthsData.hi)),
+    w && cell("words", quote(w.word)),
+  ].filter(Boolean).slice(0, 8);
+}
+
+let drawing = null;
+function drawPoster() {
+  if (!POSTER) return Promise.resolve();
+  drawing = fontsReady.then(() => paint(POSTER.canvas, POSTER.anon.checked));
+  return drawing;
+}
+function paint(cv, hideName) {
+  const c = cv.getContext("2d"), W = 1080, H = 1920, M = 72;
+  c.textBaseline = "alphabetic"; c.textAlign = "left";
+  c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+
+  // running strip
+  c.fillStyle = INK; c.fillRect(0, 0, W, 104);
+  setFont(c, 750, 32, FT, "condensed");
+  c.fillStyle = PAPER; c.fillText(str("issue").toUpperCase(), M, 66);
+  c.textAlign = "right"; c.fillStyle = YEL; c.fillText(String(S.year), W - M, 66); c.textAlign = "left";
+
+  // masthead
+  const ms = fitFont(c, T.masthead, 400, FD, W - 2 * M, 320, 120);
+  const asc = c.measureText(T.masthead).actualBoundingBoxAscent || ms * 0.72;
+  const mastBase = 150 + asc;
+  inkText(c, T.masthead, M, mastBase, MAG, [CYA, YEL], 9);
+  setFont(c, 650, 34, FT);
+  c.fillStyle = INK;
+  c.fillText(clip(c, str("strap") + (sources ? " · " + fmt("from", { sources }) : ""), W - 2 * M), M, mastBase + 70);
+
+  // cover star
+  const sy = mastBase + 116, sh = 300;
+  c.fillStyle = YEL; c.fillRect(0, sy, W, sh);
+  halftone(c, 0, sy, W, sh, MAG, 22, (u) => Math.max(0, (u - 0.35) / 0.65) * 0.95);
+  const star = hideName || !name ? str("you") : name;
+  const ss = fitFont(c, star, 400, FD, W - 2 * M, 210, 64);
+  const label = clip(c, star, W - 2 * M);
+  const sAsc = c.measureText(label).actualBoundingBoxAscent || ss * 0.72;
+  inkText(c, label, M, sy + sh / 2 + sAsc / 2, INK, [CYA, MAG], 7);
+
+  // two big numbers
+  const ny = sy + sh + 70, colW = (W - 2 * M - 48) / 2;
+  const v1 = N(t.minutes_est || 0), v2 = N(t.conversations || 0);
+  const ns = Math.min(fitFont(c, v1, 400, FD, colW, 170, 70), fitFont(c, v2, 400, FD, colW, 170, 70));
+  const a = ns * 0.74; // both figures share one size and baseline
+  const bigNum = (x, value, color, plates, l1, l2) => {
+    setFont(c, 400, ns, FD);
+    inkText(c, value, x, ny + a, color, plates, 6);
+    setFont(c, 800, 38, FT, "condensed"); c.fillStyle = INK;
+    c.fillText(clip(c, l1, colW), x, ny + a + 56);
+    if (l2) { setFont(c, 650, 30, FT); c.fillText(clip(c, l2, colW), x, ny + a + 96); }
+    return ny + a + 96;
+  };
+  const b1 = bigNum(M, v1, MAG, [CYA, YEL], str("poster.minutes"), "(" + str("estimate") + ")");
+  const b2 = bigNum(M + colW + 48, v2, INK, [CYA, MAG], str("poster.conversations", { n: t.conversations }),
+    fmt("poster.days", { n: t.active_days, d: N(t.active_days || 0) }));
+
+  // one line per department
+  const cells = posterCells();
+  let gy = Math.max(b1, b2) + 52;
+  c.fillStyle = INK; c.fillRect(M, gy, W - 2 * M, 4);
+  const rowH = 118;
+  cells.forEach((cl, i) => {
+    const x = M + (i % 2) * (colW + 48), y = gy + Math.floor(i / 2) * rowH;
+    setFont(c, 650, 25, FT); c.fillStyle = INK; c.globalAlpha = 0.72;
+    c.fillText(clip(c, cl.label.toUpperCase(), colW), x, y + 44);
+    c.globalAlpha = 1;
+    setFont(c, 800, 44, FT, "condensed");
+    c.fillText(clip(c, cl.value, colW), x, y + 96);
+    if (i % 2 === 1 || i === cells.length - 1) { c.fillRect(M, y + rowH - 2, W - 2 * M, 2); }
+  });
+
+  // quiz result band
+  const py = H - 330, ph = 250;
+  c.fillStyle = CYA; c.fillRect(0, py, W, ph);
+  halftone(c, 0, py, W, ph, INK, 18, (u, v) => Math.max(0, (u - 0.55) / 0.45) * 0.5);
+  c.save(); c.translate(W - 140, py - 34); c.rotate(0.14);
+  burstPath(c, 0, 0, 104); c.fillStyle = YEL; c.fill();
+  setFont(c, 400, 30, FD); c.fillStyle = INK; c.textAlign = "center";
+  const sw = str("persona.sticker").split(" ").slice(0, 2);
+  sw.forEach((wd, i) => c.fillText(wd, 0, -14 - (sw.length - 1) * 17 + i * 34));
+  setFont(c, 750, 26, FT); c.fillText(fmt("folio", { n: pad(refs.persona) }), 0, 44);
+  c.restore(); c.textAlign = "left";
+  const ps = fitFont(c, personaText.title, 400, FD, W - 2 * M, 140, 56);
+  inkText(c, clip(c, personaText.title, W - 2 * M), M, py + ph / 2 + ps * 0.36, INK, [MAG, YEL], 6);
+
+  // footer
+  setFont(c, 650, 26, FT); c.fillStyle = INK;
+  c.fillText(clip(c, T.masthead + " · " + str("poster.made"), W - 2 * M - 160), M, H - 34);
+  c.textAlign = "right"; c.fillText(fmt("folio", { n: pad(refs.poster) }), W - M, H - 34); c.textAlign = "left";
+}
+
+function posterBlob() { return new Promise(r => POSTER.canvas.toBlob(r, "image/png")); }
+const fileName = () => "obrolan-" + S.year + ".png";
+function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? str("poster.saving") : label; }
+if (POSTER) {
+  const { save, share, anon, msg } = POSTER;
+  anon.addEventListener("change", drawPoster);
+  save.addEventListener("click", async () => {
+    busy(save, true, str("poster.save"));
+    try {
+      await drawing;
+      const blob = await posterBlob();
+      const a = h("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg.className = "note"; msg.textContent = str("poster.saved");
+    } catch (err) {
+      msg.className = "note err"; msg.textContent = str("poster.failed");
+    } finally { busy(save, false, str("poster.save")); }
+  });
+  try {
+    const probe = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
+    share.hidden = !(navigator.canShare && navigator.canShare({ files: [probe] }));
+  } catch (e) { share.hidden = true; }
+  share.addEventListener("click", async () => {
+    busy(share, true, str("poster.share"));
+    try {
+      await drawing;
+      const file = new File([await posterBlob()], fileName(), { type: "image/png" });
+      await navigator.share({ files: [file], title: T.masthead + " " + S.year });
+    } catch (err) {
+      if (err && err.name !== "AbortError") { msg.className = "note err"; msg.textContent = str("poster.failed"); }
+    } finally { busy(share, false, str("poster.share")); }
+  });
+}
+
+// ---- start --------------------------------------------------------------------------------
+const start = Math.min(pages.length, Math.max(1, +((/p=(\d+)/.exec(location.hash) || [])[1] || 1))) - 1;
+cur = start;
+pages[cur].el.classList.add("on");
+if (pages[cur].key === "poster") drawPoster(); else fontsReady.then(drawPoster);
+fitAll();
+document.fonts.ready.then(fitAll);
+fontsReady.then(fitAll);
+let rz;
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fitAll, 120); });
+settle(pages[cur].el, 22);
 </script>
 </body>
 </html>

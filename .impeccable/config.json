@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "skills/ai-wrapped/assets/template.html"
+        ],
+        "createdAt": "2026-12-03T09:08:59.837Z",
+        "reason": "finish reviewer: radial-gradient 0 30%/transparent 33% tiled at 7-9px is a print halftone screen, not a glow"
+      }
+    ]
+  }
+}

@@ -1,15 +1,188 @@
 {
-  "conversations": "Conversations",
-  "messages": "Messages",
-  "minutes": "Minutes with AI",
+  "masthead": "OBROLAN",
+  "issue": "Year-End Special Issue",
+  "strap": "A year of chatting with AI",
+  "from": "from {sources}",
+  "you": "You",
   "estimate": "estimate",
-  "active_days": "Active days",
-  "persona": "Persona",
+  "folio": "p. {n}",
+  "page_role": "page",
+  "page_status": "Page {n} of {total}: {dept}",
+  "prev": "Previous page",
+  "next": "Next page",
+  "tap_hint": "Tap to open",
+  "title_label": "Chat title",
+  "sources": {
+    "claude": "Claude",
+    "chatgpt": "ChatGPT",
+    "gemini-workspace": "Gemini"
+  },
+  "dept": {
+    "cover": "Special Issue",
+    "first_chat": "Page One",
+    "teaser": "Guess What",
+    "minutes": "Cover Story",
+    "topics": "Topic Charts",
+    "projects": "Projects",
+    "longest": "Special Report",
+    "late_night": "Up Late",
+    "rhythm": "Rhythm",
+    "months": "Highs & Lows",
+    "words": "Top Words",
+    "persona": "Quiz: Which Type Are You?",
+    "poster": "Pull-out Poster"
+  },
+  "cover": {
+    "conversations": {
+      "one": "chat this year",
+      "other": "chats this year"
+    },
+    "active_days": {
+      "one": "day talking to AI",
+      "other": "days talking to AI"
+    },
+    "topic": "Hottest topic: {topic}",
+    "quiz": "Quiz: which type are you?",
+    "bonus": "Bonus poster!"
+  },
+  "first_chat": {
+    "lead": "It all started on",
+    "at": "at {time}",
+    "line": "Your first chat of the year. Remember what it was about?"
+  },
+  "teaser": {
+    "title": "How long did you spend talking to AI this year?",
+    "line": "Take a guess. The answer is on the next page."
+  },
+  "minutes": {
+    "lead": "This year you talked to AI for about",
+    "unit": {
+      "one": "minute",
+      "other": "minutes"
+    },
+    "equiv": "That's roughly {hours} hours, or {days} days straight.",
+    "f_conversations": {
+      "one": "chat",
+      "other": "chats"
+    },
+    "f_messages": "messages, {mine} of them from you",
+    "f_words": "words you typed",
+    "f_days": {
+      "one": "active day",
+      "other": "active days"
+    }
+  },
+  "topics": {
+    "title": "What you talked about most",
+    "count": {
+      "one": "{n} chat",
+      "other": "{n} chats"
+    },
+    "line": "Taken from the words in your chat titles."
+  },
+  "projects": {
+    "title": "The projects you opened most",
+    "count": {
+      "one": "{n} chat",
+      "other": "{n} chats"
+    },
+    "line": "Serious work, with AI by your side."
+  },
+  "longest": {
+    "lead": {
+      "one": "message in a single chat",
+      "other": "messages in a single chat"
+    },
+    "sub": "started {date}",
+    "line": "That's not a chat anymore, that's a marathon.",
+    "words": {
+      "one": "{d} word!",
+      "other": "{d} words!"
+    }
+  },
+  "late_night": {
+    "lead": "The latest you were still chatting:",
+    "after": "",
+    "line": "Still talking to AI at that hour? Hope you went straight to bed after."
+  },
+  "rhythm": {
+    "lead": "Your favourite hour to chat",
+    "chart": "Your messages per hour, busiest at {hour}",
+    "day": "busiest day",
+    "streak_n": {
+      "one": "{d} day",
+      "other": "{d} days"
+    },
+    "streak": "longest streak, {start} to {end}",
+    "line": "Your rhythm for the year, counted from the messages you sent."
+  },
+  "months": {
+    "title": "{busy} was busiest, {quiet} was quietest",
+    "line": "{busy} messages in your busiest month, {quiet} in your quietest."
+  },
+  "words": {
+    "title": "The words you typed most",
+    "count": "{n}×",
+    "line": "Code, links, numbers and common words are left out."
+  },
+  "persona": {
+    "sticker": "Quiz result!"
+  },
+  "poster": {
+    "alt": "Preview of the summary poster, identical to the PNG file you save.",
+    "line": "Pull it out, save it, post it to your story.",
+    "save": "Save PNG",
+    "share": "Share",
+    "anon": "Hide my name",
+    "saving": "Preparing…",
+    "saved": "Saved to your downloads. Send it to your phone, then post it to your story.",
+    "failed": "Couldn't make the poster. Try again, or use another browser.",
+    "note": "Chat titles are never printed on the poster.",
+    "minutes": "minutes with AI",
+    "conversations": {
+      "one": "chat",
+      "other": "chats"
+    },
+    "days": {
+      "one": "{d} active day",
+      "other": "{d} active days"
+    },
+    "messages": {
+      "one": "{d} message",
+      "other": "{d} messages"
+    },
+    "made": "made locally with ai-wrapped",
+    "cells": {
+      "first_chat": "First chat",
+      "topics": "Topic #1",
+      "projects": "Project #1",
+      "longest": "Longest chat",
+      "late_night": "Latest chat",
+      "rhythm": "Favourite hour",
+      "months": "Busiest month",
+      "words": "Top word"
+    }
+  },
   "personas": {
-    "night-owl": { "title": "Night Owl", "blurb": "Your best ideas show up after everyone else is asleep." },
-    "weekend-warrior": { "title": "Weekend Warrior", "blurb": "Weekdays are for work. Weekends are for chatting with AI." },
-    "storyteller": { "title": "The Storyteller", "blurb": "Long, detailed prompts. The AI barely gets a word in." },
-    "deep-diver": { "title": "Deep Diver", "blurb": "Once you start, you don't stop until it's solved." },
-    "explorer": { "title": "The Explorer", "blurb": "Lots of questions, lots of tries, lots learned." }
+    "night-owl": {
+      "title": "Night Owl",
+      "blurb": "Your best ideas show up after everyone else is asleep."
+    },
+    "weekend-warrior": {
+      "title": "Weekend Warrior",
+      "blurb": "Weekdays are for work. Weekends are for chatting with AI."
+    },
+    "storyteller": {
+      "title": "The Storyteller",
+      "blurb": "Long, detailed prompts. The AI barely gets a word in."
+    },
+    "deep-diver": {
+      "title": "Deep Diver",
+      "blurb": "Once you start, you don't stop until it's solved."
+    },
+    "explorer": {
+      "title": "The Explorer",
+      "blurb": "Lots of questions, lots of tries, lots learned."
+    }
   }
 }

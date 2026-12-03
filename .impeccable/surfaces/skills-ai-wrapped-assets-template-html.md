@@ -13,6 +13,8 @@ Audience/job: someone looking back on a year of chatting with AI, phone in hand,
 
 Masthead: **OBROLAN** (decided 2026-12-03). Chat titles never appear on the poster.
 
+Phase 3 scope (owner, 2026-12-03): backlog slides "Begadang" (late_night) and busiest vs quietest month, plus a runtime "tanpa nama" toggle that drops the name from the poster. Sound deferred.
+
 ## Direction contract
 
 THESIS: The year with AI is published as one special year-end issue of a pop magazine: cover, departments, a chart, a quiz result, and a pull-out poster. It refuses the category default of dark grain, blurred neon blobs and one giant centered number per screen.
@@ -21,7 +23,7 @@ OWN-WORLD: Glossy white stock printed in process ink: hot magenta, process yello
 
 STORY: The visitor opens the cover, flips through departments (first chat, minutes (estimasi), topics chart, projects, longest chat, rhythm, words, quiz persona) and recognizes their year. They end on the pull-out poster, which carries one line from every department, and save or share it.
 
-FIRST VIEWPORT: The cover fills 390×844. The masthead runs across the top third at full width. The user's name is the cover star in huge type. Three or four cover lines with real numbers, a "BONUS POSTER" sticker, issue/year and folio sit along the edges. A tap or the → key turns the page. A small sound toggle sits top-right.
+FIRST VIEWPORT: The cover fills 390×844. The masthead runs across the top third at full width. The user's name is the cover star in huge type. Three or four cover lines with real numbers, a "BONUS POSTER" sticker, issue/year and folio sit along the edges. A tap or the → key turns the page. No sound control (deferred by the owner 2026-12-03: no clearly licensed audio).
 
 FORM: Indonesian teen/pop magazine year-end special, grounded candidate 3 of 7 (assigned by roll). seed:d72579fb7239befb. Raises: strict folio sequence (film), user's words in quotes (quote grammar), poster as the issue's fast version (wildstyle), displacement page-turn (ebru), tabular numbers with labels on data (detector).
 
