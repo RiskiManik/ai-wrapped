@@ -42,7 +42,7 @@ Struktur boleh diusulkan perbaikannya di PLAN.md.
 Kerjakan berurutan. **Berhenti dan tunggu persetujuan setelah Fase 1.** Centang status di sini setiap fase selesai.
 
 - [x] **Fase 0 – Riset.** Baca spesifikasi Agent Skills (agentskills.io), AGENTS.md (agents.md), dan format export Claude & ChatGPT terbaru. Catat aturan penting (frontmatter, penamaan folder, path install tiap agent, perintah `npx skills add`) di `docs/research.md`.
-- [ ] **Fase 1 – Rencana.** Pakai skill `impeccable` untuk arah desain. Lihat SEMUA gambar di `referensi/desain`. Catat per gambar: layout, hierarki teks, ritme slide, gaya background, elemen UI. Lalu tulis `PLAN.md`: daftar slide + data yang dibutuhkan tiap slide, skema `stats.json` & `narrative.json`, arsitektur, dan risiko. **STOP, tunggu persetujuan.**
+- [x] **Fase 1 – Rencana.** Pakai skill `impeccable` untuk arah desain. Lihat SEMUA gambar di `referensi/desain`. Catat per gambar: layout, hierarki teks, ritme slide, gaya background, elemen UI. Lalu tulis `PLAN.md`: daftar slide + data yang dibutuhkan tiap slide, skema `stats.json` & `narrative.json`, arsitektur, dan risiko. **STOP, tunggu persetujuan.**
 - [ ] **Fase 2 – Core.** Parsers, statistik, CLI, test dengan data sintetis.
 - [ ] **Fase 3 – Template.** Pakai skill `impeccable`. Story + kartu share (html-to-image atau sejenis), i18n.
 - [ ] **Fase 4 – Distribusi.** SKILL.md (tulis dan uji dengan skill `skill-creator`), AGENTS.md (jadikan sumber utama, lalu ringkas CLAUDE.md jadi rujukan `@AGENTS.md`), README EN + ID, CONTRIBUTING, examples.
