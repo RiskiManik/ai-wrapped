@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T09:14:07+00:00",
+  "generatedAt": "2026-12-03T09:23:44+00:00",
   "title": "Design System: OBROLAN",
   "extensions": {
     "colorMeta": {
@@ -102,7 +102,7 @@
       },
       "display": {
         "displayName": "Display",
-        "purpose": "Cover star, the one hero figure per page, persona title, chart ranks. Always misregistered."
+        "purpose": "Cover star, the one hero figure per page, persona title, chart ranks. Always misregistered. A lone short figure (day number, message count) may grow to 62–78cqw; the day number is also capped at 32cqh so short screens keep the body line clear of the nav."
       },
       "headline": {
         "displayName": "Headline",
