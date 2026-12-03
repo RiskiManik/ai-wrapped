@@ -21,9 +21,14 @@ how why can could would should will shall about into over than then them they th
 its it's i'm don't does did doing been being also just like more most some such only very much many
 any all each other our out get got make made use using need want help please thanks thank hello
 chat new untitled conversation percakapan obrolan
+membuat buatkan menggunakan mengatasi memperbaiki menambahkan menjelaskan penjelasan cara bantuan
+create build fix using add explain write update setup set issue error help request question
+import def return self const let var function class null none true false print elif async await
 """.split())
 
 _URL = re.compile(r"https?://\S+|www\.\S+|\S+@\S+")
+# Pasted code (fenced blocks, even unclosed, and inline `code`) is not "typed words".
+_CODE = re.compile(r"```.*?(?:```|$)|`[^`\n]*`", re.DOTALL)
 _WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
 
 
@@ -128,7 +133,7 @@ def compute_stats(convs, year, tz, name=None, anon=False, exclude_words=(), lang
                 totals["words_user"] += n
                 user_times.append(local)
                 user_dates.add(local.date())
-                words.update(_tokens(m["text"], exclude))
+                words.update(_tokens(_CODE.sub(" ", m["text"] or ""), exclude))
                 if first is None or local < first[1]:
                     first = (c, local)
                 if local.hour < 5 and (late is None or local.time() > late[1].time()):

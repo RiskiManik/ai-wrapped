@@ -27,7 +27,7 @@ Written with `--stats-out`, and always embedded in the HTML.
 | `rhythm` | object | `fav_hour` (0–23), `busiest_weekday` (0 = Monday), `busiest_month` (0 = January); each is null when there's no data. `longest_streak {days, start, end}`, plus `by_hour[24]`, `by_weekday[7]` and `by_month[12]`, all counting user messages |
 | `topics[]` | `{label, count, share}` | top 5. Without AI: title keywords, count = conversations whose title contains the keyword |
 | `projects[]` | `{label, count}` | top 5. Empty when the source has no projects |
-| `top_words[]` | `{word, count}` | top 10 from **user** messages. URLs, emails, numbers, words under 3 letters, ID/EN stopwords and `--exclude-words` are removed |
+| `top_words[]` | `{word, count}` | top 10 from **user** messages. Pasted code (```` ``` ```` blocks and `` `inline` ``), URLs, emails, numbers, words under 3 letters, ID/EN stopwords (including common code keywords and generic verbs like "membuat"/"fix") and `--exclude-words` are removed |
 | `persona` | `{id, source, title?, blurb?}` | `source: "rules"` has `id` only, and the template takes the text from i18n. `source: "ai"` adds `title` and `blurb` from narrative.json |
 | `lines` | object | per-slide sentences from narrative.json (empty without AI) |
 

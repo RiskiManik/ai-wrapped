@@ -54,18 +54,27 @@ def iter_documents(paths):
 
 
 def load_conversations(paths):
-    """Return (conversations, report). Duplicates (same source + id) are kept once."""
-    seen, convs = set(), []
+    """Return (conversations, report). Duplicates (same source + id, e.g. an old and a new
+    export) are kept once, preferring the copy with more messages."""
+    by_key = {}
+    manifest_error = None
     report = {"sources": {}, "documents": 0}
     for name, doc in iter_documents(paths):
-        parsed = parse_document(name, doc)
+        try:
+            parsed = parse_document(name, doc)
+        except ValueError as e:
+            # A Claude manifest usually sits next to the zips it lists; only fatal if nothing else loads.
+            manifest_error = e
+            continue
         if parsed:
             report["documents"] += 1
         for c in parsed:
             key = (c["source"], c["id"])
-            if key in seen:
-                continue
-            seen.add(key)
-            convs.append(c)
-            report["sources"][c["source"]] = report["sources"].get(c["source"], 0) + 1
+            if key not in by_key or len(c["messages"]) > len(by_key[key]["messages"]):
+                by_key[key] = c
+    if not by_key and manifest_error:
+        raise manifest_error
+    convs = list(by_key.values())
+    for c in convs:
+        report["sources"][c["source"]] = report["sources"].get(c["source"], 0) + 1
     return convs, report

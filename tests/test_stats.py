@@ -89,6 +89,23 @@ class WordsTopicsPersona(unittest.TestCase):
         for banned in ("yang", "dan", "https", "contoh", "saya", "12345", "error", "ya"):
             self.assertNotIn(banned, flat)
 
+    def test_pasted_code_is_left_out_of_top_words(self):
+        convs = [conv("a", "A", [("user", "2026-02-01 01:00",
+                                  "kenapa skripsi gagal?\n```python\nimport os\ndef main():\n    return self\n```\n"
+                                  "lihat `const value` juga, skripsi lagi")])]
+        flat = [w["word"] for w in compute_stats(convs, 2026, WIB)["top_words"]]
+        self.assertEqual(flat[0], "skripsi")
+        for code in ("import", "def", "main", "return", "self", "const", "value", "python"):
+            self.assertNotIn(code, flat)
+
+    def test_generic_title_verbs_are_not_topics(self):
+        convs = [conv(str(i), t, [("user", "2026-02-0%d 01:00" % (i + 1), "x")])
+                 for i, t in enumerate(["Membuat website toko", "Membuat logo toko", "Fix bug using React"])]
+        labels = [t["label"] for t in compute_stats(convs, 2026, WIB)["topics"]]
+        self.assertEqual(labels[0], "toko")
+        for verb in ("membuat", "fix", "using"):
+            self.assertNotIn(verb, labels)
+
     def test_topics_from_title_keywords(self):
         convs = [conv(str(i), t, [("user", "2026-02-0%d 01:00" % (i + 1), "x")])
                  for i, t in enumerate(["Belajar Python dasar", "Error Python di Windows", "Resep rendang"])]

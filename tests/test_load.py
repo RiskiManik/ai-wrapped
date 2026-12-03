@@ -50,6 +50,26 @@ class Load(unittest.TestCase):
         convs, _ = load_conversations([p, p])
         self.assertEqual(len(convs), 1)
 
+    def test_manifest_next_to_downloaded_zip_is_ignored(self):
+        self.write("dl/claude-history.json", {"version": "1.0", "data_files": [
+            {"category": "conversations", "filename": "conversations-000.zip", "export_url": "u"}]})
+        self.write("dl/conversations-000.zip", zip_bytes({"conversations.json": CLAUDE}))
+        convs, _ = load_conversations([os.path.join(self.dir, "dl")])
+        self.assertEqual([c["id"] for c in convs], ["c1"])
+
+    def test_manifest_alone_raises(self):
+        p = self.write("claude-history.json", {"version": "1.0", "data_files": [
+            {"category": "conversations", "filename": "conversations-000.zip", "export_url": "u"}]})
+        with self.assertRaises(ValueError):
+            load_conversations([p])
+
+    def test_duplicate_keeps_the_copy_with_more_messages(self):
+        short = claude_export([("c1", "Halo", [("human", "2026-02-01T08:00:00Z", "hai")])])
+        full = claude_export([("c1", "Halo", [("human", "2026-02-01T08:00:00Z", "hai"),
+                                              ("assistant", "2026-02-01T08:01:00Z", "halo")])])
+        convs, _ = load_conversations([self.write("old.json", short), self.write("new.json", full)])
+        self.assertEqual(len(convs[0]["messages"]), 2)
+
     def test_missing_path_raises(self):
         with self.assertRaises(FileNotFoundError):
             load_conversations([os.path.join(self.dir, "nope.zip")])
