@@ -56,6 +56,16 @@ class Narrative(unittest.TestCase):
         self.assertEqual(s["persona"], STATS["persona"])
         self.assertGreaterEqual(len(warnings), 3)
 
+    def test_control_characters_are_rejected_with_warnings(self):
+        # an agent's Python re.sub("“\1”") without a raw string writes \x01, which renders as empty quotes
+        s, warnings = apply({"persona": {"title": "Mandor", "blurb": "Kamu buka dengan “\x01”."},
+                             "lines": {"cover": "Dibuka dengan “\x01”.", "words": "“data” juara."},
+                             "topics": [{"label": "Ker\x01ja", "ids": ["a"]}]})
+        self.assertEqual(s["lines"], {"words": "“data” juara."})
+        self.assertEqual(s["persona"], STATS["persona"])
+        self.assertEqual(s["topics"], [])
+        self.assertTrue(all(any(k in w for w in warnings) for k in ("lines.cover", "persona", "topics")))
+
     def test_non_object_raises(self):
         with self.assertRaises(ValueError):
             apply(["not", "an", "object"])

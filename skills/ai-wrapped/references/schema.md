@@ -78,6 +78,7 @@ Written by an agent and passed with `--narrative`. Every field is optional. Inva
 | `count`/`share` are recomputed from `ids`; unknown ids are dropped, and groups with no known ids are removed | numbers always come from the user's data |
 | labels are cut to 40 characters, `lines.*` and `persona.blurb` to 140; a warning when one of the top 3 topic labels is over 20 | text must fit a 390 px screen; the poster lists the top 3 topics in a narrow column |
 | only the `lines` keys above are accepted | each key maps to one slide |
+| a line, persona or label with a control character (e.g. `\x01`, a newline) is ignored | it renders as nothing; `\x01` is what a non-raw Python `"\1"` writes |
 | `hide_ids` blanks titles of those conversations | sensitive topics stay off the page |
 | `sensitive_reviewed` is informational | the agent confirms it applied the privacy rules |
 

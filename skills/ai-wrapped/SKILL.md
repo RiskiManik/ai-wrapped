@@ -105,7 +105,7 @@ PY SKILL_DIR/scripts/wrapped.py EXPORT [EXPORT2 ...] --year 2026 --tz +07:00 --l
    --narrative OUT/narrative.json [--exclude-words a,b] --out OUT/ai-wrapped.html
 ```
 
-Use the same inputs and flags as step 3. Lines starting with `warning: narrative:` mean part of your file was ignored or cut (unknown id, too long, wrong key). Fix `narrative.json` and run again until there are no warnings.
+Use the same inputs and flags as step 3. Lines starting with `warning: narrative:` mean part of your file was ignored or cut (unknown id, too long, wrong key, control character). Fix `narrative.json` and run again until there are no warnings.
 
 ## Step 6: Hand over
 

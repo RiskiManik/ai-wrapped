@@ -12,14 +12,19 @@ LINE_KEYS = ("cover", "first_chat", "minutes", "topics", "projects", "longest",
 KNOWN = {"schema", "lang", "topics", "projects", "persona", "lines", "hide_ids", "sensitive_reviewed"}
 
 
+def _text(v):
+    """A string with no control characters (a stray \x01 renders as nothing, e.g. empty quotes)."""
+    return isinstance(v, str) and not any(ord(c) < 32 or 127 <= ord(c) < 160 for c in v)
+
+
 def _groups(items, known_ids, total, key, warnings):
     if not isinstance(items, list):
         warnings.append("%s: expected a list, ignored" % key)
         return None
     out = []
     for g in items:
-        if not (isinstance(g, dict) and isinstance(g.get("label"), str) and isinstance(g.get("ids"), list)):
-            warnings.append("%s: entry needs a 'label' string and an 'ids' list, skipped" % key)
+        if not (isinstance(g, dict) and _text(g.get("label")) and isinstance(g.get("ids"), list)):
+            warnings.append("%s: entry needs a 'label' string (no control characters) and an 'ids' list, skipped" % key)
             continue
         count = len(set(g["ids"]) & known_ids)
         if count:
@@ -54,10 +59,10 @@ def apply_narrative(stats, narrative, known_ids):
 
     p = narrative.get("persona")
     if p is not None:
-        if isinstance(p, dict) and isinstance(p.get("title"), str) and isinstance(p.get("blurb"), str):
+        if isinstance(p, dict) and _text(p.get("title")) and _text(p.get("blurb")):
             stats["persona"].update(source="ai", title=p["title"][:MAX_LABEL], blurb=p["blurb"][:MAX_LINE])
         else:
-            warnings.append("persona: needs 'title' and 'blurb' strings, ignored")
+            warnings.append("persona: needs 'title' and 'blurb' strings without control characters, ignored")
 
     lines = {}
     raw = narrative.get("lines", {})
@@ -65,8 +70,8 @@ def apply_narrative(stats, narrative, known_ids):
         warnings.append("lines: expected an object, ignored")
         raw = {}
     for k, v in raw.items():
-        if k not in LINE_KEYS or not isinstance(v, str):
-            warnings.append("lines.%s: unknown key or not a string, ignored" % k)
+        if k not in LINE_KEYS or not _text(v):
+            warnings.append("lines.%s: unknown key, not a string or has control characters, ignored" % k)
             continue
         if len(v) > MAX_LINE:
             warnings.append("lines.%s: longer than %d characters, truncated" % (k, MAX_LINE))
